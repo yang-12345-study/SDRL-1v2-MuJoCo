@@ -1,0 +1,27 @@
+{
+  "domain": "aero",
+  "method": "pure",
+  "seed": 0,
+  "train_band": "easy",
+  "test_bands": [
+    "easy",
+    "medium",
+    "hard"
+  ],
+  "experts": {},
+  "smoke": false,
+  "eval_workers": 16,
+  "budget": 30000000,
+  "workers": 16,
+  "rollout_steps": 2048,
+  "batch_size": 512,
+  "checkpoint_every": 2000000,
+  "development_cases": 256,
+  "learning_rate": 0.0003,
+  "train_split": "easy_train",
+  "environment_revision": "training_v14_env",
+  "ent_coef": 0.01,
+  "note": "V14 shared Pure reward; fresh initialization; historical weights/results are separate.",
+  "init": "gym",
+  "reward_revision": "v14_shared_pure_reward_v1"
+}

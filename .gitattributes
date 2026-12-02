@@ -1,0 +1,4 @@
+* text=auto eol=lf
+# Archived reference/helper bytes are part of the source SHA256 identity.
+reference_3d_aero/** -text -whitespace
+training_v14_env/train_balanced.py -text

@@ -1,0 +1,7 @@
+numpy==1.26.4
+gymnasium==1.1.1
+mujoco==3.3.5
+stable-baselines3==2.6.0
+scikit-learn==1.6.1
+joblib>=1.4,<2
+# Install torch==2.5.1 separately using the appropriate CPU/CUDA package index.

@@ -1,0 +1,37 @@
+{
+  "domain": "3d",
+  "method": "rule",
+  "seed": 0,
+  "train_band": "medium",
+  "test_bands": [
+    "easy",
+    "medium",
+    "hard"
+  ],
+  "experts": {
+    "pure": "assets/3d/experts/pure",
+    "residual": "assets/3d/experts/residual"
+  },
+  "smoke": false,
+  "eval_workers": 32,
+  "fit_cases": 1000,
+  "dagger_cases": 512,
+  "fidelity_cases": 256,
+  "environment_revision": "training_v14_env",
+  "gate": {
+    "period": 5,
+    "pool": [
+      {
+        "name": "pure",
+        "kind": "pure",
+        "path": "assets/3d/experts/pure"
+      },
+      {
+        "name": "residual",
+        "kind": "residual",
+        "path": "assets/3d/experts/residual"
+      }
+    ]
+  },
+  "reward_revision": "v14_shared_pure_reward_v1"
+}
