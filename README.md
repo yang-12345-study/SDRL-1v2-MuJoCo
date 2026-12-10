@@ -54,8 +54,6 @@ actual archived runs and checkpoints. It also records the baseline-selection lim
 | MuJoCo 3D Pure PPO baseline | `weights/baselines/mujoco_3d_pure_48M` | 31 | 2 continuous | 256, 256 | Train set: selector/development split | 48,005,120 |
 | MuJoCo 3D Residual PPO baseline | `weights/baselines/mujoco_3d_residual_48M` | 31 | 2 continuous (residual) | 256, 256 | Train set: selector/development split | 48,005,120 |
 
-MuJoCo Aero uses the Gym Aero experts and selector; their parameters are published once, in the
-[Gymnasium repository](https://github.com/yang-12345-study/SDRL-1v2-Gymnasium) under `weights/gym_aero/`.
 
 ### Interaction budget and comparison target
 
@@ -66,19 +64,6 @@ MuJoCo Aero uses the Gym Aero experts and selector; their parameters are publish
 | MuJoCo 3D | 18,022,400 | 8,028,160 | 7,007,816 | 33,058,376 |
 | MuJoCo Aero | 8,000,000 | 23,000,000 | 6,050,703 | 37,050,703 |
 
-The first three columns are recorded environment interactions for the released SDRL components.
-The last column is their sum and the requested equal-budget target for comparison methods.
-It does not relabel the released 48M / 24M baseline checkpoints as runs trained to that target;
-their actual counts and backend remain in the checkpoint manifests and the
-[release alignment record](docs/release_alignment.md).
-
-Planar D8 records remain 3,005,092 / 4,005,901 / 3,000,043 steps for the two experts
-and selector (10,011,036 total).
-
-Counts are underlying environment transitions summed over workers; the SDRL total is the sum of the three
-columns. Selector decisions are not counted as environment steps. The MuJoCo 2D Pure RL model is an
-intermediate checkpoint; all others are final checkpoints. SDRL-Rule reuses the frozen experts and adds
-no reinforcement-learning steps.
 
 ### Main settings
 
