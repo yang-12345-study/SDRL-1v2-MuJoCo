@@ -37,6 +37,3 @@ a selection once every five physical steps; the planar D8 selector holds each se
 decisions (50 control steps, 2.5 s), with at most two switches per episode. The PPO settings and
 interaction counts of every checkpoint are in [`docs/paper_checkpoints.json`](../docs/paper_checkpoints.json)
 and [`docs/paper_parameters.md`](../docs/paper_parameters.md).
-
-`SHA256SUMS` covers every file here. The paper's rule-based selector needs none of these selectors; it
-still needs the two experts, whose candidate actions are part of its input.
