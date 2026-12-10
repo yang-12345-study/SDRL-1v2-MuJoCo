@@ -28,29 +28,7 @@ are separately seeded and reused across rounds. Initial state rows and episode c
 quantities. No 1,000-case confirmation rerun or corresponding selection record has been supplied.
 Do not describe the existing frozen rules as selected using 1,000 confirmation cases.
 
-## Selector input
 
-The manuscript specification supplied for alignment augments the physical observation with the
-two experts' complete commands and their difference, value estimates and their difference,
-the previous selection encoding, dwell duration and switching rate. Schematically:
-
-```math
-x_t^{\mathrm{manuscript}} =
-[o_t, a_P, a_R, a_R-a_P, V_P, V_R, V_R-V_P,
- e_{t-1}, \tau_t, \rho_t].
-```
-
-The released airborne selectors instead implement
-
-```math
-x_t^{\mathrm{release}} = [o_t, a_P, a_R, a_R-a_P].
-```
-
-They expect 34 inputs for Gym 3D, 44 for Gym Aero, and 37 for MuJoCo 3D. Their first network layers,
-normalization arrays and runtimes do not contain value or switching-history channels. The 201-input
-planar D8 selector is a separate three-frame interface. Adding channels to documentation or padding
-the inputs would not reproduce the manuscript design; implementing it requires an explicit runtime
-change, retraining and validation of the corresponding selectors and extracted rules.
 
 ## Interaction budgets
 
