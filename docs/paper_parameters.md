@@ -145,15 +145,24 @@ Expert actions are multi-discrete with `nvec` [2, 2, 3, 3]; the LSTM has 256 hid
 Counts are underlying environment transitions summed across workers. The SDRL total is Pure + Residual +
 selector; selector decisions are not counted as individual environment steps.
 
-| Environment | Pure RL | Residual RL | SDRL-NN selector | SDRL total / comparison budget target |
+| Environment | Pure RL | Residual RL | SDRL-NN selector | Independent baseline training budget required by the paper |
 |---|---:|---:|---:|---:|
 | Gym 3D | 5,013,504 | 34,000,000 | 16,015,586 | 55,029,090 |
 | Gym Aero | 8,000,000 | 23,000,000 | 6,050,703 | 37,050,703 |
 | MuJoCo 3D | 18,022,400 | 8,028,160 | 7,007,816 | 33,058,376 |
 | MuJoCo Aero | 8,000,000 | 23,000,000 | 6,050,703 | 37,050,703 |
 
-The total column is the equal-budget comparison target; the released baseline files do not
-establish completion of that target. See [release_alignment.md](release_alignment.md).
+| Published checkpoint | Actual published checkpoint steps |
+|---|---:|
+| Aero Pure PPO (`aero_pure_24M`) | 24,002,560 |
+| Aero Residual PPO (`aero_residual_24M`) | 24,018,944 |
+| `mujoco_3d_pure_48M` | 48,005,120 |
+| `mujoco_3d_residual_48M` | 48,005,120 |
+
+The paper's independent-baseline budget equals the two experts' steps plus the selector's steps.
+The actual-checkpoint column records the released files' counters; it does not claim that those files meet the required budget.
+
+The required budget and the actual published checkpoint steps are listed separately above.
 
 - MuJoCo 2D: Pure RL is an intermediate checkpoint; Residual RL and SDRL-NN are final checkpoints. The
   step counter stored inside these checkpoint files counts expert or selector decisions, not environment
@@ -163,16 +172,15 @@ establish completion of that target. See [release_alignment.md](release_alignmen
 
 ## Baseline configurations
 
-Physical simulation step 0.05 s. The last budget-table column is the requested equal-budget
-comparison target. The released baseline weights retain their actual 48M / 24M counts;
-train-only selection for those historical checkpoints has not been established.
+Physical simulation step 0.05 s. Under the paper protocol, checkpoints and candidate rules are selected using only the train set. The test set is reserved for final evaluation after models and rules are frozen.
+Actual archived checkpoint counters are listed in the budget section.
 
 | Method | Key settings |
 |---|---|
 | PN-only | Navigation constant $N = 3$; learned residual set to zero; control period 0.05 s. |
 | APF | Repulsion radius 1500 m, gain 3, direction-tracking time constant 1 s; ground repulsion below 500 m in Aero. Separate tight formation: pursuer formation offsets sampled from 300–800 m instead of 800–1700 m. |
 | HJI | Approximate decomposition by pursuer and horizontal/vertical plane; 121×121×48 grid, 8 s horizon, 0.1 s prediction step. |
-| Pure / Residual PPO | Trained on the train-set development support. 3D: 48M-step checkpoints, hidden layers [256, 256], MuJoCo V14 with 31-dimensional observations. Aero: 24M-step checkpoints, hidden layers [459, 459], Gym with 38-dimensional observations. Batch size 512, 10 epochs, $\gamma = 0.999$, GAE $\lambda = 0.95$, clipping range 0.2; entropy coefficients 0.01 / 0.004 for Pure / Residual. Checkpoints at 48M / 24M steps have the historical selection caveat documented in [release_alignment.md](release_alignment.md). |
+| Aero Pure / Residual PPO | Published train-set checkpoints with 38 inputs and hidden layers [459, 459]. Actual checkpoint steps are listed above. Batch size 512, 10 epochs, discount 0.999, GAE 0.95, clipping range 0.2; entropy 0.01 / 0.004 for Pure / Residual. |
 | Shared-Q (DQN) | Hidden layers [256, 256], learning rate 10⁻⁴, $\gamma = 0.999$, batch size 256, replay capacity 10⁵; learning starts 1000, train frequency 4, gradient steps 1, target update interval 1000. Exploration $\epsilon$ decreases from 1 to 0.05 over the first 20% of the physical-step budget. |
 | MC / SV / BM | 450 train-set development episodes per environment and seed; 80% / 20% fitting / validation split by episode. Five ExtraTrees scorers, each with 32 trees, maximum depth 14, minimum leaf size 8. MC uses member 0, SV uses majority voting, BM averages scores; MC-return discount $\gamma = 0.999$. |
 | Hard MoE | State-only input and discrete expert selection using PPO; actor / critic hidden layers [256, 256]. |
@@ -185,6 +193,4 @@ original frozen Gym experts and their frozen normalizers. The fixed selection wi
 $\gamma = 0.999$, GAE $\lambda = 0.95$, clipping range 0.2, entropy coefficient 0.01, four parallel
 environments, rollout length 512 per environment, batch size 512 and 10 epochs.
 
-Published baseline parameters in this repository: `weights/baselines/mujoco_3d_pure_48M` and
-`weights/baselines/mujoco_3d_residual_48M` (48,005,120 steps each, 16 workers × 2,048, train-set development support). The Aero
-PPO baselines are in the Gymnasium repository under `weights/baselines/`.
+Published checkpoint counters are listed in the budget section and in `paper_checkpoints.json`.

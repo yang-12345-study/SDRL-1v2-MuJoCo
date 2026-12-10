@@ -1,51 +1,59 @@
-
+# Paper protocol and published checkpoints
 
 ## Train set and test set
 
-The public overview groups optimization, development and rule confirmation under **train set**,
-and final evaluation under **test set**. This groups their purposes; it does not assert identical
-sampling distributions for the experts, selector and rule extraction.
+The paper uses a **train set** and a held-out **test set**. The train set is used for expert and selector training and rule development; the test set is used for final evaluation.
 
-The archived identifiers are retained so the published files remain usable: `easy` identifies the
-historical expert training support, `medium` the selector/development support, and `hard` the final
-evaluation support. Planar D8 uses `train`, `mid`, and `test` for those roles. Case-bank filenames and
-configuration values retain these source names. The overview tables show expert train-set and
-test-set ranges; they do not describe the selector's different training support as identical.
+## Rule confirmation
 
-## Rule data sizes
+Under the paper protocol, each environment uses a separate confirmation set of **1,000 initial states**, sampled independently from the train-set distribution.
 
-The requested manuscript protocol specifies **1,000 initial states per environment for the rule
-training set and a separate 1,000 for confirmation**, both drawn from the train-set distribution.
-Those are protocol requirements, not counts established by the bundled extraction runs.
+The bundled historical extraction records use 50 screening, 150 development and 150 confirmation cases.
+Those archived counts are separate from the paper protocol; no new 1,000-case confirmation run is included in this documentation update.
 
-The archived extraction protocol uses 512 teacher episodes for its initial state dataset,
-50 screening cases, 150 development cases and 150 confirmation cases. Development and confirmation
-are separately seeded and reused across rounds. Initial state rows and episode counts are different
-quantities. No 1,000-case confirmation rerun or corresponding selection record has been supplied.
-Do not describe the existing frozen rules as selected using 1,000 confirmation cases.
+## Selector input
 
+The selector input concatenates the current observation, the two experts' complete candidate commands, and their difference:
 
+```math
+x_t = [o_t, a_P, a_R, a_R-a_P].
+```
+
+Its dimension is 34 for Gym 3D and 44 for Gym Aero.
+
+MuJoCo 3D uses the same observation/action construction with 37 inputs. Planar D8 uses a separate 201-input, three-frame interface.
 
 ## Interaction budgets
 
-| Environment | Pure RL | Residual RL | SDRL-NN selector | SDRL total / comparison budget target |
+| Environment | Pure RL | Residual RL | SDRL-NN selector | Independent baseline training budget required by the paper |
 |---|---:|---:|---:|---:|
 | Gym 3D | 5,013,504 | 34,000,000 | 16,015,586 | 55,029,090 |
 | Gym Aero | 8,000,000 | 23,000,000 | 6,050,703 | 37,050,703 |
 | MuJoCo 3D | 18,022,400 | 8,028,160 | 7,007,816 | 33,058,376 |
 | MuJoCo Aero | 8,000,000 | 23,000,000 | 6,050,703 | 37,050,703 |
 
-The total column supplies the equal-budget comparison target. The archived Aero single-policy
-baselines contain 24,002,560 (Pure) and 24,018,944 (Residual) environment transitions. The archived
-3D single-policy baselines contain 48,005,120 transitions each and use MuJoCo V14 with 31 inputs.
-They are not evidence of equal-budget Gym 3D or Aero retraining to the totals above. The original
-checkpoint files and machine-readable manifests retain their actual counts and training support.
+| Published checkpoint | Actual published checkpoint steps |
+|---|---:|
+| Aero Pure PPO (`aero_pure_24M`) | 24,002,560 |
+| Aero Residual PPO (`aero_residual_24M`) | 24,018,944 |
+| `mujoco_3d_pure_48M` | 48,005,120 |
+| `mujoco_3d_residual_48M` | 48,005,120 |
 
+The paper's independent-baseline budget equals the two experts' steps plus the selector's steps.
+The actual-checkpoint column records the released files' counters; it does not claim that those files meet the required budget.
 
+## Checkpoint selection
 
-## Evidence locations
+Under the paper protocol, checkpoints and candidate rules are selected using only the train set. The test set is reserved for final evaluation after models and rules are frozen.
 
-- Input shape and parameters: `weights/mujoco_3d/nn/model.json`, `weights/mujoco_3d/nn/weights.npz`, `training_v14_pipeline/runtime.py`.
-- Recorded PPO settings and counters: [paper_checkpoints.json](paper_checkpoints.json).
-- Original 3D baseline training counters: `weights/baselines/mujoco_3d_pure_48M/manifest.json` and `weights/baselines/mujoco_3d_residual_48M/manifest.json`.
-- Archived rule selection protocol: [extraction_protocol.md](../llm_rules/extraction_protocol.md); original jobs and frozen records under `llm_rules/`.
+This section states the paper protocol; it does not establish the selection history of archived checkpoints.
+Original run metadata and checkpoint files are retained unchanged.
+
+## Published model settings
+
+- [Checkpoint settings and actual counters](paper_checkpoints.json).
+- [Environment and model parameters](paper_parameters.md).
+
+## Archived training supports
+
+The machine-readable checkpoint metadata retains the original sampling supports: experts use `easy`, airborne selectors use `medium`, and final evaluation uses `hard`. Planar D8 uses `train`, `mid` and `test`. These archived supports are not identical distributions; grouping them by train/test role does not change the original runs.

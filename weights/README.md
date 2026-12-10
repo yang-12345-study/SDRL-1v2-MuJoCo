@@ -15,8 +15,6 @@ not duplicated here: they are in the
 | `mujoco_planar_d8/expert0` | M1 expert, planar 1v2 car, tier D8 | 41 per frame | multi-discrete | 128, 128 |
 | `mujoco_planar_d8/expert1` | M2 expert, planar 1v2 car, tier D8 | 41 per frame | multi-discrete | 128, 128 |
 | `mujoco_planar_d8/nn` | SDRL-NN selector, planar D8 | 201 (3 frames) | 1 of 2 experts | 256, 256 |
-| `baselines/mujoco_3d_pure_48M` | single-policy Pure RL control, 48,005,120 steps | 31 | continuous, 2 | 256, 256 |
-| `baselines/mujoco_3d_residual_48M` | single-policy Residual RL control, 48,005,120 steps | 31 | continuous, 2 | 256, 256 |
 
 ## Files in each directory
 

@@ -20,15 +20,15 @@ rule-extraction records and frozen rules for the Gym 3D and Gym Aero tasks.
 This repository publishes parameters, settings and extraction records only; it contains no evaluation
 results.
 
-The [manuscript protocol and release alignment record](docs/release_alignment.md) distinguishes
-train/test roles, the requested 1,000-case rule sets and extended selector inputs from the
-actual archived runs and checkpoints. It also records the baseline-selection limitation.
+The paper uses a **train set** and a held-out **test set**. The train set is used for expert and selector training and rule development; the test set is used for final evaluation.
+
+See the [paper protocol and published checkpoint settings](docs/release_alignment.md).
 
 ## What is in this repository
 
 | Path | Content |
 |---|---|
-| [`weights/`](weights/README.md) | Parameters of the reported models: experts and SDRL-NN for MuJoCo 3D and MuJoCo 2D, and the two 48M-step MuJoCo 3D PPO baselines. Each model as plain numpy arrays (`weights.npz` + `model.json`) and as the original training checkpoint. |
+| [`weights/`](weights/README.md) | Parameters of the reported models: experts and SDRL-NN for MuJoCo 3D and MuJoCo 2D. Expert and selector models as plain numpy arrays (`weights.npz` + `model.json`) and as the original training checkpoint. |
 | [`docs/paper_parameters.md`](docs/paper_parameters.md) | All settings of the reported models: scene ranges (airborne and planar), observation sizes, PPO settings, interaction steps, baseline configurations. |
 | [`docs/paper_checkpoints.json`](docs/paper_checkpoints.json) | The PPO settings and interaction counts of every published checkpoint, read from the checkpoint files. |
 | [`llm_rules/`](llm_rules/README.md) | Everything about SDRL-Rule: extraction settings, prompts, the three reported rules, runtimes, offline self-checks and the complete extraction records. |
@@ -43,33 +43,41 @@ actual archived runs and checkpoints. It also records the baseline-selection lim
 
 ## Reported models at a glance
 
-| Model | Directory | Input | Output | Hidden layers | Training data | Environment steps |
+| Model | Directory | Input | Output | Hidden layers | Training data | Actual published checkpoint steps |
 |---|---|---:|---|---|---|---:|
-| MuJoCo 3D Pure RL | `weights/mujoco_3d/expert0` | 31 | 2 continuous | 256, 256 | Train set: expert split | 18,022,400 |
-| MuJoCo 3D Residual RL | `weights/mujoco_3d/expert1` | 31 | 2 continuous (residual) | 256, 256 | Train set: expert split | 8,028,160 |
-| MuJoCo 3D SDRL-NN | `weights/mujoco_3d/nn` | 37 | 1 of 2 experts | 256, 256 | Train set: selector/development split | 7,007,816 |
-| MuJoCo 2D Pure RL | `weights/mujoco_planar_d8/expert0` | 41 | multi-discrete [2, 2, 3, 3] | LSTM 256 + 128, 128 | Train set: expert split | 3,005,092 |
-| MuJoCo 2D Residual RL | `weights/mujoco_planar_d8/expert1` | 41 | multi-discrete [2, 2, 3, 3] | LSTM 256 + 128, 128 | Train set: expert split | 4,005,901 |
-| MuJoCo 2D SDRL-NN | `weights/mujoco_planar_d8/nn` | 201 (3 × 67) | 1 of 2 experts | 256, 256 (SiLU) | Train set: selector split | 3,000,043 |
-| MuJoCo 3D Pure PPO baseline | `weights/baselines/mujoco_3d_pure_48M` | 31 | 2 continuous | 256, 256 | Train set: selector/development split | 48,005,120 |
-| MuJoCo 3D Residual PPO baseline | `weights/baselines/mujoco_3d_residual_48M` | 31 | 2 continuous (residual) | 256, 256 | Train set: selector/development split | 48,005,120 |
+| MuJoCo 3D Pure RL | `weights/mujoco_3d/expert0` | 31 | 2 continuous | 256, 256 | Train set | 18,022,400 |
+| MuJoCo 3D Residual RL | `weights/mujoco_3d/expert1` | 31 | 2 continuous (residual) | 256, 256 | Train set | 8,028,160 |
+| MuJoCo 3D SDRL-NN | `weights/mujoco_3d/nn` | 37 | 1 of 2 experts | 256, 256 | Train set | 7,007,816 |
+| MuJoCo 2D Pure RL | `weights/mujoco_planar_d8/expert0` | 41 | multi-discrete [2, 2, 3, 3] | LSTM 256 + 128, 128 | Train set | 3,005,092 |
+| MuJoCo 2D Residual RL | `weights/mujoco_planar_d8/expert1` | 41 | multi-discrete [2, 2, 3, 3] | LSTM 256 + 128, 128 | Train set | 4,005,901 |
+| MuJoCo 2D SDRL-NN | `weights/mujoco_planar_d8/nn` | 201 (3 × 67) | 1 of 2 experts | 256, 256 (SiLU) | Train set | 3,000,043 |
 
 
 ### Interaction budget and comparison target
 
-| Environment | Pure RL | Residual RL | SDRL-NN selector | SDRL total / comparison budget target |
+| Environment | Pure RL | Residual RL | SDRL-NN selector | Independent baseline training budget required by the paper |
 |---|---:|---:|---:|---:|
 | Gym 3D | 5,013,504 | 34,000,000 | 16,015,586 | 55,029,090 |
 | Gym Aero | 8,000,000 | 23,000,000 | 6,050,703 | 37,050,703 |
 | MuJoCo 3D | 18,022,400 | 8,028,160 | 7,007,816 | 33,058,376 |
 | MuJoCo Aero | 8,000,000 | 23,000,000 | 6,050,703 | 37,050,703 |
 
+| Published checkpoint | Actual published checkpoint steps |
+|---|---:|
+| Aero Pure PPO (`aero_pure_24M`) | 24,002,560 |
+| Aero Residual PPO (`aero_residual_24M`) | 24,018,944 |
+| `mujoco_3d_pure_48M` | 48,005,120 |
+| `mujoco_3d_residual_48M` | 48,005,120 |
+
+The paper's independent-baseline budget equals the two experts' steps plus the selector's steps.
+The actual-checkpoint column records the released files' counters; it does not claim that those files meet the required budget.
+
 
 ### Main settings
 
 | Item | MuJoCo 3D | MuJoCo 2D (D8) |
 |---|---|---|
-| Scene | separate train-set supports and a test set as in Gym; goal radius 20 m, capture 80 m, boundary 12 km, 100 s limit, 2 PN interceptors ($N = 3$) | 4.2 × 4.2 m arena, start (−1.8, −1.8), goal (1.8, 1.8), goal / capture radius 0.3 m, 150 s limit, 2 sensor-based PN interceptors at 0.05062 m/s |
+| Scene | train set and held-out test set as in Gym; goal radius 20 m, capture 80 m, boundary 12 km, 100 s limit, 2 PN interceptors ($N = 3$) | 4.2 × 4.2 m arena, start (−1.8, −1.8), goal (1.8, 1.8), goal / capture radius 0.3 m, 150 s limit, 2 sensor-based PN interceptors at 0.05062 m/s |
 | Control step | 0.05 s | 0.05 s (physics 0.01 s) |
 | Expert PPO | γ 0.999, GAE 0.95, 16 workers × 2,048, batch 512, 10 epochs, clip 0.2, lr 3×10⁻⁴, entropy 0.01 (Pure) / 0.004 (Residual) | RecurrentPPO, γ 0.997, GAE 0.95, rollout 240, batch 120, 10 epochs, clip 0.2, lr 3×10⁻⁴, entropy 0.01 |
 | Selector PPO | γ 0.999, GAE 0.99, 16 workers × 256 decisions, batch 512, 10 epochs, clip 0.2, lr 3×10⁻⁴, entropy 0.01 | γ 0.995, GAE 0.95, rollout 1,024, batch 256, 5 epochs, clip 0.15, lr 1×10⁻⁴, entropy 0.01 |
@@ -77,6 +85,16 @@ actual archived runs and checkpoints. It also records the baseline-selection lim
 
 Full tables, including the 2D train / test ranges and all baseline configurations (PN-only, APF, HJI,
 PPO, Shared-Q, MC / SV / BM, Hard MoE, HRL), are in [`docs/paper_parameters.md`](docs/paper_parameters.md).
+
+### Selector input
+
+The airborne selector input concatenates the current observation, the two experts' complete candidate commands, and their difference:
+
+```math
+x_t = [o_t, a_P, a_R, a_R-a_P].
+```
+
+Its dimension is 34 for Gym 3D and 44 for Gym Aero. MuJoCo 3D uses 37 inputs; planar D8 uses a separate 201-input, three-frame interface.
 
 ### Published checkpoints and the shipped training configurations
 
@@ -120,7 +138,7 @@ evaluation.
 
 ## Using the published parameters
 
-Each directory under `weights/` contains `weights.npz` + `model.json` (layer weights, biases,
+Each expert or selector directory under `weights/` contains `weights.npz` + `model.json` (layer weights, biases,
 normalization statistics, layer sizes, activations; enough to run the policy with numpy alone) and the
 untouched Stable-Baselines3 checkpoint (`original_model.zip`, plus `original_vecnormalize.pkl` where the
 model normalizes its input). Selector output 0 selects `expert0` (Pure RL), output 1 selects `expert1`

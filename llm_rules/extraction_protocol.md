@@ -1,6 +1,6 @@
 # LLM-assisted rule extraction: settings
 
-Settings of the extraction runs that produced the three frozen SDRL-Rule selectors of the paper: Gym 3D, Gym Aero and MuJoCo 2D (planar D8). The frozen rules themselves are in
+Paper protocol and archived extraction settings for the three frozen SDRL-Rule selectors: Gym 3D, Gym Aero and MuJoCo 2D (planar D8). The frozen rules themselves are in
 [`frozen_rules/`](frozen_rules/README.md).
 
 | Item | Value |
@@ -42,11 +42,11 @@ original wording is kept unchanged in `prompts/`.
 
 ## Data, candidate budgets and selection
 
-The manuscript protocol specifies **1,000 initial states per environment for rule training and
-1,000 separately sampled initial states for confirmation**, both from the train-set distribution.
-The archived runs below do not meet that count: their development/confirmation banks contain
-150 cases each. These records must not be relabelled as a 1,000-case experiment. See the
-[release alignment record](../docs/release_alignment.md).
+Under the paper protocol, each environment uses a separate confirmation set of **1,000 initial states**, sampled independently from the train-set distribution.
+
+Under the paper protocol, checkpoints and candidate rules are selected using only the train set. The test set is reserved for final evaluation after models and rules are frozen.
+
+The table below records the historical extraction runs (150 confirmation cases). It is not a record of a new 1,000-case run. See the [paper protocol and checkpoint record](../docs/release_alignment.md).
 
 Development uses the train-set development support; source identifiers are retained in the archived records. The 50-case screen is a subset of the
 development set; confirmation and diagnostic sets are separately seeded banks, reused across rounds.
@@ -55,7 +55,7 @@ Final test scenes are excluded until the rule is frozen.
 | Item | Value |
 |---|---|
 | Initial teacher episodes | 512 |
-| Initial states: 3D / Aero / MuJoCo 2D | 83,970 / 111,899 / 19,157 |
+| Archived trajectory state rows: 3D / Aero / MuJoCo 2D | 83,970 / 111,899 / 19,157 |
 | Rounds / proposers per round | 4 / 4 |
 | Candidates per proposer / per-round ceiling | 1–3 / 12 |
 | Archived screen / development / confirmation cases | 50 / 150 / 150 |
