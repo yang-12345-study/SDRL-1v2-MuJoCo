@@ -1,8 +1,4 @@
-# Manuscript protocol and released artifacts
 
-This page distinguishes the manuscript specification supplied for alignment from the executable
-artifacts currently available. Documentation terminology cannot change a checkpoint's input shape,
-training history, or the number of recorded confirmation cases.
 
 ## Train set and test set
 
