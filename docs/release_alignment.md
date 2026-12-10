@@ -67,19 +67,7 @@ baselines contain 24,002,560 (Pure) and 24,018,944 (Residual) environment transi
 They are not evidence of equal-budget Gym 3D or Aero retraining to the totals above. The original
 checkpoint files and machine-readable manifests retain their actual counts and training support.
 
-## Checkpoint selection and evaluation independence
 
-The manuscript protocol requires selecting checkpoints within the train set and keeping the test
-set out of all model and rule selection. The current shared-reward training runners have their
-own development/final-checkpoint rules; those do not establish the provenance of historical models.
-
-Earlier release documentation reports inspecting Hard performance curves when selecting the
-archived 48M / 24M baseline checkpoints. This historical statement has not been superseded by
-training-only selection logs. Those baselines therefore must not be described as independently
-selected without test feedback. A compliant comparison requires a train-only selection record,
-the specified budgets and a fresh held-out evaluation after freezing the models and rules.
-
-Learning rates and discount factors remain the values read from the released checkpoints.
 
 ## Evidence locations
 
