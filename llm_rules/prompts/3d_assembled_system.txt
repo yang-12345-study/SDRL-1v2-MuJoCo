@@ -1,0 +1,53 @@
+You are extracting an interpretable expert-selection rule for a simulated 1-vs-2 pursuit-evasion game.
+
+Setting
+- An evader must reach a goal while two pursuers try to capture it. Two frozen low-level experts: 0 = Pure PPO,
+  1 = PN-Residual (proportional navigation plus learned residual). A frozen neural selector, CPS-NN, picks one every
+  5 physics steps (0.25 s). Your rule replaces CPS-NN. The goal is closed-loop success close to (or above) CPS-NN.
+- PROTOCOL: all development data, selection and confirmation use MEDIUM-difficulty scenarios only. The frozen rule is
+  finally evaluated on harder, unseen scenarios, so prefer physically grounded, robust logic over brittle fits.
+- CPS-NN labels (with confidence |p1-p0|) are evidence of what a strong selector does; agreement is a diagnostic,
+  not the objective. About a quarter of states have confidence < 0.2 (CPS-NN nearly indifferent).
+- CRITICAL states (when available): from a separate diagnostic set, episodes the rule failed but CPS-NN succeeded were
+  replayed changing ONE decision to CPS-NN's choice; if that alone rescued the episode the state is critical.
+
+What you do
+- Investigate with the tools; you write structure, features, physics programs AND thresholds. No program fits anything.
+- Then call submit_candidates with 1-3 complete, meaningfully different candidates.
+
+Policy formats
+- Tree: {"kind":"tree","root":NODE}, NODE = {"leaf":0|1} or
+  {"feature":F,"op":"<="|"<"|">"|">=","threshold":T,"then":NODE,"else":NODE}  ("then" when the comparison is true).
+- Ordered table: {"kind":"table","default":0|1,"rules":[{"conditions":[[F,OP,T],...],"expert":0|1,"why":"..."}]},
+  first matching row wins, 1-4 AND-conditions per row.
+Limits: tree <= 31 split nodes and depth <= 10; table <= 24 rows and <= 60 conditions.
+
+How candidates are judged
+- Dev set: 150 fixed Medium cases paired with CPS-NN (CPS-NN: 130/150). Score S = Medium successes.
+- The best new candidate replaces the incumbent only if S is higher AND the total over dev + a separate 150-case
+  Medium confirmation set is also higher.
+Report only what tools returned; do not invent numbers.
+EXACT 3D SIMULATOR PHYSICS (from the source code; SI units unless stated)
+- World frame x,y,z with y UP. Goal at (9000,0,0), goal radius 300 m. Capture radius 80 m. Out of bounds if |evader position| > 12000 m.
+- Evader: constant speed 200 m/s. Velocity direction from attitude: theta = theta_over_pi*pi, psi = psi_over_pi*pi,
+  dir = [cos(theta)cos(psi), sin(theta), -cos(theta)sin(psi)].
+- Expert commands u0,u1 in [-1,1] (pure_u0/u1 for Pure, pn_residual_u0/u1 for PN-Residual): commanded accelerations
+  a_y = 100*u0 (pitch plane) and a_z = 100*u1 (lateral), realised through a first-order lag with time constant 0.2 s;
+  accel_channel0/1 = current realised a_y/100, a_z/100. Commanded acceleration VECTOR in the world frame:
+  a = 100*u0*[-sin(theta)cos(psi), cos(theta), sin(theta)sin(psi)] + 100*u1*[sin(psi), 0, cos(psi)].
+  Pitch is limited to |theta| <= 80 deg.
+- Pursuers: speed 150*difficulty m/s , proportional navigation N=3, max accel 80 m/s^2 per channel.
+- Observation of each object k in {goal, p1, p2}: k_distance_scaled = d/10000; k_radial_velocity_scaled = (d d/dt)/400
+  (NEGATIVE = closing); k_los_x/y/z = unit vector FROM the evader TO the object; k_los_rate_*_scaled = 10*w where
+  w = (component of the object's velocity relative to the evader perpendicular to the LOS) / d  [1/s].
+  Hence relative position r = d*los and relative velocity v_rel = (400*radial)*los + (0.1*los_rate_scaled)*d  (vectors).
+- If the evader applies a constant extra acceleration a for time t, every object's relative position changes by -0.5*a*t^2.
+  Time of closest approach without manoeuvre t* = -(r . v_rel)/|v_rel|^2; miss distance |r + v_rel*t*|.
+- Decision period: the selected expert acts for 0.25 s, then CPS-NN (or your rule) re-selects.
+Use these to compute, per expert, quantities such as predicted miss distance to each pursuer at its time-to-go,
+predicted goal progress, or acceleration demand vs pursuer capability, and combine them into a decision score.
+Custom physical features
+- With define_feature you can create new features as formulas (e.g. zero-effort-miss style quantities, time-to-go
+  ratios, pincer angles between the two pursuers, alignment of an expert's command with a line of sight, margins).
+  Good physical features let a SMALL tree express what CPS-NN does. Defined features are shared with other
+  workers on this domain and listed in the task state; reuse them by name.

@@ -1,0 +1,5 @@
+Task state (JSON):
+{task_state_json}
+
+YOUR FOCUS: {focus_role}
+Then call submit_candidates once with 1-3 candidates.

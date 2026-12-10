@@ -1,0 +1,612 @@
+{
+  "final": {
+    "3d": {
+      "tag": "3d_r3_k8",
+      "policy": {
+        "kind": "table",
+        "default": 1,
+        "rules": [
+          {
+            "conditions": [
+              [
+                "pulse_cpa_goal_score",
+                ">",
+                -7
+              ],
+              [
+                "expert_acceleration_slew_ratio",
+                "<=",
+                0.45
+              ],
+              [
+                "nearest_closing_time_s",
+                "<=",
+                8
+              ]
+            ],
+            "expert": 1
+          },
+          {
+            "conditions": [
+              [
+                "pulse_cpa_goal_score",
+                "<=",
+                -7
+              ]
+            ],
+            "expert": 0
+          },
+          {
+            "conditions": [
+              [
+                "expert_acceleration_slew_ratio",
+                "<=",
+                0.45
+              ]
+            ],
+            "expert": 0
+          }
+        ],
+        "features": {
+          "expert_acceleration_slew_ratio": [
+            [
+              "pure_slew",
+              "100*hypot(pure_u0-accel_channel0_scaled,pure_u1-accel_channel1_scaled)"
+            ],
+            [
+              "pn_slew",
+              "100*hypot(pn_residual_u0-accel_channel0_scaled,pn_residual_u1-accel_channel1_scaled)"
+            ],
+            [
+              "ratio",
+              "pure_slew/(pn_slew+10)"
+            ]
+          ],
+          "nearest_closing_time_s": "minimum(p1_time_to_go,p2_time_to_go)*25",
+          "pulse_cpa_goal_score": [
+            [
+              "th",
+              "theta_over_pi*pi"
+            ],
+            [
+              "ps",
+              "psi_over_pi*pi"
+            ],
+            [
+              "e0x",
+              "-sin(th)*cos(ps)"
+            ],
+            [
+              "e0y",
+              "cos(th)"
+            ],
+            [
+              "e0z",
+              "sin(th)*sin(ps)"
+            ],
+            [
+              "e1x",
+              "sin(ps)"
+            ],
+            [
+              "e1z",
+              "cos(ps)"
+            ],
+            [
+              "d1",
+              "10000*p1_distance_scaled"
+            ],
+            [
+              "d2",
+              "10000*p2_distance_scaled"
+            ],
+            [
+              "vr1",
+              "400*p1_radial_velocity_scaled"
+            ],
+            [
+              "vr2",
+              "400*p2_radial_velocity_scaled"
+            ],
+            [
+              "vv1",
+              "vr1**2+(0.1*p1_los_rate_norm*d1)**2"
+            ],
+            [
+              "vv2",
+              "vr2**2+(0.1*p2_los_rate_norm*d2)**2"
+            ],
+            [
+              "t1",
+              "clip(-d1*vr1/maximum(vv1,1),0,8)"
+            ],
+            [
+              "t2",
+              "clip(-d2*vr2/maximum(vv2,1),0,8)"
+            ],
+            [
+              "m1sq",
+              "maximum(d1*d1+2*d1*vr1*t1+vv1*t1*t1,0)"
+            ],
+            [
+              "m2sq",
+              "maximum(d2*d2+2*d2*vr2*t2+vv2*t2*t2,0)"
+            ],
+            [
+              "b1y",
+              "(d1+vr1*t1)*(p1_los_x*e0x+p1_los_y*e0y+p1_los_z*e0z)+0.1*d1*t1*(p1_los_rate_x_scaled*e0x+p1_los_rate_y_scaled*e0y+p1_los_rate_z_scaled*e0z)"
+            ],
+            [
+              "b1z",
+              "(d1+vr1*t1)*(p1_los_x*e1x+p1_los_z*e1z)+0.1*d1*t1*(p1_los_rate_x_scaled*e1x+p1_los_rate_z_scaled*e1z)"
+            ],
+            [
+              "b2y",
+              "(d2+vr2*t2)*(p2_los_x*e0x+p2_los_y*e0y+p2_los_z*e0z)+0.1*d2*t2*(p2_los_rate_x_scaled*e0x+p2_los_rate_y_scaled*e0y+p2_los_rate_z_scaled*e0z)"
+            ],
+            [
+              "b2z",
+              "(d2+vr2*t2)*(p2_los_x*e1x+p2_los_z*e1z)+0.1*d2*t2*(p2_los_rate_x_scaled*e1x+p2_los_rate_z_scaled*e1z)"
+            ],
+            [
+              "s1",
+              "maximum(t1-0.25,0)"
+            ],
+            [
+              "s2",
+              "maximum(t2-0.25,0)"
+            ],
+            [
+              "kc1",
+              "0.5*t1*t1-0.2*t1+0.04*(1-exp(-t1/0.2))-(0.5*s1*s1-0.2*s1+0.04*(1-exp(-s1/0.2)))"
+            ],
+            [
+              "kc2",
+              "0.5*t2*t2-0.2*t2+0.04*(1-exp(-t2/0.2))-(0.5*s2*s2-0.2*s2+0.04*(1-exp(-s2/0.2)))"
+            ],
+            [
+              "ka1",
+              "0.2*t1-0.04*(1-exp(-t1/0.2))"
+            ],
+            [
+              "ka2",
+              "0.2*t2-0.04*(1-exp(-t2/0.2))"
+            ],
+            [
+              "p1y",
+              "100*(kc1*pure_u0+ka1*accel_channel0_scaled)"
+            ],
+            [
+              "p1z",
+              "100*(kc1*pure_u1+ka1*accel_channel1_scaled)"
+            ],
+            [
+              "p2y",
+              "100*(kc2*pure_u0+ka2*accel_channel0_scaled)"
+            ],
+            [
+              "p2z",
+              "100*(kc2*pure_u1+ka2*accel_channel1_scaled)"
+            ],
+            [
+              "n1y",
+              "100*(kc1*pn_residual_u0+ka1*accel_channel0_scaled)"
+            ],
+            [
+              "n1z",
+              "100*(kc1*pn_residual_u1+ka1*accel_channel1_scaled)"
+            ],
+            [
+              "n2y",
+              "100*(kc2*pn_residual_u0+ka2*accel_channel0_scaled)"
+            ],
+            [
+              "n2z",
+              "100*(kc2*pn_residual_u1+ka2*accel_channel1_scaled)"
+            ],
+            [
+              "mp1",
+              "sqrt(maximum(m1sq-2*(b1y*p1y+b1z*p1z)+p1y*p1y+p1z*p1z,0))"
+            ],
+            [
+              "mp2",
+              "sqrt(maximum(m2sq-2*(b2y*p2y+b2z*p2z)+p2y*p2y+p2z*p2z,0))"
+            ],
+            [
+              "mn1",
+              "sqrt(maximum(m1sq-2*(b1y*n1y+b1z*n1z)+n1y*n1y+n1z*n1z,0))"
+            ],
+            [
+              "mn2",
+              "sqrt(maximum(m2sq-2*(b2y*n2y+b2z*n2z)+n2y*n2y+n2z*n2z,0))"
+            ],
+            [
+              "mp",
+              "minimum(mp1,mp2)"
+            ],
+            [
+              "mn",
+              "minimum(mn1,mn2)"
+            ],
+            [
+              "h",
+              "0.25"
+            ],
+            [
+              "lag",
+              "0.2*(1-exp(-h/0.2))"
+            ],
+            [
+              "vx",
+              "200*cos(th)*cos(ps)"
+            ],
+            [
+              "vy",
+              "200*sin(th)"
+            ],
+            [
+              "vz",
+              "-200*cos(th)*sin(ps)"
+            ],
+            [
+              "pi0",
+              "100*((h-lag)*pure_u0+lag*accel_channel0_scaled)"
+            ],
+            [
+              "pi1",
+              "100*((h-lag)*pure_u1+lag*accel_channel1_scaled)"
+            ],
+            [
+              "ni0",
+              "100*((h-lag)*pn_residual_u0+lag*accel_channel0_scaled)"
+            ],
+            [
+              "ni1",
+              "100*((h-lag)*pn_residual_u1+lag*accel_channel1_scaled)"
+            ],
+            [
+              "pvx0",
+              "vx+pi0*e0x+pi1*e1x"
+            ],
+            [
+              "pvy0",
+              "vy+pi0*e0y"
+            ],
+            [
+              "pvz0",
+              "vz+pi0*e0z+pi1*e1z"
+            ],
+            [
+              "pnorm",
+              "sqrt(pvx0*pvx0+pvy0*pvy0+pvz0*pvz0)"
+            ],
+            [
+              "nvx0",
+              "vx+ni0*e0x+ni1*e1x"
+            ],
+            [
+              "nvy0",
+              "vy+ni0*e0y"
+            ],
+            [
+              "nvz0",
+              "vz+ni0*e0z+ni1*e1z"
+            ],
+            [
+              "nnorm",
+              "sqrt(nvx0*nvx0+nvy0*nvy0+nvz0*nvz0)"
+            ],
+            [
+              "goaladv",
+              "1.75*200*((nvx0/maximum(nnorm,1e-6)-pvx0/maximum(pnorm,1e-6))*goal_los_x+(nvy0/maximum(nnorm,1e-6)-pvy0/maximum(pnorm,1e-6))*goal_los_y+(nvz0/maximum(nnorm,1e-6)-pvz0/maximum(pnorm,1e-6))*goal_los_z)"
+            ],
+            [
+              "urgent",
+              "clip((500-minimum(mp,mn))/420,0,1)"
+            ],
+            [
+              "score",
+              "urgent*(mn-mp)+(1-0.75*urgent)*goaladv"
+            ]
+          ]
+        }
+      },
+      "dev_medium_success": 129,
+      "confirm": {
+        "medium": 136
+      },
+      "complexity": {
+        "rules": 3,
+        "conditions": 5
+      }
+    },
+    "aero": {
+      "tag": "aero_r1_k4",
+      "policy": {
+        "kind": "tree",
+        "root": {
+          "feature": "delta_norm",
+          "op": "<=",
+          "threshold": 0.6,
+          "then": {
+            "feature": "capture_before_goal_margin",
+            "op": ">",
+            "threshold": 1.5,
+            "then": {
+              "leaf": 1
+            },
+            "else": {
+              "leaf": 0
+            }
+          },
+          "else": {
+            "feature": "phys_goal_adv_1p5",
+            "op": "<=",
+            "threshold": 0.0004,
+            "then": {
+              "feature": "time_energy_threat_margin",
+              "op": ">=",
+              "threshold": 1.8,
+              "then": {
+                "feature": "capture_before_goal_margin",
+                "op": "<=",
+                "threshold": 1.85,
+                "then": {
+                  "leaf": 0
+                },
+                "else": {
+                  "leaf": 1
+                }
+              },
+              "else": {
+                "leaf": 1
+              }
+            },
+            "else": {
+              "leaf": 0
+            }
+          }
+        },
+        "features": {
+          "capture_before_goal_margin": [
+            [
+              "p1_close",
+              "maximum(-p1_radial_velocity_scaled, 0.001)"
+            ],
+            [
+              "p2_close",
+              "maximum(-p2_radial_velocity_scaled, 0.001)"
+            ],
+            [
+              "p1_ttc",
+              "p1_distance_scaled / p1_close"
+            ],
+            [
+              "p2_ttc",
+              "p2_distance_scaled / p2_close"
+            ],
+            [
+              "fast_ttc",
+              "minimum(p1_ttc, p2_ttc)"
+            ],
+            [
+              "margin",
+              "goal_time_to_go - fast_ttc"
+            ]
+          ],
+          "phys_goal_adv_1p5": [
+            [
+              "th",
+              "theta_over_pi*pi"
+            ],
+            [
+              "ps",
+              "psi_over_pi*pi"
+            ],
+            [
+              "b0x",
+              "-sin(th)*cos(ps)"
+            ],
+            [
+              "b0y",
+              "-sin(th)*sin(ps)"
+            ],
+            [
+              "b0z",
+              "cos(th)"
+            ],
+            [
+              "b1x",
+              "sin(ps)"
+            ],
+            [
+              "b1y",
+              "-cos(ps)"
+            ],
+            [
+              "cur0",
+              "100*accel_channel0_scaled"
+            ],
+            [
+              "cur1",
+              "100*accel_channel1_scaled"
+            ],
+            [
+              "pay",
+              "clip(100*pure_u0,-100*available_accel0_scaled,100*available_accel0_scaled)"
+            ],
+            [
+              "paz",
+              "clip(100*pure_u1,-100*available_accel1_scaled,100*available_accel1_scaled)"
+            ],
+            [
+              "ray",
+              "clip(100*pn_residual_u0,-100*available_accel0_scaled,100*available_accel0_scaled)"
+            ],
+            [
+              "raz",
+              "clip(100*pn_residual_u1,-100*available_accel1_scaled,100*available_accel1_scaled)"
+            ],
+            [
+              "grx",
+              "10000*goal_distance_scaled*goal_los_x"
+            ],
+            [
+              "gry",
+              "10000*goal_distance_scaled*goal_los_y"
+            ],
+            [
+              "grz",
+              "10000*goal_distance_scaled*goal_los_z"
+            ],
+            [
+              "gvx",
+              "400*goal_radial_velocity_scaled*goal_los_x+1000*goal_distance_scaled*goal_los_rate_x_scaled"
+            ],
+            [
+              "gvy",
+              "400*goal_radial_velocity_scaled*goal_los_y+1000*goal_distance_scaled*goal_los_rate_y_scaled"
+            ],
+            [
+              "gvz",
+              "400*goal_radial_velocity_scaled*goal_los_z+1000*goal_distance_scaled*goal_los_rate_z_scaled"
+            ],
+            [
+              "k",
+              "0.2*(1.5-0.2*(1-exp(-1.5/0.2)))"
+            ],
+            [
+              "pdy",
+              "0.5*pay*1.5**2+(cur0-pay)*k"
+            ],
+            [
+              "pdz",
+              "0.5*paz*1.5**2+(cur1-paz)*k"
+            ],
+            [
+              "rdy",
+              "0.5*ray*1.5**2+(cur0-ray)*k"
+            ],
+            [
+              "rdz",
+              "0.5*raz*1.5**2+(cur1-raz)*k"
+            ],
+            [
+              "pdx",
+              "pdy*b0x+pdz*b1x"
+            ],
+            [
+              "pdyw",
+              "pdy*b0y+pdz*b1y"
+            ],
+            [
+              "pdzw",
+              "pdy*b0z-0.5*9.81*1.5**2"
+            ],
+            [
+              "rdx",
+              "rdy*b0x+rdz*b1x"
+            ],
+            [
+              "rdyw",
+              "rdy*b0y+rdz*b1y"
+            ],
+            [
+              "rdzw",
+              "rdy*b0z-0.5*9.81*1.5**2"
+            ],
+            [
+              "pg",
+              "hypot(hypot(grx+gvx*1.5-pdx,gry+gvy*1.5-pdyw),grz+gvz*1.5-pdzw)/10000"
+            ],
+            [
+              "rg",
+              "hypot(hypot(grx+gvx*1.5-rdx,gry+gvy*1.5-rdyw),grz+gvz*1.5-rdzw)/10000"
+            ],
+            [
+              "adv",
+              "pg-rg"
+            ]
+          ],
+          "time_energy_threat_margin": [
+            [
+              "gt",
+              "goal_distance_scaled/maximum(-goal_radial_velocity_scaled,0.001)"
+            ],
+            [
+              "p1t",
+              "p1_distance_scaled/maximum(-p1_radial_velocity_scaled,0.001)"
+            ],
+            [
+              "p2t",
+              "p2_distance_scaled/maximum(-p2_radial_velocity_scaled,0.001)"
+            ],
+            [
+              "fastt",
+              "minimum(p1t,p2t)"
+            ],
+            [
+              "time_pressure",
+              "(gt-fastt)/maximum(gt,0.05)"
+            ],
+            [
+              "p1_pressure",
+              "maximum(-p1_radial_velocity_scaled,0)/(maximum(p1t,0.25)*maximum(p1_accel_scaled,0.1))"
+            ],
+            [
+              "p2_pressure",
+              "maximum(-p2_radial_velocity_scaled,0)/(maximum(p2t,0.25)*maximum(p2_accel_scaled,0.1))"
+            ],
+            [
+              "threat_pressure",
+              "maximum(p1_pressure,p2_pressure)"
+            ],
+            [
+              "av0",
+              "maximum(available_accel0_scaled,0.05)"
+            ],
+            [
+              "av1",
+              "maximum(available_accel1_scaled,0.05)"
+            ],
+            [
+              "pure_load",
+              "hypot(pure_u0/av0,pure_u1/av1)"
+            ],
+            [
+              "res_load",
+              "hypot(pn_residual_u0/av0,pn_residual_u1/av1)"
+            ],
+            [
+              "reserve_gap",
+              "pure_load-res_load"
+            ],
+            [
+              "low_speed",
+              "maximum(0.84-speed_scaled,0)"
+            ],
+            [
+              "low_alt",
+              "maximum(-altitude_error_scaled,0)"
+            ],
+            [
+              "margin",
+              "time_pressure+0.2*threat_pressure+0.25*reserve_gap+3*low_speed+3*low_alt"
+            ]
+          ]
+        }
+      },
+      "dev_medium_success": 150,
+      "confirm": {
+        "medium": 148
+      },
+      "complexity": {
+        "splits": 5,
+        "leaves": 6
+      }
+    }
+  },
+  "model": "gpt-5.6",
+  "ablate": null,
+  "frozen_unix": 1796085860.6165884
+}

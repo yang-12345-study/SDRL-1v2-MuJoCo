@@ -1,0 +1,410 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="252pt" height="416.5pt" viewBox="0 0 252 416.5" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-08T13:20:17.322623</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.1, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 416.5 
+L 252 416.5 
+L 252 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="line2d_1">
+    <path d="M 80 213.5 
+L 80 228.75 
+L 94 228.75 
+" clip-path="url(#pc5680ddc43)" style="fill: none; stroke: #a0a9ae; stroke-width: 1.05; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 80 213.5 
+L 80 253.25 
+L 94 253.25 
+" clip-path="url(#pc5680ddc43)" style="fill: none; stroke: #a0a9ae; stroke-width: 1.05; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 62 178.5 
+L 62 199 
+L 76 199 
+" clip-path="url(#pc5680ddc43)" style="fill: none; stroke: #a0a9ae; stroke-width: 1.05; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_4">
+    <path d="M 62 178.5 
+L 62 277.75 
+L 76 277.75 
+" clip-path="url(#pc5680ddc43)" style="fill: none; stroke: #a0a9ae; stroke-width: 1.05; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_5">
+    <path d="M 44 129.5 
+L 44 144.75 
+L 58 144.75 
+" clip-path="url(#pc5680ddc43)" style="fill: none; stroke: #a0a9ae; stroke-width: 1.05; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_6">
+    <path d="M 44 129.5 
+L 44 169.25 
+L 58 169.25 
+" clip-path="url(#pc5680ddc43)" style="fill: none; stroke: #a0a9ae; stroke-width: 1.05; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_7">
+    <path d="M 62 360.5 
+L 62 375.75 
+L 76 375.75 
+" clip-path="url(#pc5680ddc43)" style="fill: none; stroke: #a0a9ae; stroke-width: 1.05; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_8">
+    <path d="M 62 360.5 
+L 62 400.25 
+L 76 400.25 
+" clip-path="url(#pc5680ddc43)" style="fill: none; stroke: #a0a9ae; stroke-width: 1.05; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_9">
+    <path d="M 44 311.5 
+L 44 326.75 
+L 58 326.75 
+" clip-path="url(#pc5680ddc43)" style="fill: none; stroke: #a0a9ae; stroke-width: 1.05; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_10">
+    <path d="M 44 311.5 
+L 44 351.25 
+L 58 351.25 
+" clip-path="url(#pc5680ddc43)" style="fill: none; stroke: #a0a9ae; stroke-width: 1.05; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_11">
+    <path d="M 26 94.5 
+L 26 115 
+L 40 115 
+" clip-path="url(#pc5680ddc43)" style="fill: none; stroke: #a0a9ae; stroke-width: 1.05; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_12">
+    <path d="M 26 94.5 
+L 26 302.25 
+L 40 302.25 
+" clip-path="url(#pc5680ddc43)" style="fill: none; stroke: #a0a9ae; stroke-width: 1.05; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_13">
+    <path d="M 8 45.5 
+L 8 60.75 
+L 22 60.75 
+" clip-path="url(#pc5680ddc43)" style="fill: none; stroke: #a0a9ae; stroke-width: 1.05; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_14">
+    <path d="M 8 45.5 
+L 8 85.25 
+L 22 85.25 
+" clip-path="url(#pc5680ddc43)" style="fill: none; stroke: #a0a9ae; stroke-width: 1.05; stroke-linecap: square"/>
+   </g>
+   <g id="patch_2">
+    <path d="M 7 27 
+L 235.541563 27 
+Q 238.541563 27 238.541563 30 
+L 238.541563 42.5 
+Q 238.541563 45.5 235.541563 45.5 
+L 7 45.5 
+Q 4 45.5 4 42.5 
+L 4 30 
+Q 4 27 7 27 
+z
+" clip-path="url(#pc5680ddc43)" style="fill: #e9eef1; stroke: #748e9f; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 25 51.5 
+L 92.309844 51.5 
+Q 95.309844 51.5 95.309844 54.5 
+L 95.309844 67 
+Q 95.309844 70 92.309844 70 
+L 25 70 
+Q 22 70 22 67 
+L 22 54.5 
+Q 22 51.5 25 51.5 
+z
+" clip-path="url(#pc5680ddc43)" style="fill: #f0c8a7; stroke: #2f3e46; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 25 76 
+L 216.565234 76 
+Q 219.565234 76 219.565234 79 
+L 219.565234 91.5 
+Q 219.565234 94.5 216.565234 94.5 
+L 25 94.5 
+Q 22 94.5 22 91.5 
+L 22 79 
+Q 22 76 25 76 
+z
+" clip-path="url(#pc5680ddc43)" style="fill: #e9eef1; stroke: #748e9f; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 43 100.5 
+L 236.325 100.5 
+Q 239.325 100.5 239.325 103.5 
+L 239.325 126.5 
+Q 239.325 129.5 236.325 129.5 
+L 43 129.5 
+Q 40 129.5 40 126.5 
+L 40 103.5 
+Q 40 100.5 43 100.5 
+z
+" clip-path="url(#pc5680ddc43)" style="fill: #e9eef1; stroke: #748e9f; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 61 135.5 
+L 114.142734 135.5 
+Q 117.142734 135.5 117.142734 138.5 
+L 117.142734 151 
+Q 117.142734 154 114.142734 154 
+L 61 154 
+Q 58 154 58 151 
+L 58 138.5 
+Q 58 135.5 61 135.5 
+z
+" clip-path="url(#pc5680ddc43)" style="fill: #c8d9e4; stroke: #2f3e46; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 61 160 
+L 206.813984 160 
+Q 209.813984 160 209.813984 163 
+L 209.813984 175.5 
+Q 209.813984 178.5 206.813984 178.5 
+L 61 178.5 
+Q 58 178.5 58 175.5 
+L 58 163 
+Q 58 160 61 160 
+z
+" clip-path="url(#pc5680ddc43)" style="fill: #e9eef1; stroke: #748e9f; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 79 184.5 
+L 234.962188 184.5 
+Q 237.962188 184.5 237.962188 187.5 
+L 237.962188 210.5 
+Q 237.962188 213.5 234.962188 213.5 
+L 79 213.5 
+Q 76 213.5 76 210.5 
+L 76 187.5 
+Q 76 184.5 79 184.5 
+z
+" clip-path="url(#pc5680ddc43)" style="fill: #e9eef1; stroke: #748e9f; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 97 219.5 
+L 150.142734 219.5 
+Q 153.142734 219.5 153.142734 222.5 
+L 153.142734 235 
+Q 153.142734 238 150.142734 238 
+L 97 238 
+Q 94 238 94 235 
+L 94 222.5 
+Q 94 219.5 97 219.5 
+z
+" clip-path="url(#pc5680ddc43)" style="fill: #c8d9e4; stroke: #2f3e46; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 97 244 
+L 164.309844 244 
+Q 167.309844 244 167.309844 247 
+L 167.309844 259.5 
+Q 167.309844 262.5 164.309844 262.5 
+L 97 262.5 
+Q 94 262.5 94 259.5 
+L 94 247 
+Q 94 244 97 244 
+z
+" clip-path="url(#pc5680ddc43)" style="fill: #f0c8a7; stroke: #2f3e46; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 79 268.5 
+L 146.309844 268.5 
+Q 149.309844 268.5 149.309844 271.5 
+L 149.309844 284 
+Q 149.309844 287 146.309844 287 
+L 79 287 
+Q 76 287 76 284 
+L 76 271.5 
+Q 76 268.5 79 268.5 
+z
+" clip-path="url(#pc5680ddc43)" style="fill: #f0c8a7; stroke: #2f3e46; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 43 293 
+L 207.417031 293 
+Q 210.417031 293 210.417031 296 
+L 210.417031 308.5 
+Q 210.417031 311.5 207.417031 311.5 
+L 43 311.5 
+Q 40 311.5 40 308.5 
+L 40 296 
+Q 40 293 43 293 
+z
+" clip-path="url(#pc5680ddc43)" style="fill: #e9eef1; stroke: #748e9f; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 61 317.5 
+L 128.309844 317.5 
+Q 131.309844 317.5 131.309844 320.5 
+L 131.309844 333 
+Q 131.309844 336 128.309844 336 
+L 61 336 
+Q 58 336 58 333 
+L 58 320.5 
+Q 58 317.5 61 317.5 
+z
+" clip-path="url(#pc5680ddc43)" style="fill: #f0c8a7; stroke: #2f3e46; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 61 342 
+L 218.334141 342 
+Q 221.334141 342 221.334141 345 
+L 221.334141 357.5 
+Q 221.334141 360.5 218.334141 360.5 
+L 61 360.5 
+Q 58 360.5 58 357.5 
+L 58 345 
+Q 58 342 61 342 
+z
+" clip-path="url(#pc5680ddc43)" style="fill: #e9eef1; stroke: #748e9f; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 79 366.5 
+L 146.309844 366.5 
+Q 149.309844 366.5 149.309844 369.5 
+L 149.309844 382 
+Q 149.309844 385 146.309844 385 
+L 79 385 
+Q 76 385 76 382 
+L 76 369.5 
+Q 76 366.5 79 366.5 
+z
+" clip-path="url(#pc5680ddc43)" style="fill: #f0c8a7; stroke: #2f3e46; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 79 391 
+L 132.142734 391 
+Q 135.142734 391 135.142734 394 
+L 135.142734 406.5 
+Q 135.142734 409.5 132.142734 409.5 
+L 79 409.5 
+Q 76 409.5 76 406.5 
+L 76 394 
+Q 76 391 79 391 
+z
+" clip-path="url(#pc5680ddc43)" style="fill: #c8d9e4; stroke: #2f3e46; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'Times New Roman'; text-anchor: start; fill: #2f3e46" x="4" y="13.117031" transform="rotate(-0 4 13.117031)">(b) Gym Aero expert-selection rule</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 7.4px; font-family: 'Times New Roman'; text-anchor: start; fill: #23852c" x="81.5" y="224.65293" transform="rotate(-0 81.5 224.65293)">Yes</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 7.4px; font-family: 'Times New Roman'; text-anchor: start; fill: #cf3034" x="81.5" y="249.15293" transform="rotate(-0 81.5 249.15293)">No</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 7.4px; font-family: 'Times New Roman'; text-anchor: start; fill: #23852c" x="63.5" y="194.90293" transform="rotate(-0 63.5 194.90293)">Yes</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 7.4px; font-family: 'Times New Roman'; text-anchor: start; fill: #cf3034" x="63.5" y="273.65293" transform="rotate(-0 63.5 273.65293)">No</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 7.4px; font-family: 'Times New Roman'; text-anchor: start; fill: #23852c" x="45.5" y="140.65293" transform="rotate(-0 45.5 140.65293)">Yes</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 7.4px; font-family: 'Times New Roman'; text-anchor: start; fill: #cf3034" x="45.5" y="165.15293" transform="rotate(-0 45.5 165.15293)">No</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 7.4px; font-family: 'Times New Roman'; text-anchor: start; fill: #23852c" x="63.5" y="371.65293" transform="rotate(-0 63.5 371.65293)">Yes</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 7.4px; font-family: 'Times New Roman'; text-anchor: start; fill: #cf3034" x="63.5" y="396.15293" transform="rotate(-0 63.5 396.15293)">No</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 7.4px; font-family: 'Times New Roman'; text-anchor: start; fill: #23852c" x="45.5" y="322.65293" transform="rotate(-0 45.5 322.65293)">Yes</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 7.4px; font-family: 'Times New Roman'; text-anchor: start; fill: #cf3034" x="45.5" y="347.15293" transform="rotate(-0 45.5 347.15293)">No</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 7.4px; font-family: 'Times New Roman'; text-anchor: start; fill: #23852c" x="27.5" y="110.90293" transform="rotate(-0 27.5 110.90293)">Yes</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 7.4px; font-family: 'Times New Roman'; text-anchor: start; fill: #cf3034" x="27.5" y="298.15293" transform="rotate(-0 27.5 298.15293)">No</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 7.4px; font-family: 'Times New Roman'; text-anchor: start; fill: #23852c" x="9.5" y="56.65293" transform="rotate(-0 9.5 56.65293)">Yes</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 7.4px; font-family: 'Times New Roman'; text-anchor: start; fill: #cf3034" x="9.5" y="81.15293" transform="rotate(-0 9.5 81.15293)">No</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 8.5px; font-family: 'Times New Roman'; text-anchor: start; fill: #2f3e46" x="12.5" y="38.284023" transform="rotate(-0 12.5 38.284023)">Predicted altitude under Pure RL after 3 s not exceeding 800 m?</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 8.5px; font-family: 'Times New Roman'; text-anchor: start; fill: #2f3e46" x="30.5" y="63.642656" transform="rotate(-0 30.5 63.642656)">L1: Residual RL</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 8.5px; font-family: 'Times New Roman'; text-anchor: start; fill: #2f3e46" x="30.5" y="87.284023" transform="rotate(-0 30.5 87.284023)">Minimum interceptor threat time not exceeding 10 s?</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 8.5px; font-family: 'Times New Roman'; fill: #2f3e46" transform="translate(48.5 112.590408)">Predicted escape advantage of Residual over Pure not</text>
+    <text style="font-size: 8.5px; font-family: 'Times New Roman'; fill: #2f3e46" transform="translate(48.5 121.477639)">exceeding −100 m?</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 8.5px; font-family: 'Times New Roman'; text-anchor: start; fill: #2f3e46" x="66.5" y="147.563633" transform="rotate(-0 66.5 147.563633)">L2: Pure RL</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 8.5px; font-family: 'Times New Roman'; text-anchor: start; fill: #2f3e46" x="66.5" y="171.284023" transform="rotate(-0 66.5 171.284023)">Lateral position not exceeding −200 m?</text>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 8.5px; font-family: 'Times New Roman'; fill: #2f3e46" transform="translate(84.5 196.590408)">Heading error to the goal greater than −0.2</text>
+    <text style="font-size: 8.5px; font-family: 'Times New Roman'; fill: #2f3e46" transform="translate(84.5 206.336272)">rad?</text>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 8.5px; font-family: 'Times New Roman'; text-anchor: start; fill: #2f3e46" x="102.5" y="231.563633" transform="rotate(-0 102.5 231.563633)">L3: Pure RL</text>
+   </g>
+   <g id="text_24">
+    <text style="font-size: 8.5px; font-family: 'Times New Roman'; text-anchor: start; fill: #2f3e46" x="102.5" y="256.142656" transform="rotate(-0 102.5 256.142656)">L4: Residual RL</text>
+   </g>
+   <g id="text_25">
+    <text style="font-size: 8.5px; font-family: 'Times New Roman'; text-anchor: start; fill: #2f3e46" x="84.5" y="280.642656" transform="rotate(-0 84.5 280.642656)">L5: Residual RL</text>
+   </g>
+   <g id="text_26">
+    <text style="font-size: 8.5px; font-family: 'Times New Roman'; text-anchor: start; fill: #2f3e46" x="48.5" y="304.284023" transform="rotate(-0 48.5 304.284023)">Pure RL pitch command not exceeding −0.5?</text>
+   </g>
+   <g id="text_27">
+    <text style="font-size: 8.5px; font-family: 'Times New Roman'; text-anchor: start; fill: #2f3e46" x="66.5" y="329.642656" transform="rotate(-0 66.5 329.642656)">L6: Residual RL</text>
+   </g>
+   <g id="text_28">
+    <text style="font-size: 8.5px; font-family: 'Times New Roman'; text-anchor: start; fill: #2f3e46" x="66.5" y="353.284023" transform="rotate(-0 66.5 353.284023)">Distance to the goal not exceeding 3.5 km?</text>
+   </g>
+   <g id="text_29">
+    <text style="font-size: 8.5px; font-family: 'Times New Roman'; text-anchor: start; fill: #2f3e46" x="84.5" y="378.642656" transform="rotate(-0 84.5 378.642656)">L7: Residual RL</text>
+   </g>
+   <g id="text_30">
+    <text style="font-size: 8.5px; font-family: 'Times New Roman'; text-anchor: start; fill: #2f3e46" x="84.5" y="403.063633" transform="rotate(-0 84.5 403.063633)">L8: Pure RL</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pc5680ddc43">
+   <rect x="0" y="0" width="252" height="416.5"/>
+  </clipPath>
+ </defs>
+</svg>

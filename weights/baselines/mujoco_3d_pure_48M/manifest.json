@@ -1,0 +1,23 @@
+{
+  "domain": "3d",
+  "method": "pure",
+  "training_band": "medium",
+  "reward_profile": "pure",
+  "trained_task_transitions": 48005120,
+  "source_task_transitions": 0,
+  "source_actor_decisions": 0,
+  "actor_or_gate_decisions": 48005120,
+  "source_code_manifest_sha256": "1ac26ab06ac3445cc3d6f21e694475b0c92d81809c2b48c60b398f174b676952",
+  "experts": {
+    "pure": "1de1f9ea97c005a0aa93076ae50812caf2b1dde97b188f6b2bc77cabacdf4dcf",
+    "residual": "b559f97268fe96c304392fe69b8f5fac4b11bc3cf122f54ecebeafca5e00540c"
+  },
+  "gate": null,
+  "files": {
+    "model.zip": "5093187ede20b8a5643b87443760f9eae380516038664408cea9193e5ed0936b",
+    "vecnormalize.pkl": "7fb49b20e54af6b6f0ea1ca09e932219312b9c8353f8cf1bf4ae0f41e54b8852",
+    "rng.pkl": "7b19f781233c0bc4906d3cd17b1cb2417fcc9d1f47d5633f46a63c9e96a0f2d6"
+  },
+  "smoke": false,
+  "resume": "learner,optimizer,normalizer,RNG saved; fresh environment trajectories"
+}

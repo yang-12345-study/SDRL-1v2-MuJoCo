@@ -1,0 +1,14 @@
+{
+ "complexity": {
+  "conditions": 11,
+  "rules": 5
+ },
+ "decision_sha256": "8e0ad8326db80fbb166e4e0a09c0af460c62e7fe794dc7e208f7045264d46d3a",
+ "decisions": 26089,
+ "feature_columns": 34,
+ "kind": "table",
+ "pack_sha256": "c440038738786fdacd8fcd580911236600ec6f8f077bfd080946232035dafae0",
+ "rule_sha256": "b4d4d07dd59feefcf3fc3c98abcf30d68fc03263136f67d93cd1f44a61b4f69e",
+ "tag": "3d_r1_k3",
+ "teacher_agreement": 0.6243
+}

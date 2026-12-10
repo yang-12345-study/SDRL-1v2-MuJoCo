@@ -1,0 +1,1587 @@
+{
+  "run_id": "M5_claude_v14",
+  "workers": 96,
+  "limits": {
+    "max_splits": 31,
+    "max_depth": 10,
+    "max_rules": 24,
+    "max_conditions": 60
+  },
+  "dagger": 64,
+  "replay_eps": 15,
+  "replays_per_ep": 8,
+  "jobs": [
+    {
+      "domain": "3d",
+      "tag": "3d_r3_k4",
+      "policy": {
+        "kind": "table",
+        "default": 1,
+        "rules": [
+          {
+            "conditions": [
+              [
+                "goal_distance_scaled",
+                "<",
+                0.05
+              ]
+            ],
+            "expert": 1
+          },
+          {
+            "conditions": [
+              [
+                "threat_zem",
+                "<",
+                5000
+              ],
+              [
+                "pn_evasion_gain",
+                "<",
+                -100
+              ],
+              [
+                "pure_goal_align",
+                "<",
+                0.0
+              ]
+            ],
+            "expert": 0
+          },
+          {
+            "conditions": [
+              [
+                "threat_zem",
+                "<",
+                5000
+              ],
+              [
+                "goal_vert_err",
+                ">",
+                16
+              ],
+              [
+                "pn_perp_demand",
+                "<",
+                0.8
+              ]
+            ],
+            "expert": 0
+          },
+          {
+            "conditions": [
+              [
+                "threat_zem",
+                "<",
+                1000
+              ],
+              [
+                "min_tgo_s",
+                "<",
+                4
+              ],
+              [
+                "pn_evasion_gain",
+                "<",
+                0
+              ]
+            ],
+            "expert": 0
+          },
+          {
+            "conditions": [
+              [
+                "threat_zem",
+                "<",
+                5000
+              ],
+              [
+                "pure_goal_align",
+                "<",
+                -0.5
+              ]
+            ],
+            "expert": 0
+          }
+        ],
+        "features": {
+          "goal_vert_err": [
+            [
+              "th",
+              "theta_over_pi*pi"
+            ],
+            [
+              "out",
+              "(arcsin(clip(goal_los_y,-1,1)) - th)*180/pi"
+            ]
+          ],
+          "min_tgo_s": [
+            [
+              "d1",
+              "p1_distance_scaled*10000"
+            ],
+            [
+              "c1",
+              "maximum(-400*p1_radial_velocity_scaled, 1e-3)"
+            ],
+            [
+              "t1",
+              "minimum(d1/c1, 1000)"
+            ],
+            [
+              "d2",
+              "p2_distance_scaled*10000"
+            ],
+            [
+              "c2",
+              "maximum(-400*p2_radial_velocity_scaled, 1e-3)"
+            ],
+            [
+              "t2",
+              "minimum(d2/c2, 1000)"
+            ],
+            [
+              "t",
+              "minimum(t1,t2)"
+            ]
+          ],
+          "pn_evasion_gain": [
+            [
+              "th",
+              "theta_over_pi*pi"
+            ],
+            [
+              "ps",
+              "psi_over_pi*pi"
+            ],
+            [
+              "dax",
+              "100*(delta_u0*(-sin(th)*cos(ps)) + delta_u1*sin(ps))"
+            ],
+            [
+              "day",
+              "100*(delta_u0*cos(th))"
+            ],
+            [
+              "daz",
+              "100*(delta_u0*sin(th)*sin(ps) + delta_u1*cos(ps))"
+            ],
+            [
+              "d1",
+              "p1_distance_scaled*10000"
+            ],
+            [
+              "vr1",
+              "400*p1_radial_velocity_scaled"
+            ],
+            [
+              "ax",
+              "vr1*p1_los_x + 0.1*p1_los_rate_x_scaled*maximum(d1,20)"
+            ],
+            [
+              "ay",
+              "vr1*p1_los_y + 0.1*p1_los_rate_y_scaled*maximum(d1,20)"
+            ],
+            [
+              "az",
+              "vr1*p1_los_z + 0.1*p1_los_rate_z_scaled*maximum(d1,20)"
+            ],
+            [
+              "t1",
+              "clip(-(d1*vr1)/(ax**2+ay**2+az**2+1e-6), 0, 1e4)"
+            ],
+            [
+              "mx1",
+              "d1*p1_los_x+ax*t1"
+            ],
+            [
+              "my1",
+              "d1*p1_los_y+ay*t1"
+            ],
+            [
+              "mz1",
+              "d1*p1_los_z+az*t1"
+            ],
+            [
+              "n1",
+              "sqrt(mx1**2+my1**2+mz1**2)+1e-3"
+            ],
+            [
+              "tt1",
+              "minimum(t1, 1.0)"
+            ],
+            [
+              "g1",
+              "-(dax*mx1+day*my1+daz*mz1)/n1*0.5*tt1*(2*t1-tt1)"
+            ],
+            [
+              "d2",
+              "p2_distance_scaled*10000"
+            ],
+            [
+              "vr2",
+              "400*p2_radial_velocity_scaled"
+            ],
+            [
+              "bx",
+              "vr2*p2_los_x + 0.1*p2_los_rate_x_scaled*maximum(d2,20)"
+            ],
+            [
+              "by",
+              "vr2*p2_los_y + 0.1*p2_los_rate_y_scaled*maximum(d2,20)"
+            ],
+            [
+              "bz",
+              "vr2*p2_los_z + 0.1*p2_los_rate_z_scaled*maximum(d2,20)"
+            ],
+            [
+              "t2",
+              "clip(-(d2*vr2)/(bx**2+by**2+bz**2+1e-6), 0, 1e4)"
+            ],
+            [
+              "mx2",
+              "d2*p2_los_x+bx*t2"
+            ],
+            [
+              "my2",
+              "d2*p2_los_y+by*t2"
+            ],
+            [
+              "mz2",
+              "d2*p2_los_z+bz*t2"
+            ],
+            [
+              "n2",
+              "sqrt(mx2**2+my2**2+mz2**2)+1e-3"
+            ],
+            [
+              "tt2",
+              "minimum(t2, 1.0)"
+            ],
+            [
+              "g2",
+              "-(dax*mx2+day*my2+daz*mz2)/n2*0.5*tt2*(2*t2-tt2)"
+            ],
+            [
+              "w1",
+              "where(vr1<0, 1/(t1+1), 0)"
+            ],
+            [
+              "w2",
+              "where(vr2<0, 1/(t2+1), 0)"
+            ],
+            [
+              "g",
+              "where(w1+w2>0, where(w1>=w2, g1, g2), 0)"
+            ]
+          ],
+          "pn_perp_demand": [
+            [
+              "th",
+              "theta_over_pi*pi"
+            ],
+            [
+              "ps",
+              "psi_over_pi*pi"
+            ],
+            [
+              "ex",
+              "-sin(th)*cos(ps)"
+            ],
+            [
+              "ey",
+              "cos(th)"
+            ],
+            [
+              "ez",
+              "sin(th)*sin(ps)"
+            ],
+            [
+              "fx",
+              "sin(ps)"
+            ],
+            [
+              "fz",
+              "cos(ps)"
+            ],
+            [
+              "aRx",
+              "100*(pn_residual_u0*ex+pn_residual_u1*fx)"
+            ],
+            [
+              "aRy",
+              "100*pn_residual_u0*ey"
+            ],
+            [
+              "aRz",
+              "100*(pn_residual_u0*ez+pn_residual_u1*fz)"
+            ],
+            [
+              "d1",
+              "p1_distance_scaled*10000"
+            ],
+            [
+              "vr1",
+              "400*p1_radial_velocity_scaled"
+            ],
+            [
+              "vp1",
+              "0.1*p1_los_rate_norm*maximum(d1,20)"
+            ],
+            [
+              "t1",
+              "where(vr1<0, -d1*vr1/(vr1**2+vp1**2+1e-6), 999)"
+            ],
+            [
+              "d2",
+              "p2_distance_scaled*10000"
+            ],
+            [
+              "vr2",
+              "400*p2_radial_velocity_scaled"
+            ],
+            [
+              "vp2",
+              "0.1*p2_los_rate_norm*maximum(d2,20)"
+            ],
+            [
+              "t2",
+              "where(vr2<0, -d2*vr2/(vr2**2+vp2**2+1e-6), 999)"
+            ],
+            [
+              "s",
+              "where(t1<=t2,1.0,0.0)"
+            ],
+            [
+              "lx",
+              "s*p1_los_x+(1-s)*p2_los_x"
+            ],
+            [
+              "ly",
+              "s*p1_los_y+(1-s)*p2_los_y"
+            ],
+            [
+              "lz",
+              "s*p1_los_z+(1-s)*p2_los_z"
+            ],
+            [
+              "cR",
+              "aRx*lx+aRy*ly+aRz*lz"
+            ],
+            [
+              "pR",
+              "sqrt(maximum(aRx**2+aRy**2+aRz**2-cR**2,0))"
+            ],
+            [
+              "out",
+              "3*pR/80"
+            ]
+          ],
+          "pure_goal_align": [
+            [
+              "th",
+              "theta_over_pi*pi"
+            ],
+            [
+              "ps",
+              "psi_over_pi*pi"
+            ],
+            [
+              "dx",
+              "cos(th)*cos(ps)"
+            ],
+            [
+              "dy",
+              "sin(th)"
+            ],
+            [
+              "dz",
+              "-cos(th)*sin(ps)"
+            ],
+            [
+              "c",
+              "dx*goal_los_x+dy*goal_los_y+dz*goal_los_z"
+            ],
+            [
+              "gx",
+              "goal_los_x-c*dx"
+            ],
+            [
+              "gy",
+              "goal_los_y-c*dy"
+            ],
+            [
+              "gz",
+              "goal_los_z-c*dz"
+            ],
+            [
+              "gn",
+              "sqrt(gx**2+gy**2+gz**2)+1e-6"
+            ],
+            [
+              "ax",
+              "pure_u0*(-sin(th)*cos(ps)) + pure_u1*sin(ps)"
+            ],
+            [
+              "ay",
+              "pure_u0*cos(th)"
+            ],
+            [
+              "az",
+              "pure_u0*sin(th)*sin(ps) + pure_u1*cos(ps)"
+            ],
+            [
+              "an",
+              "sqrt(ax**2+ay**2+az**2)+1e-6"
+            ],
+            [
+              "out",
+              "(ax*gx+ay*gy+az*gz)/(an*gn)"
+            ]
+          ],
+          "threat_zem": [
+            [
+              "d1",
+              "p1_distance_scaled*10000"
+            ],
+            [
+              "vr1",
+              "400*p1_radial_velocity_scaled"
+            ],
+            [
+              "ax",
+              "vr1*p1_los_x + 0.1*p1_los_rate_x_scaled*maximum(d1,20)"
+            ],
+            [
+              "ay",
+              "vr1*p1_los_y + 0.1*p1_los_rate_y_scaled*maximum(d1,20)"
+            ],
+            [
+              "az",
+              "vr1*p1_los_z + 0.1*p1_los_rate_z_scaled*maximum(d1,20)"
+            ],
+            [
+              "t1",
+              "clip(-(d1*vr1)/(ax**2+ay**2+az**2+1e-6), 0, 1e4)"
+            ],
+            [
+              "m1",
+              "sqrt((d1*p1_los_x+ax*t1)**2+(d1*p1_los_y+ay*t1)**2+(d1*p1_los_z+az*t1)**2)"
+            ],
+            [
+              "d2",
+              "p2_distance_scaled*10000"
+            ],
+            [
+              "vr2",
+              "400*p2_radial_velocity_scaled"
+            ],
+            [
+              "bx",
+              "vr2*p2_los_x + 0.1*p2_los_rate_x_scaled*maximum(d2,20)"
+            ],
+            [
+              "by",
+              "vr2*p2_los_y + 0.1*p2_los_rate_y_scaled*maximum(d2,20)"
+            ],
+            [
+              "bz",
+              "vr2*p2_los_z + 0.1*p2_los_rate_z_scaled*maximum(d2,20)"
+            ],
+            [
+              "t2",
+              "clip(-(d2*vr2)/(bx**2+by**2+bz**2+1e-6), 0, 1e4)"
+            ],
+            [
+              "m2",
+              "sqrt((d2*p2_los_x+bx*t2)**2+(d2*p2_los_y+by*t2)**2+(d2*p2_los_z+bz*t2)**2)"
+            ],
+            [
+              "s1",
+              "where(vr1 < 0, m1 / (1 + 0.0*t1), 1e4)"
+            ],
+            [
+              "s2",
+              "where(vr2 < 0, m2, 1e4)"
+            ],
+            [
+              "z",
+              "minimum(s1, s2)"
+            ]
+          ]
+        }
+      },
+      "round": 3,
+      "slot": 0
+    },
+    {
+      "domain": "3d",
+      "tag": "3d_r3_k3",
+      "policy": {
+        "kind": "table",
+        "default": 1,
+        "rules": [
+          {
+            "conditions": [
+              [
+                "goal_distance_scaled",
+                "<",
+                0.05
+              ]
+            ],
+            "expert": 1
+          },
+          {
+            "conditions": [
+              [
+                "threat_zem",
+                "<",
+                5000
+              ],
+              [
+                "pn_evasion_gain",
+                "<",
+                -100
+              ],
+              [
+                "pure_goal_align",
+                "<",
+                0.0
+              ]
+            ],
+            "expert": 0
+          },
+          {
+            "conditions": [
+              [
+                "threat_zem",
+                "<",
+                5000
+              ],
+              [
+                "theta_over_pi",
+                "<",
+                -0.09
+              ],
+              [
+                "pn_perp_demand",
+                "<",
+                0.8
+              ]
+            ],
+            "expert": 0
+          },
+          {
+            "conditions": [
+              [
+                "threat_zem",
+                "<",
+                1000
+              ],
+              [
+                "min_tgo_s",
+                "<",
+                4
+              ],
+              [
+                "pn_evasion_gain",
+                "<",
+                0
+              ]
+            ],
+            "expert": 0
+          },
+          {
+            "conditions": [
+              [
+                "threat_zem",
+                "<",
+                5000
+              ],
+              [
+                "pure_goal_align",
+                "<",
+                -0.5
+              ]
+            ],
+            "expert": 0
+          }
+        ],
+        "features": {
+          "min_tgo_s": [
+            [
+              "d1",
+              "p1_distance_scaled*10000"
+            ],
+            [
+              "c1",
+              "maximum(-400*p1_radial_velocity_scaled, 1e-3)"
+            ],
+            [
+              "t1",
+              "minimum(d1/c1, 1000)"
+            ],
+            [
+              "d2",
+              "p2_distance_scaled*10000"
+            ],
+            [
+              "c2",
+              "maximum(-400*p2_radial_velocity_scaled, 1e-3)"
+            ],
+            [
+              "t2",
+              "minimum(d2/c2, 1000)"
+            ],
+            [
+              "t",
+              "minimum(t1,t2)"
+            ]
+          ],
+          "pn_evasion_gain": [
+            [
+              "th",
+              "theta_over_pi*pi"
+            ],
+            [
+              "ps",
+              "psi_over_pi*pi"
+            ],
+            [
+              "dax",
+              "100*(delta_u0*(-sin(th)*cos(ps)) + delta_u1*sin(ps))"
+            ],
+            [
+              "day",
+              "100*(delta_u0*cos(th))"
+            ],
+            [
+              "daz",
+              "100*(delta_u0*sin(th)*sin(ps) + delta_u1*cos(ps))"
+            ],
+            [
+              "d1",
+              "p1_distance_scaled*10000"
+            ],
+            [
+              "vr1",
+              "400*p1_radial_velocity_scaled"
+            ],
+            [
+              "ax",
+              "vr1*p1_los_x + 0.1*p1_los_rate_x_scaled*maximum(d1,20)"
+            ],
+            [
+              "ay",
+              "vr1*p1_los_y + 0.1*p1_los_rate_y_scaled*maximum(d1,20)"
+            ],
+            [
+              "az",
+              "vr1*p1_los_z + 0.1*p1_los_rate_z_scaled*maximum(d1,20)"
+            ],
+            [
+              "t1",
+              "clip(-(d1*vr1)/(ax**2+ay**2+az**2+1e-6), 0, 1e4)"
+            ],
+            [
+              "mx1",
+              "d1*p1_los_x+ax*t1"
+            ],
+            [
+              "my1",
+              "d1*p1_los_y+ay*t1"
+            ],
+            [
+              "mz1",
+              "d1*p1_los_z+az*t1"
+            ],
+            [
+              "n1",
+              "sqrt(mx1**2+my1**2+mz1**2)+1e-3"
+            ],
+            [
+              "tt1",
+              "minimum(t1, 1.0)"
+            ],
+            [
+              "g1",
+              "-(dax*mx1+day*my1+daz*mz1)/n1*0.5*tt1*(2*t1-tt1)"
+            ],
+            [
+              "d2",
+              "p2_distance_scaled*10000"
+            ],
+            [
+              "vr2",
+              "400*p2_radial_velocity_scaled"
+            ],
+            [
+              "bx",
+              "vr2*p2_los_x + 0.1*p2_los_rate_x_scaled*maximum(d2,20)"
+            ],
+            [
+              "by",
+              "vr2*p2_los_y + 0.1*p2_los_rate_y_scaled*maximum(d2,20)"
+            ],
+            [
+              "bz",
+              "vr2*p2_los_z + 0.1*p2_los_rate_z_scaled*maximum(d2,20)"
+            ],
+            [
+              "t2",
+              "clip(-(d2*vr2)/(bx**2+by**2+bz**2+1e-6), 0, 1e4)"
+            ],
+            [
+              "mx2",
+              "d2*p2_los_x+bx*t2"
+            ],
+            [
+              "my2",
+              "d2*p2_los_y+by*t2"
+            ],
+            [
+              "mz2",
+              "d2*p2_los_z+bz*t2"
+            ],
+            [
+              "n2",
+              "sqrt(mx2**2+my2**2+mz2**2)+1e-3"
+            ],
+            [
+              "tt2",
+              "minimum(t2, 1.0)"
+            ],
+            [
+              "g2",
+              "-(dax*mx2+day*my2+daz*mz2)/n2*0.5*tt2*(2*t2-tt2)"
+            ],
+            [
+              "w1",
+              "where(vr1<0, 1/(t1+1), 0)"
+            ],
+            [
+              "w2",
+              "where(vr2<0, 1/(t2+1), 0)"
+            ],
+            [
+              "g",
+              "where(w1+w2>0, where(w1>=w2, g1, g2), 0)"
+            ]
+          ],
+          "pn_perp_demand": [
+            [
+              "th",
+              "theta_over_pi*pi"
+            ],
+            [
+              "ps",
+              "psi_over_pi*pi"
+            ],
+            [
+              "ex",
+              "-sin(th)*cos(ps)"
+            ],
+            [
+              "ey",
+              "cos(th)"
+            ],
+            [
+              "ez",
+              "sin(th)*sin(ps)"
+            ],
+            [
+              "fx",
+              "sin(ps)"
+            ],
+            [
+              "fz",
+              "cos(ps)"
+            ],
+            [
+              "aRx",
+              "100*(pn_residual_u0*ex+pn_residual_u1*fx)"
+            ],
+            [
+              "aRy",
+              "100*pn_residual_u0*ey"
+            ],
+            [
+              "aRz",
+              "100*(pn_residual_u0*ez+pn_residual_u1*fz)"
+            ],
+            [
+              "d1",
+              "p1_distance_scaled*10000"
+            ],
+            [
+              "vr1",
+              "400*p1_radial_velocity_scaled"
+            ],
+            [
+              "vp1",
+              "0.1*p1_los_rate_norm*maximum(d1,20)"
+            ],
+            [
+              "t1",
+              "where(vr1<0, -d1*vr1/(vr1**2+vp1**2+1e-6), 999)"
+            ],
+            [
+              "d2",
+              "p2_distance_scaled*10000"
+            ],
+            [
+              "vr2",
+              "400*p2_radial_velocity_scaled"
+            ],
+            [
+              "vp2",
+              "0.1*p2_los_rate_norm*maximum(d2,20)"
+            ],
+            [
+              "t2",
+              "where(vr2<0, -d2*vr2/(vr2**2+vp2**2+1e-6), 999)"
+            ],
+            [
+              "s",
+              "where(t1<=t2,1.0,0.0)"
+            ],
+            [
+              "lx",
+              "s*p1_los_x+(1-s)*p2_los_x"
+            ],
+            [
+              "ly",
+              "s*p1_los_y+(1-s)*p2_los_y"
+            ],
+            [
+              "lz",
+              "s*p1_los_z+(1-s)*p2_los_z"
+            ],
+            [
+              "cR",
+              "aRx*lx+aRy*ly+aRz*lz"
+            ],
+            [
+              "pR",
+              "sqrt(maximum(aRx**2+aRy**2+aRz**2-cR**2,0))"
+            ],
+            [
+              "out",
+              "3*pR/80"
+            ]
+          ],
+          "pure_goal_align": [
+            [
+              "th",
+              "theta_over_pi*pi"
+            ],
+            [
+              "ps",
+              "psi_over_pi*pi"
+            ],
+            [
+              "dx",
+              "cos(th)*cos(ps)"
+            ],
+            [
+              "dy",
+              "sin(th)"
+            ],
+            [
+              "dz",
+              "-cos(th)*sin(ps)"
+            ],
+            [
+              "c",
+              "dx*goal_los_x+dy*goal_los_y+dz*goal_los_z"
+            ],
+            [
+              "gx",
+              "goal_los_x-c*dx"
+            ],
+            [
+              "gy",
+              "goal_los_y-c*dy"
+            ],
+            [
+              "gz",
+              "goal_los_z-c*dz"
+            ],
+            [
+              "gn",
+              "sqrt(gx**2+gy**2+gz**2)+1e-6"
+            ],
+            [
+              "ax",
+              "pure_u0*(-sin(th)*cos(ps)) + pure_u1*sin(ps)"
+            ],
+            [
+              "ay",
+              "pure_u0*cos(th)"
+            ],
+            [
+              "az",
+              "pure_u0*sin(th)*sin(ps) + pure_u1*cos(ps)"
+            ],
+            [
+              "an",
+              "sqrt(ax**2+ay**2+az**2)+1e-6"
+            ],
+            [
+              "out",
+              "(ax*gx+ay*gy+az*gz)/(an*gn)"
+            ]
+          ],
+          "threat_zem": [
+            [
+              "d1",
+              "p1_distance_scaled*10000"
+            ],
+            [
+              "vr1",
+              "400*p1_radial_velocity_scaled"
+            ],
+            [
+              "ax",
+              "vr1*p1_los_x + 0.1*p1_los_rate_x_scaled*maximum(d1,20)"
+            ],
+            [
+              "ay",
+              "vr1*p1_los_y + 0.1*p1_los_rate_y_scaled*maximum(d1,20)"
+            ],
+            [
+              "az",
+              "vr1*p1_los_z + 0.1*p1_los_rate_z_scaled*maximum(d1,20)"
+            ],
+            [
+              "t1",
+              "clip(-(d1*vr1)/(ax**2+ay**2+az**2+1e-6), 0, 1e4)"
+            ],
+            [
+              "m1",
+              "sqrt((d1*p1_los_x+ax*t1)**2+(d1*p1_los_y+ay*t1)**2+(d1*p1_los_z+az*t1)**2)"
+            ],
+            [
+              "d2",
+              "p2_distance_scaled*10000"
+            ],
+            [
+              "vr2",
+              "400*p2_radial_velocity_scaled"
+            ],
+            [
+              "bx",
+              "vr2*p2_los_x + 0.1*p2_los_rate_x_scaled*maximum(d2,20)"
+            ],
+            [
+              "by",
+              "vr2*p2_los_y + 0.1*p2_los_rate_y_scaled*maximum(d2,20)"
+            ],
+            [
+              "bz",
+              "vr2*p2_los_z + 0.1*p2_los_rate_z_scaled*maximum(d2,20)"
+            ],
+            [
+              "t2",
+              "clip(-(d2*vr2)/(bx**2+by**2+bz**2+1e-6), 0, 1e4)"
+            ],
+            [
+              "m2",
+              "sqrt((d2*p2_los_x+bx*t2)**2+(d2*p2_los_y+by*t2)**2+(d2*p2_los_z+bz*t2)**2)"
+            ],
+            [
+              "s1",
+              "where(vr1 < 0, m1 / (1 + 0.0*t1), 1e4)"
+            ],
+            [
+              "s2",
+              "where(vr2 < 0, m2, 1e4)"
+            ],
+            [
+              "z",
+              "minimum(s1, s2)"
+            ]
+          ]
+        }
+      },
+      "round": 3,
+      "slot": 1
+    },
+    {
+      "domain": "3d",
+      "tag": "3d_r3_k7",
+      "policy": {
+        "kind": "table",
+        "default": 1,
+        "rules": [
+          {
+            "conditions": [
+              [
+                "goal_distance_scaled",
+                "<",
+                0.05
+              ]
+            ],
+            "expert": 1
+          },
+          {
+            "conditions": [
+              [
+                "threat_zem",
+                "<",
+                5000
+              ],
+              [
+                "pure_goal_align",
+                "<",
+                0.0
+              ],
+              [
+                "frontal_closing_cos",
+                ">",
+                0.77
+              ],
+              [
+                "pn_perp_demand",
+                "<",
+                1.3
+              ]
+            ],
+            "expert": 0
+          },
+          {
+            "conditions": [
+              [
+                "threat_zem",
+                "<",
+                5000
+              ],
+              [
+                "theta_over_pi",
+                "<",
+                -0.09
+              ],
+              [
+                "pn_perp_demand",
+                "<",
+                0.8
+              ]
+            ],
+            "expert": 0
+          },
+          {
+            "conditions": [
+              [
+                "threat_zem",
+                "<",
+                1000
+              ],
+              [
+                "min_tgo_s",
+                "<",
+                4
+              ],
+              [
+                "pn_evasion_gain",
+                "<",
+                0
+              ],
+              [
+                "pure_goal_align",
+                "<",
+                0.5
+              ]
+            ],
+            "expert": 0
+          },
+          {
+            "conditions": [
+              [
+                "threat_zem",
+                "<",
+                5000
+              ],
+              [
+                "pure_goal_align",
+                "<",
+                -0.5
+              ],
+              [
+                "imminent_closing_ratio",
+                ">",
+                0.4
+              ]
+            ],
+            "expert": 0
+          }
+        ],
+        "features": {
+          "frontal_closing_cos": [
+            [
+              "c1",
+              "p1_los_x*goal_los_x+p1_los_y*goal_los_y+p1_los_z*goal_los_z"
+            ],
+            [
+              "c2",
+              "p2_los_x*goal_los_x+p2_los_y*goal_los_y+p2_los_z*goal_los_z"
+            ],
+            [
+              "k1",
+              "where(p1_radial_velocity_scaled<0, c1, -1)"
+            ],
+            [
+              "k2",
+              "where(p2_radial_velocity_scaled<0, c2, -1)"
+            ],
+            [
+              "m",
+              "maximum(k1,k2)"
+            ]
+          ],
+          "imminent_closing_ratio": [
+            [
+              "d1",
+              "p1_distance_scaled*10000"
+            ],
+            [
+              "vr1",
+              "400*p1_radial_velocity_scaled"
+            ],
+            [
+              "vp1",
+              "0.1*p1_los_rate_norm*maximum(d1,20)"
+            ],
+            [
+              "t1",
+              "where(vr1<0, -d1*vr1/(vr1**2+vp1**2+1e-6), 999)"
+            ],
+            [
+              "d2",
+              "p2_distance_scaled*10000"
+            ],
+            [
+              "vr2",
+              "400*p2_radial_velocity_scaled"
+            ],
+            [
+              "vp2",
+              "0.1*p2_los_rate_norm*maximum(d2,20)"
+            ],
+            [
+              "t2",
+              "where(vr2<0, -d2*vr2/(vr2**2+vp2**2+1e-6), 999)"
+            ],
+            [
+              "s",
+              "where(t1<=t2,1.0,0.0)"
+            ],
+            [
+              "vr",
+              "s*vr1+(1-s)*vr2"
+            ],
+            [
+              "out",
+              "where(minimum(t1,t2)<999, -vr/350.0, 0)"
+            ]
+          ],
+          "min_tgo_s": [
+            [
+              "d1",
+              "p1_distance_scaled*10000"
+            ],
+            [
+              "c1",
+              "maximum(-400*p1_radial_velocity_scaled, 1e-3)"
+            ],
+            [
+              "t1",
+              "minimum(d1/c1, 1000)"
+            ],
+            [
+              "d2",
+              "p2_distance_scaled*10000"
+            ],
+            [
+              "c2",
+              "maximum(-400*p2_radial_velocity_scaled, 1e-3)"
+            ],
+            [
+              "t2",
+              "minimum(d2/c2, 1000)"
+            ],
+            [
+              "t",
+              "minimum(t1,t2)"
+            ]
+          ],
+          "pn_evasion_gain": [
+            [
+              "th",
+              "theta_over_pi*pi"
+            ],
+            [
+              "ps",
+              "psi_over_pi*pi"
+            ],
+            [
+              "dax",
+              "100*(delta_u0*(-sin(th)*cos(ps)) + delta_u1*sin(ps))"
+            ],
+            [
+              "day",
+              "100*(delta_u0*cos(th))"
+            ],
+            [
+              "daz",
+              "100*(delta_u0*sin(th)*sin(ps) + delta_u1*cos(ps))"
+            ],
+            [
+              "d1",
+              "p1_distance_scaled*10000"
+            ],
+            [
+              "vr1",
+              "400*p1_radial_velocity_scaled"
+            ],
+            [
+              "ax",
+              "vr1*p1_los_x + 0.1*p1_los_rate_x_scaled*maximum(d1,20)"
+            ],
+            [
+              "ay",
+              "vr1*p1_los_y + 0.1*p1_los_rate_y_scaled*maximum(d1,20)"
+            ],
+            [
+              "az",
+              "vr1*p1_los_z + 0.1*p1_los_rate_z_scaled*maximum(d1,20)"
+            ],
+            [
+              "t1",
+              "clip(-(d1*vr1)/(ax**2+ay**2+az**2+1e-6), 0, 1e4)"
+            ],
+            [
+              "mx1",
+              "d1*p1_los_x+ax*t1"
+            ],
+            [
+              "my1",
+              "d1*p1_los_y+ay*t1"
+            ],
+            [
+              "mz1",
+              "d1*p1_los_z+az*t1"
+            ],
+            [
+              "n1",
+              "sqrt(mx1**2+my1**2+mz1**2)+1e-3"
+            ],
+            [
+              "tt1",
+              "minimum(t1, 1.0)"
+            ],
+            [
+              "g1",
+              "-(dax*mx1+day*my1+daz*mz1)/n1*0.5*tt1*(2*t1-tt1)"
+            ],
+            [
+              "d2",
+              "p2_distance_scaled*10000"
+            ],
+            [
+              "vr2",
+              "400*p2_radial_velocity_scaled"
+            ],
+            [
+              "bx",
+              "vr2*p2_los_x + 0.1*p2_los_rate_x_scaled*maximum(d2,20)"
+            ],
+            [
+              "by",
+              "vr2*p2_los_y + 0.1*p2_los_rate_y_scaled*maximum(d2,20)"
+            ],
+            [
+              "bz",
+              "vr2*p2_los_z + 0.1*p2_los_rate_z_scaled*maximum(d2,20)"
+            ],
+            [
+              "t2",
+              "clip(-(d2*vr2)/(bx**2+by**2+bz**2+1e-6), 0, 1e4)"
+            ],
+            [
+              "mx2",
+              "d2*p2_los_x+bx*t2"
+            ],
+            [
+              "my2",
+              "d2*p2_los_y+by*t2"
+            ],
+            [
+              "mz2",
+              "d2*p2_los_z+bz*t2"
+            ],
+            [
+              "n2",
+              "sqrt(mx2**2+my2**2+mz2**2)+1e-3"
+            ],
+            [
+              "tt2",
+              "minimum(t2, 1.0)"
+            ],
+            [
+              "g2",
+              "-(dax*mx2+day*my2+daz*mz2)/n2*0.5*tt2*(2*t2-tt2)"
+            ],
+            [
+              "w1",
+              "where(vr1<0, 1/(t1+1), 0)"
+            ],
+            [
+              "w2",
+              "where(vr2<0, 1/(t2+1), 0)"
+            ],
+            [
+              "g",
+              "where(w1+w2>0, where(w1>=w2, g1, g2), 0)"
+            ]
+          ],
+          "pn_perp_demand": [
+            [
+              "th",
+              "theta_over_pi*pi"
+            ],
+            [
+              "ps",
+              "psi_over_pi*pi"
+            ],
+            [
+              "ex",
+              "-sin(th)*cos(ps)"
+            ],
+            [
+              "ey",
+              "cos(th)"
+            ],
+            [
+              "ez",
+              "sin(th)*sin(ps)"
+            ],
+            [
+              "fx",
+              "sin(ps)"
+            ],
+            [
+              "fz",
+              "cos(ps)"
+            ],
+            [
+              "aRx",
+              "100*(pn_residual_u0*ex+pn_residual_u1*fx)"
+            ],
+            [
+              "aRy",
+              "100*pn_residual_u0*ey"
+            ],
+            [
+              "aRz",
+              "100*(pn_residual_u0*ez+pn_residual_u1*fz)"
+            ],
+            [
+              "d1",
+              "p1_distance_scaled*10000"
+            ],
+            [
+              "vr1",
+              "400*p1_radial_velocity_scaled"
+            ],
+            [
+              "vp1",
+              "0.1*p1_los_rate_norm*maximum(d1,20)"
+            ],
+            [
+              "t1",
+              "where(vr1<0, -d1*vr1/(vr1**2+vp1**2+1e-6), 999)"
+            ],
+            [
+              "d2",
+              "p2_distance_scaled*10000"
+            ],
+            [
+              "vr2",
+              "400*p2_radial_velocity_scaled"
+            ],
+            [
+              "vp2",
+              "0.1*p2_los_rate_norm*maximum(d2,20)"
+            ],
+            [
+              "t2",
+              "where(vr2<0, -d2*vr2/(vr2**2+vp2**2+1e-6), 999)"
+            ],
+            [
+              "s",
+              "where(t1<=t2,1.0,0.0)"
+            ],
+            [
+              "lx",
+              "s*p1_los_x+(1-s)*p2_los_x"
+            ],
+            [
+              "ly",
+              "s*p1_los_y+(1-s)*p2_los_y"
+            ],
+            [
+              "lz",
+              "s*p1_los_z+(1-s)*p2_los_z"
+            ],
+            [
+              "cR",
+              "aRx*lx+aRy*ly+aRz*lz"
+            ],
+            [
+              "pR",
+              "sqrt(maximum(aRx**2+aRy**2+aRz**2-cR**2,0))"
+            ],
+            [
+              "out",
+              "3*pR/80"
+            ]
+          ],
+          "pure_goal_align": [
+            [
+              "th",
+              "theta_over_pi*pi"
+            ],
+            [
+              "ps",
+              "psi_over_pi*pi"
+            ],
+            [
+              "dx",
+              "cos(th)*cos(ps)"
+            ],
+            [
+              "dy",
+              "sin(th)"
+            ],
+            [
+              "dz",
+              "-cos(th)*sin(ps)"
+            ],
+            [
+              "c",
+              "dx*goal_los_x+dy*goal_los_y+dz*goal_los_z"
+            ],
+            [
+              "gx",
+              "goal_los_x-c*dx"
+            ],
+            [
+              "gy",
+              "goal_los_y-c*dy"
+            ],
+            [
+              "gz",
+              "goal_los_z-c*dz"
+            ],
+            [
+              "gn",
+              "sqrt(gx**2+gy**2+gz**2)+1e-6"
+            ],
+            [
+              "ax",
+              "pure_u0*(-sin(th)*cos(ps)) + pure_u1*sin(ps)"
+            ],
+            [
+              "ay",
+              "pure_u0*cos(th)"
+            ],
+            [
+              "az",
+              "pure_u0*sin(th)*sin(ps) + pure_u1*cos(ps)"
+            ],
+            [
+              "an",
+              "sqrt(ax**2+ay**2+az**2)+1e-6"
+            ],
+            [
+              "out",
+              "(ax*gx+ay*gy+az*gz)/(an*gn)"
+            ]
+          ],
+          "threat_zem": [
+            [
+              "d1",
+              "p1_distance_scaled*10000"
+            ],
+            [
+              "vr1",
+              "400*p1_radial_velocity_scaled"
+            ],
+            [
+              "ax",
+              "vr1*p1_los_x + 0.1*p1_los_rate_x_scaled*maximum(d1,20)"
+            ],
+            [
+              "ay",
+              "vr1*p1_los_y + 0.1*p1_los_rate_y_scaled*maximum(d1,20)"
+            ],
+            [
+              "az",
+              "vr1*p1_los_z + 0.1*p1_los_rate_z_scaled*maximum(d1,20)"
+            ],
+            [
+              "t1",
+              "clip(-(d1*vr1)/(ax**2+ay**2+az**2+1e-6), 0, 1e4)"
+            ],
+            [
+              "m1",
+              "sqrt((d1*p1_los_x+ax*t1)**2+(d1*p1_los_y+ay*t1)**2+(d1*p1_los_z+az*t1)**2)"
+            ],
+            [
+              "d2",
+              "p2_distance_scaled*10000"
+            ],
+            [
+              "vr2",
+              "400*p2_radial_velocity_scaled"
+            ],
+            [
+              "bx",
+              "vr2*p2_los_x + 0.1*p2_los_rate_x_scaled*maximum(d2,20)"
+            ],
+            [
+              "by",
+              "vr2*p2_los_y + 0.1*p2_los_rate_y_scaled*maximum(d2,20)"
+            ],
+            [
+              "bz",
+              "vr2*p2_los_z + 0.1*p2_los_rate_z_scaled*maximum(d2,20)"
+            ],
+            [
+              "t2",
+              "clip(-(d2*vr2)/(bx**2+by**2+bz**2+1e-6), 0, 1e4)"
+            ],
+            [
+              "m2",
+              "sqrt((d2*p2_los_x+bx*t2)**2+(d2*p2_los_y+by*t2)**2+(d2*p2_los_z+bz*t2)**2)"
+            ],
+            [
+              "s1",
+              "where(vr1 < 0, m1 / (1 + 0.0*t1), 1e4)"
+            ],
+            [
+              "s2",
+              "where(vr2 < 0, m2, 1e4)"
+            ],
+            [
+              "z",
+              "minimum(s1, s2)"
+            ]
+          ]
+        }
+      },
+      "round": 3,
+      "slot": 2
+    }
+  ]
+}

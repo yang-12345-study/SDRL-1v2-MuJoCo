@@ -1,0 +1,13 @@
+if tgo_min > 0:
+  if tgo_min <= 9:
+    if dmiss_lag_sat <= -200:
+      return P
+    else:
+      if arb_score > 20:
+        return R
+      else:
+        return P
+  else:
+    return R
+else:
+  return R

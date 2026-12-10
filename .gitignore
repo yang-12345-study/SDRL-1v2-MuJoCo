@@ -1,0 +1,26 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+env/
+outputs/
+assets/
+training_v14_pipeline/runs*/
+training_v14_pipeline/reports/
+training_v14_pipeline/logs/
+*.zip
+*.pkl
+*.joblib
+*.npz
+*.tar.gz
+.env
+*.pem
+*.key
+id_ed25519*
+
+# Published paper checkpoint parameters (keep private/run artifacts ignored).
+!weights/**/*.npz
+!weights/**/*.zip
+!weights/**/*.pkl
+!llm_rules/**/packs/*.npz

@@ -1,0 +1,14 @@
+{
+  "air": [
+    "PHYSICS ARBITER (miss distance): with define_program, predict for EACH expert command the closest-approach miss to each pursuer and goal progress using the exact physics; turn it into a score; build a small tree around it.",
+    "PHYSICS ARBITER (time/energy margins): with define_program, compare the experts through time-to-capture vs time-to-goal, acceleration demand vs pursuer capability (and, in Aero, energy/altitude safety).",
+    "PHYSICS + DATA: find with the statistics tools which geometric combinations make CPS-NN prefer each expert, then encode that combination as a physically meaningful define_program and build a compact tree.",
+    "REPAIR: start from the incumbent (or best rule so far), use critical states / failure snippets to detect what it gets wrong, and add overriding branches (physics programs allowed)."
+  ],
+  "car": [
+    "PHYSICS ARBITER (closest approach): with define_program, predict for EACH expert command (m1_cmd_*, m2_cmd_*) the closest approach to each interceptor and the goal progress over the next 2.5 s using the exact kinematics; turn it into a score; build a small tree around it.",
+    "PHYSICS ARBITER (timing / switch budget): only two switches are allowed, so reason about WHEN handing over to M2 (and back) pays off: time-to-contact vs time-to-goal, blocker / gate geometry, wall room, M2 base phase.",
+    "PHYSICS + DATA: find with the statistics tools which geometric combinations make CPS-NN prefer each expert, then encode that combination as a physically meaningful define_program and build a compact tree.",
+    "REPAIR: start from the incumbent (or best rule so far), use critical states / failure snippets to detect what it gets wrong, and add overriding branches (physics programs allowed)."
+  ]
+}

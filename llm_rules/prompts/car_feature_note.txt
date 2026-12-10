@@ -1,0 +1,6 @@
+Custom physical features
+- With define_feature / define_program you can create new features (e.g. predicted closest approach to each interceptor
+  under each expert's command over the next 2.5 s, time-to-contact vs time-to-goal, pincer/gate geometry of the two
+  interceptors, wall room in the commanded direction, how far each command moves the evader off the interceptors' lines).
+  Good physical features let a SMALL tree express what CPS-NN does. Defined features are shared with other workers on this
+  domain and listed in the task state; reuse them by name.

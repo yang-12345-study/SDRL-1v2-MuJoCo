@@ -1,0 +1,105 @@
+{
+ "id": "M5_fable_5__aero",
+ "model": "Claude Fable 5",
+ "run_id": "M5_fable_5",
+ "domain": "aero",
+ "selected_tag": "aero_r0_k6",
+ "source_frozen": "frozen/M5_fable_5/frozen.json",
+ "source_frozen_sha256": "4166bcf94a243080c8a2d5c64f85a11613d4c6360f6f6622bef889f9fcc9b6d0",
+ "policy_sha256": "7ba0cfca8d20c423ed575f5efd95e5ac2d24dc6351da0681e7ea3be72f343781",
+ "policy": {
+  "kind": "tree",
+  "root": {
+   "feature": "delta_u0",
+   "op": ">",
+   "threshold": 0.41,
+   "then": {
+    "feature": "pn_residual_norm",
+    "op": ">",
+    "threshold": 0.4,
+    "then": {
+     "feature": "p1_los_rate_z_scaled",
+     "op": ">",
+     "threshold": -0.07,
+     "then": {
+      "leaf": 0
+     },
+     "else": {
+      "leaf": 1
+     }
+    },
+    "else": {
+     "leaf": 1
+    }
+   },
+   "else": {
+    "feature": "threat_goal_ratio",
+    "op": ">",
+    "threshold": 5.4,
+    "then": {
+     "leaf": 1
+    },
+    "else": {
+     "feature": "pure_u1",
+     "op": "<=",
+     "threshold": -0.49,
+     "then": {
+      "feature": "delta_u1",
+      "op": ">",
+      "threshold": 0.53,
+      "then": {
+       "leaf": 1
+      },
+      "else": {
+       "leaf": 0
+      }
+     },
+     "else": {
+      "leaf": 0
+     }
+    }
+   }
+  },
+  "features": {
+   "threat_goal_ratio": [
+    [
+     "d1",
+     "10000*p1_distance_scaled"
+    ],
+    [
+     "d2",
+     "10000*p2_distance_scaled"
+    ],
+    [
+     "c1",
+     "maximum(-400*p1_radial_velocity_scaled, 1.0)"
+    ],
+    [
+     "c2",
+     "maximum(-400*p2_radial_velocity_scaled, 1.0)"
+    ],
+    [
+     "tp",
+     "minimum(d1/c1, d2/c2)"
+    ],
+    [
+     "dg",
+     "10000*goal_distance_scaled"
+    ],
+    [
+     "cg",
+     "maximum(-400*goal_radial_velocity_scaled, 1.0)"
+    ],
+    [
+     "tg",
+     "dg/cg"
+    ],
+    [
+     "ratio",
+     "minimum(tp,120)/maximum(tg,0.1)"
+    ]
+   ]
+  }
+ },
+ "current_sdrl_rule": false
+}

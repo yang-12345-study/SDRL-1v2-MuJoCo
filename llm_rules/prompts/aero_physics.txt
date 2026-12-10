@@ -1,0 +1,18 @@
+EXACT AERO SIMULATOR PHYSICS (from the source code; SI units)
+- World frame x,y,z with z UP. Goal at (9000,0,2500), goal radius 300 m, capture radius 80 m, out of bounds beyond
+  12000 m, CRASH (failure) if altitude z < 0. Cruise altitude 2500 m; altitude_error_scaled = (z-2500)/10000,
+  lateral_position_scaled = y/10000.
+- Evader speed varies 140..260 m/s: speed = 200*speed_scaled (drag, induced drag ~ load^2, gravity along the path).
+  Air density rho = 1.225*density_scaled (rho = 1.225*exp(-h/8500)). Velocity direction from attitude
+  theta = theta_over_pi*pi, psi = psi_over_pi*pi: dir = [cos(theta)cos(psi), cos(theta)sin(psi), sin(theta)].
+- Commands u0,u1 in [-1,1]: commanded a_y = 100*u0 (pitch plane), a_z = 100*u1 (lateral), each clipped to the
+  AVAILABLE acceleration 100*available_accel0/1_scaled (dynamic-pressure limited), realised with 0.2 s lag.
+  Pitch rate = (a_y - 9.81*cos(theta))/speed, yaw rate = -a_z/(speed*cos(theta)). Commanded acceleration vector:
+  a = a_y*[-sin(theta)cos(psi), -sin(theta)sin(psi), cos(theta)] + a_z*[sin(psi), -cos(psi), 0]  (gravity acts too).
+- Pursuers: PN with N=3, speed ~150*difficulty with aero effects (p1/p2_speed_scaled relative to that), structural
+  accel 80 m/s^2 scaled by p1/p2_accel_scaled (available fraction).
+- Objects k in {goal,p1,p2}: k_distance_scaled = d/10000; k_radial_velocity_scaled = (dd/dt)/400 (negative = closing);
+  k_los_* = unit vector FROM evader TO object; k_los_rate_*_scaled = 10*w, w = perpendicular relative velocity / d.
+  Relative position r = d*los, relative velocity v_rel = (400*radial)*los + (0.1*los_rate_scaled)*d.
+  A constant evader acceleration a for time t shifts every relative position by -0.5*a*t^2.
+- Decision period 0.25 s.

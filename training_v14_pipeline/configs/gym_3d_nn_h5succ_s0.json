@@ -1,0 +1,44 @@
+{
+  "domain": "3d",
+  "method": "nn",
+  "seed": 0,
+  "train_band": "medium",
+  "test_bands": [
+    "easy",
+    "medium",
+    "hard"
+  ],
+  "experts": {
+    "pure": "assets/3d/experts/pure",
+    "residual": "assets/3d/experts/residual"
+  },
+  "smoke": false,
+  "eval_workers": 16,
+  "budget": 20000000,
+  "workers": 16,
+  "rollout_steps": 256,
+  "batch_size": 512,
+  "checkpoint_every": 1000000,
+  "development_cases": 256,
+  "learning_rate": 0.0003,
+  "train_split": "nn_train",
+  "environment_revision": "training_v14_env",
+  "gate": {
+    "period": 5,
+    "pool": [
+      {
+        "name": "pure",
+        "kind": "pure",
+        "path": "assets/3d/experts/pure"
+      },
+      {
+        "name": "residual",
+        "kind": "residual",
+        "path": "assets/3d/experts/residual"
+      }
+    ],
+    "reward": "success"
+  },
+  "protocol": "gym-style: Medium-only gate over frozen Easy experts",
+  "reward_revision": "v14_shared_pure_reward_v1"
+}

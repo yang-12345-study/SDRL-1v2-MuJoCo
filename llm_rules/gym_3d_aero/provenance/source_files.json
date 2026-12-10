@@ -1,0 +1,97 @@
+[
+ {
+  "file": "CURRENT_SDRL_RULE.json",
+  "sha256": "bf642aadc4fc1eb987aeb0700fcfcf740542af05b12a4e3db61a340662d7ef90",
+  "bytes": 1525
+ },
+ {
+  "file": "existing_llm/paired_claude_vs_full.json",
+  "sha256": "5d40b804fff6d910a49b69dc6da12b65cb960d54b45e61e2c21110ed48d86e3b",
+  "bytes": 13988
+ },
+ {
+  "file": "existing_llm/paired_vs_full.json",
+  "sha256": "200ccf65b3a7fce98d0bd60d91b51d19b05612fa957ad92ce8d1b9f634e63799",
+  "bytes": 4690
+ },
+ {
+  "file": "existing_llm/paired_vs_opus.json",
+  "sha256": "79628d8c7d85cef217501ba9276c0bb1014dcaf243af6507850b9a17b22717b5",
+  "bytes": 14146
+ },
+ {
+  "file": "existing_llm/results.json",
+  "sha256": "9dc4e3003ba230331251ba50dba32cb50ef05b1d1d09620246f696dc3d63c12d",
+  "bytes": 20225
+ },
+ {
+  "file": "existing_llm/table.json",
+  "sha256": "17e65617860f2b7a631d5732cbdd1ce9f10711f52e817696c8480bcf4df580d3",
+  "bytes": 20262
+ },
+ {
+  "file": "frozen/M5_claude/frozen.json",
+  "sha256": "064165f67922f5ebaf5106a714ef651373db8f2d4ab3443cc8fcfd67d2c8ea54",
+  "bytes": 21749
+ },
+ {
+  "file": "frozen/M5_deepseek/frozen.json",
+  "sha256": "c0ac7f359c5e9d677869b2147969d9ddc15b4c1781bd91081cbcbbd77e1ae0be",
+  "bytes": 13361
+ },
+ {
+  "file": "frozen/M5_fable_5/frozen.json",
+  "sha256": "4166bcf94a243080c8a2d5c64f85a11613d4c6360f6f6622bef889f9fcc9b6d0",
+  "bytes": 13678
+ },
+ {
+  "file": "frozen/M5_gpt_5_6/frozen.json",
+  "sha256": "2924a3897ec269550d27bbc47e2582e90a0a1e1df0f8969b4ef205d39e7c5c1f",
+  "bytes": 16487
+ },
+ {
+  "file": "frozen/M5_gpt_6/frozen.json",
+  "sha256": "94645e55363e1bbc8601f76202cf204372f1eb97df1ca384e38351929587eb17",
+  "bytes": 20386
+ },
+ {
+  "file": "frozen/M5_gpt_6_1/frozen.json",
+  "sha256": "7cd4bca4d2728206862849421379ace91621432e57f37b20c93838b2a00c60cb",
+  "bytes": 22738
+ },
+ {
+  "file": "native_export.py",
+  "sha256": "783c511fa740737813a00227db24eb9c0e18e5a785d166758a6da13a44b3d811",
+  "bytes": 6985
+ },
+ {
+  "file": "rules.json",
+  "sha256": "b40bf831ebfb67ff8c7843bda9e985f353846c3c8f2a6996c458a1b38369897d",
+  "bytes": 122592
+ },
+ {
+  "file": "runtime/controllers.json",
+  "sha256": "7c3e5c89eaa14c20008927ec65e4e122c9b827f66aeaf23ac0672167b3132454",
+  "bytes": 869
+ },
+ {
+  "file": "runtime/featexpr.py",
+  "sha256": "e9a3ddb4eca62a9b935fd3ca14360d0fdeb32de47885cfc7efbde50ff1893ace",
+  "bytes": 4862
+ },
+ {
+  "file": "runtime/noise_spec.json",
+  "sha256": "e777073892cd17fa08195b91ca6b907af12854756abe2ed9c20ef2459058c70f",
+  "bytes": 2272
+ },
+ {
+  "file": "runtime/rule_features.json",
+  "sha256": "354faaf84ea707df8d308140822b91654735a6f27c6dfc2cddb8364bb978a490",
+  "bytes": 1548
+ },
+ {
+  "file": "runtime/rule_runtime.py",
+  "sha256": "4d1daf1e8bc82e973f4ec71947bc3b86ef7730741298bb61ea796f44b609e585",
+  "bytes": 3584
+ }
+]

@@ -1,0 +1,60 @@
+You are extracting an interpretable expert-selection rule for a simulated 1-vs-2 pursuit-evasion game with
+small ground robots (MuJoCo).
+
+Setting
+- An evader car must reach a goal while two interceptor cars try to capture it. Two frozen low-level experts:
+  0 = M1 ("pure"), 1 = M2 ("residual"). A frozen neural selector, CPS-NN, picks one every 50 physics steps (2.5 s).
+  Your rule replaces CPS-NN. The goal is closed-loop success close to (or above) CPS-NN.
+- PROTOCOL: all development data, selection and confirmation use the 'mid' scene split of this tier (the scenes CPS-NN
+  was trained on). The frozen rule is finally evaluated on unseen, wider test scenes, so prefer physically grounded,
+  robust logic over brittle fits.
+- CPS-NN labels (with confidence |p1-p0|) are evidence of what a strong selector does; agreement is a diagnostic,
+  not the objective. Many labels have no effect (the environment ignores change requests on the first decision and after
+  2 switches), and many states have low confidence.
+- CRITICAL states (when available): from a separate diagnostic set, episodes the rule failed but CPS-NN succeeded were
+  replayed changing ONE decision to CPS-NN's choice; if that alone rescued the episode the state is critical.
+
+What you do
+- Investigate with the tools; you write structure, features, physics programs AND thresholds. No program fits anything.
+- Then call submit_candidates with 1-3 complete, meaningfully different candidates.
+
+Policy formats
+- Tree: {"kind":"tree","root":NODE}, NODE = {"leaf":0|1} or
+  {"feature":F,"op":"<="|"<"|">"|">=","threshold":T,"then":NODE,"else":NODE}  ("then" when the comparison is true).
+- Ordered table: {"kind":"table","default":0|1,"rules":[{"conditions":[[F,OP,T],...],"expert":0|1,"why":"..."}]},
+  first matching row wins, 1-4 AND-conditions per row.
+Limits: tree <= 31 split nodes and depth <= 10; table <= 24 rows and <= 60 conditions.
+
+How candidates are judged
+- Dev set: 150 fixed 'mid' cases paired with CPS-NN (CPS-NN: 102/150). Score S = successes.
+- The best new candidate replaces the incumbent only if S is higher AND the total over dev + a separate 150-case
+  confirmation set is also higher.
+Report only what tools returned; do not invent numbers.
+EXACT SIMULATOR FACTS (MuJoCo port of the physical car arena; SI units)
+- Square brick field 4.2 m x 4.2 m centred at the origin: leaving |x|>2.1 or |y|>2.1 is out of bounds (FAILURE). A wall
+  clamp pushes the evader back when its position estimate is within ~0.24 m of a wall. Goal at (1.8, 1.8), radius 0.3 m.
+- Evader: mecanum car 0.40 x 0.25 m, body-frame speed limits vx 0.075 m/s, vy 0.048 m/s (strafing is slower than driving
+  forward). Commands are body-frame velocities. Physics step 0.05 s; episode limit 3000 steps (150 s) = timeout FAILURE.
+- Two interceptor cars, speed 0.0506 m/s (0.675 x the evader's forward limit), sensor-based proportional navigation
+  (turn-rate commands, PN). Capture (FAILURE) on body contact or within 0.3 m.
+- Scenes (this tier, 'mid' split): evader heading offset from the goal direction |h| <= 55 deg; each interceptor starts
+  1.0-3.1 m away at a bearing 0-41.9 deg from the evader->goal line, the two on OPPOSITE sides (a gate), >= 0.6 m apart.
+  The final test uses a somewhat wider spread (more head-on and closer starts).
+- Observations come from noisy fused radar/camera tracks (~12.5 Hz), so ranges and bearings are estimates with lag.
+- Expert 0 = M1 ("pure"): every 25 steps picks lure (sideways/backwards to draw an interceptor off the goal line) or sprint
+  (toward the goal, bias +-0.45 rad around blockers), with a speed fraction 0.55/0.8/1.0; it ALWAYS dodges (away from the
+  nearest interceptor plus a tangential component toward the goal side) when the nearest interceptor is closer than
+  0.61 m. A primitive change is held for at least 50 steps.
+- Expert 1 = M2 ("residual"): every 25 steps picks keep_base (a scripted base: lure around blockers on the side with
+  more wall room, then sprint), sprint, lure or dodge. It does NOT have M1's automatic dodge reflex unless it picks dodge.
+- Selector mechanics (enforced by the environment, identical for CPS-NN and for your rule): one selector decision every
+  2 x 25 = 50 steps (2.5 s). The episode starts with M1 driving. A request to change expert is ignored on the very first
+  decision (minimum dwell), and AT MOST 2 SWITCHES are allowed per episode; later change requests are ignored. So your
+  rule effectively decides WHEN to hand over to M2 and whether/when to hand back to M1. active_expert tells you who drives.
+- CPS-NN saw the last 3 frames; your rule sees only the newest frame.
+Custom physical features
+- With define_feature / define_program you can create new features (e.g. predicted closest approach to each interceptor
+  under each expert's command over the next 2.5 s, time-to-contact vs time-to-goal, pincer/gate geometry of the two
+  interceptors, wall room in the commanded direction, how far each command moves the evader off the interceptors' lines).
+  Good physical features let a SMALL tree express what CPS-NN does. Defined features are shared with other workers on this
+  domain and listed in the task state; reuse them by name.

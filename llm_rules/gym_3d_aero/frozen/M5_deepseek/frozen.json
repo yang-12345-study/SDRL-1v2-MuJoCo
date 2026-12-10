@@ -1,0 +1,467 @@
+{
+  "final": {
+    "3d": {
+      "tag": "3d_r0_k8",
+      "policy": {
+        "kind": "tree",
+        "root": {
+          "feature": "pn_adv",
+          "op": "<=",
+          "threshold": -50,
+          "then": {
+            "leaf": 0
+          },
+          "else": {
+            "feature": "pure_norm",
+            "op": ">=",
+            "threshold": 1.2,
+            "then": {
+              "leaf": 1
+            },
+            "else": {
+              "feature": "min_pursuer_distance",
+              "op": ">=",
+              "threshold": 0.27,
+              "then": {
+                "leaf": 1
+              },
+              "else": {
+                "feature": "cmd_gap",
+                "op": "<=",
+                "threshold": 0.0,
+                "then": {
+                  "leaf": 0
+                },
+                "else": {
+                  "leaf": 1
+                }
+              }
+            }
+          }
+        },
+        "features": {
+          "cmd_gap": "pure_norm - pn_residual_norm",
+          "pn_adv": [
+            [
+              "th",
+              "theta_over_pi*pi"
+            ],
+            [
+              "ps",
+              "psi_over_pi*pi"
+            ],
+            [
+              "e0x",
+              "-sin(th)*cos(ps)"
+            ],
+            [
+              "e0y",
+              "cos(th)"
+            ],
+            [
+              "e0z",
+              "sin(th)*sin(ps)"
+            ],
+            [
+              "e1x",
+              "sin(ps)"
+            ],
+            [
+              "e1z",
+              "cos(ps)"
+            ],
+            [
+              "px",
+              "100*pure_u0*e0x+100*pure_u1*e1x"
+            ],
+            [
+              "py",
+              "100*pure_u0*e0y"
+            ],
+            [
+              "pz",
+              "100*pure_u0*e0z+100*pure_u1*e1z"
+            ],
+            [
+              "nx",
+              "100*pn_residual_u0*e0x+100*pn_residual_u1*e1x"
+            ],
+            [
+              "ny",
+              "100*pn_residual_u0*e0y"
+            ],
+            [
+              "nz",
+              "100*pn_residual_u0*e0z+100*pn_residual_u1*e1z"
+            ],
+            [
+              "r1x",
+              "10000*p1_distance_scaled*p1_los_x"
+            ],
+            [
+              "r1y",
+              "10000*p1_distance_scaled*p1_los_y"
+            ],
+            [
+              "r1z",
+              "10000*p1_distance_scaled*p1_los_z"
+            ],
+            [
+              "v1x",
+              "400*p1_radial_velocity_scaled*p1_los_x+1000*p1_distance_scaled*p1_los_rate_x_scaled"
+            ],
+            [
+              "v1y",
+              "400*p1_radial_velocity_scaled*p1_los_y+1000*p1_distance_scaled*p1_los_rate_y_scaled"
+            ],
+            [
+              "v1z",
+              "400*p1_radial_velocity_scaled*p1_los_z+1000*p1_distance_scaled*p1_los_rate_z_scaled"
+            ],
+            [
+              "r2x",
+              "10000*p2_distance_scaled*p2_los_x"
+            ],
+            [
+              "r2y",
+              "10000*p2_distance_scaled*p2_los_y"
+            ],
+            [
+              "r2z",
+              "10000*p2_distance_scaled*p2_los_z"
+            ],
+            [
+              "v2x",
+              "400*p2_radial_velocity_scaled*p2_los_x+1000*p2_distance_scaled*p2_los_rate_x_scaled"
+            ],
+            [
+              "v2y",
+              "400*p2_radial_velocity_scaled*p2_los_y+1000*p2_distance_scaled*p2_los_rate_y_scaled"
+            ],
+            [
+              "v2z",
+              "400*p2_radial_velocity_scaled*p2_los_z+1000*p2_distance_scaled*p2_los_rate_z_scaled"
+            ],
+            [
+              "mp",
+              "minimum(minimum(sqrt((r1x+v1x-0.5*px)**2+(r1y+v1y-0.5*py)**2+(r1z+v1z-0.5*pz)**2),sqrt((r1x+2*v1x-2*px)**2+(r1y+2*v1y-2*py)**2+(r1z+2*v1z-2*pz)**2)),minimum(sqrt((r1x+3*v1x-4.5*px)**2+(r1y+3*v1y-4.5*py)**2+(r1z+3*v1z-4.5*pz)**2),minimum(sqrt((r2x+v2x-0.5*px)**2+(r2y+v2y-0.5*py)**2+(r2z+v2z-0.5*pz)**2),sqrt((r2x+2*v2x-2*px)**2+(r2y+2*v2y-2*py)**2+(r2z+2*v2z-2*pz)**2))))"
+            ],
+            [
+              "mp2",
+              "minimum(mp,sqrt((r2x+3*v2x-4.5*px)**2+(r2y+3*v2y-4.5*py)**2+(r2z+3*v2z-4.5*pz)**2))"
+            ],
+            [
+              "mn",
+              "minimum(minimum(sqrt((r1x+v1x-0.5*nx)**2+(r1y+v1y-0.5*ny)**2+(r1z+v1z-0.5*nz)**2),sqrt((r1x+2*v1x-2*nx)**2+(r1y+2*v1y-2*ny)**2+(r1z+2*v1z-2*nz)**2)),minimum(sqrt((r1x+3*v1x-4.5*nx)**2+(r1y+3*v1y-4.5*ny)**2+(r1z+3*v1z-4.5*nz)**2),minimum(sqrt((r2x+v2x-0.5*nx)**2+(r2y+v2y-0.5*ny)**2+(r2z+v2z-0.5*nz)**2),sqrt((r2x+2*v2x-2*nx)**2+(r2y+2*v2y-2*ny)**2+(r2z+2*v2z-2*nz)**2))))"
+            ],
+            [
+              "mn2",
+              "minimum(mn,sqrt((r2x+3*v2x-4.5*nx)**2+(r2y+3*v2y-4.5*ny)**2+(r2z+3*v2z-4.5*nz)**2))"
+            ],
+            [
+              "out",
+              "mn2-mp2"
+            ]
+          ]
+        }
+      },
+      "dev_medium_success": 126,
+      "confirm": {
+        "medium": 135
+      },
+      "complexity": {
+        "splits": 4,
+        "leaves": 5
+      }
+    },
+    "aero": {
+      "tag": "aero_r2_k1",
+      "policy": {
+        "kind": "table",
+        "default": 1,
+        "rules": [
+          {
+            "conditions": [
+              [
+                "delta_norm",
+                "<=",
+                0.6
+              ],
+              [
+                "goal_distance_scaled",
+                ">",
+                0.4429
+              ],
+              [
+                "p1_time_to_go",
+                "<=",
+                0.38
+              ]
+            ],
+            "expert": 1
+          },
+          {
+            "conditions": [
+              [
+                "delta_norm",
+                "<=",
+                0.8076
+              ],
+              [
+                "goal_distance_scaled",
+                ">",
+                0.4429
+              ]
+            ],
+            "expert": 0
+          },
+          {
+            "conditions": [
+              [
+                "delta_norm",
+                "<=",
+                0.8076
+              ],
+              [
+                "p1_time_to_go",
+                "<=",
+                226
+              ]
+            ],
+            "expert": 0
+          },
+          {
+            "conditions": [
+              [
+                "pursuer_threat_tgo",
+                "<=",
+                1.0
+              ],
+              [
+                "pure_u0",
+                ">",
+                0.2
+              ]
+            ],
+            "expert": 0
+          },
+          {
+            "conditions": [
+              [
+                "miss_delta",
+                "<=",
+                -40
+              ]
+            ],
+            "expert": 0
+          }
+        ],
+        "features": {
+          "miss_delta": [
+            [
+              "th",
+              "theta_over_pi*pi"
+            ],
+            [
+              "ps",
+              "psi_over_pi*pi"
+            ],
+            [
+              "phx",
+              "-sin(th)*cos(ps)"
+            ],
+            [
+              "phy",
+              "-sin(th)*sin(ps)"
+            ],
+            [
+              "phz",
+              "cos(th)"
+            ],
+            [
+              "lhx",
+              "sin(ps)"
+            ],
+            [
+              "lhy",
+              "-cos(ps)"
+            ],
+            [
+              "A0",
+              "100*available_accel0_scaled"
+            ],
+            [
+              "A1",
+              "100*available_accel1_scaled"
+            ],
+            [
+              "p0u0",
+              "clip(100*pure_u0,-A0,A0)"
+            ],
+            [
+              "p0u1",
+              "clip(100*pure_u1,-A1,A1)"
+            ],
+            [
+              "a0x",
+              "p0u0*phx+p0u1*lhx"
+            ],
+            [
+              "a0y",
+              "p0u0*phy+p0u1*lhy"
+            ],
+            [
+              "a0z",
+              "p0u0*phz"
+            ],
+            [
+              "p1u0",
+              "clip(100*pn_residual_u0,-A0,A0)"
+            ],
+            [
+              "p1u1",
+              "clip(100*pn_residual_u1,-A1,A1)"
+            ],
+            [
+              "a1x",
+              "p1u0*phx+p1u1*lhx"
+            ],
+            [
+              "a1y",
+              "p1u0*phy+p1u1*lhy"
+            ],
+            [
+              "a1z",
+              "p1u0*phz"
+            ],
+            [
+              "q1x",
+              "10000*p1_distance_scaled*p1_los_x"
+            ],
+            [
+              "q1y",
+              "10000*p1_distance_scaled*p1_los_y"
+            ],
+            [
+              "q1z",
+              "10000*p1_distance_scaled*p1_los_z"
+            ],
+            [
+              "w1x",
+              "400*p1_radial_velocity_scaled*p1_los_x+1000*p1_distance_scaled*p1_los_rate_x_scaled"
+            ],
+            [
+              "w1y",
+              "400*p1_radial_velocity_scaled*p1_los_y+1000*p1_distance_scaled*p1_los_rate_y_scaled"
+            ],
+            [
+              "w1z",
+              "400*p1_radial_velocity_scaled*p1_los_z+1000*p1_distance_scaled*p1_los_rate_z_scaled"
+            ],
+            [
+              "ta",
+              "clip(-(q1x*w1x+q1y*w1y+q1z*w1z)/maximum(w1x*w1x+w1y*w1y+w1z*w1z,1),0.3,4)"
+            ],
+            [
+              "tb",
+              "0.6*ta"
+            ],
+            [
+              "tc",
+              "0.3*ta"
+            ],
+            [
+              "m00",
+              "minimum(minimum(sqrt((q1x+w1x*ta-0.5*a0x*ta*ta)**2+(q1y+w1y*ta-0.5*a0y*ta*ta)**2+(q1z+w1z*ta-0.5*a0z*ta*ta)**2),sqrt((q1x+w1x*tb-0.5*a0x*tb*tb)**2+(q1y+w1y*tb-0.5*a0y*tb*tb)**2+(q1z+w1z*tb-0.5*a0z*tb*tb)**2)),sqrt((q1x+w1x*tc-0.5*a0x*tc*tc)**2+(q1y+w1y*tc-0.5*a0y*tc*tc)**2+(q1z+w1z*tc-0.5*a0z*tc*tc)**2))"
+            ],
+            [
+              "m10",
+              "minimum(minimum(sqrt((q1x+w1x*ta-0.5*a1x*ta*ta)**2+(q1y+w1y*ta-0.5*a1y*ta*ta)**2+(q1z+w1z*ta-0.5*a1z*ta*ta)**2),sqrt((q1x+w1x*tb-0.5*a1x*tb*tb)**2+(q1y+w1y*tb-0.5*a1y*tb*tb)**2+(q1z+w1z*tb-0.5*a1z*tb*tb)**2)),sqrt((q1x+w1x*tc-0.5*a1x*tc*tc)**2+(q1y+w1y*tc-0.5*a1y*tc*tc)**2+(q1z+w1z*tc-0.5*a1z*tc*tc)**2))"
+            ],
+            [
+              "q2x",
+              "10000*p2_distance_scaled*p2_los_x"
+            ],
+            [
+              "q2y",
+              "10000*p2_distance_scaled*p2_los_y"
+            ],
+            [
+              "q2z",
+              "10000*p2_distance_scaled*p2_los_z"
+            ],
+            [
+              "w2x",
+              "400*p2_radial_velocity_scaled*p2_los_x+1000*p2_distance_scaled*p2_los_rate_x_scaled"
+            ],
+            [
+              "w2y",
+              "400*p2_radial_velocity_scaled*p2_los_y+1000*p2_distance_scaled*p2_los_rate_y_scaled"
+            ],
+            [
+              "w2z",
+              "400*p2_radial_velocity_scaled*p2_los_z+1000*p2_distance_scaled*p2_los_rate_z_scaled"
+            ],
+            [
+              "ua",
+              "clip(-(q2x*w2x+q2y*w2y+q2z*w2z)/maximum(w2x*w2x+w2y*w2y+w2z*w2z,1),0.3,4)"
+            ],
+            [
+              "ub",
+              "0.6*ua"
+            ],
+            [
+              "uc",
+              "0.3*ua"
+            ],
+            [
+              "m02",
+              "minimum(minimum(sqrt((q2x+w2x*ua-0.5*a0x*ua*ua)**2+(q2y+w2y*ua-0.5*a0y*ua*ua)**2+(q2z+w2z*ua-0.5*a0z*ua*ua)**2),sqrt((q2x+w2x*ub-0.5*a0x*ub*ub)**2+(q2y+w2y*ub-0.5*a0y*ub*ub)**2+(q2z+w2z*ub-0.5*a0z*ub*ub)**2)),sqrt((q2x+w2x*uc-0.5*a0x*uc*uc)**2+(q2y+w2y*uc-0.5*a0y*uc*uc)**2+(q2z+w2z*uc-0.5*a0z*uc*uc)**2))"
+            ],
+            [
+              "m12",
+              "minimum(minimum(sqrt((q2x+w2x*ua-0.5*a1x*ua*ua)**2+(q2y+w2y*ua-0.5*a1y*ua*ua)**2+(q2z+w2z*ua-0.5*a1z*ua*ua)**2),sqrt((q2x+w2x*ub-0.5*a1x*ub*ub)**2+(q2y+w2y*ub-0.5*a1y*ub*ub)**2+(q2z+w2z*ub-0.5*a1z*ub*ub)**2)),sqrt((q2x+w2x*uc-0.5*a1x*uc*uc)**2+(q2y+w2y*uc-0.5*a1y*uc*uc)**2+(q2z+w2z*uc-0.5*a1z*uc*uc)**2))"
+            ],
+            [
+              "m0",
+              "minimum(m00,m02)"
+            ],
+            [
+              "m1",
+              "minimum(m10,m12)"
+            ],
+            [
+              "out",
+              "m1-m0"
+            ]
+          ],
+          "pursuer_threat_tgo": [
+            [
+              "t1",
+              "p1_distance_scaled / maximum(-p1_radial_velocity_scaled, 1e-3)"
+            ],
+            [
+              "t2",
+              "p2_distance_scaled / maximum(-p2_radial_velocity_scaled, 1e-3)"
+            ],
+            [
+              "out",
+              "minimum(t1, t2)"
+            ]
+          ]
+        }
+      },
+      "dev_medium_success": 150,
+      "confirm": {
+        "medium": 150
+      },
+      "complexity": {
+        "rules": 5,
+        "conditions": 10
+      }
+    }
+  },
+  "model": "deepseek",
+  "ablate": null,
+  "frozen_unix": 1796093326.4259038
+}

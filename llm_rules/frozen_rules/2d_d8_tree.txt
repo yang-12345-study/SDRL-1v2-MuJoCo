@@ -1,0 +1,10 @@
+if active_expert >= 0.5:
+  return R
+else:
+  if episode_time <= 0.3:
+    return P
+  else:
+    if ca_m2_10s <= 0.2:
+      return P
+    else:
+      return R

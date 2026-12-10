@@ -1,0 +1,2656 @@
+[
+  {
+    "id": "A_arbiter_gate_early_handback",
+    "policy": {
+      "kind": "tree",
+      "root": {
+        "feature": "active_expert",
+        "op": ">=",
+        "threshold": 0.5,
+        "then": {
+          "feature": "max_ahead_along",
+          "op": ">",
+          "threshold": 0.2,
+          "then": {
+            "feature": "ca_m2_2p5",
+            "op": "<=",
+            "threshold": 0.22,
+            "then": {
+              "leaf": 0
+            },
+            "else": {
+              "leaf": 1
+            }
+          },
+          "else": {
+            "leaf": 1
+          }
+        },
+        "else": {
+          "feature": "episode_time",
+          "op": "<=",
+          "threshold": 0.3,
+          "then": {
+            "feature": "max_ahead_along",
+            "op": "<=",
+            "threshold": 0.3,
+            "then": {
+              "feature": "m1_prog_2p5",
+              "op": "<",
+              "threshold": 0.0,
+              "then": {
+                "leaf": 1
+              },
+              "else": {
+                "leaf": 0
+              }
+            },
+            "else": {
+              "leaf": 0
+            }
+          },
+          "else": {
+            "feature": "ca_m2_10s",
+            "op": "<=",
+            "threshold": 0.2,
+            "then": {
+              "leaf": 0
+            },
+            "else": {
+              "feature": "max_ahead_along",
+              "op": "<=",
+              "threshold": 1.0,
+              "then": {
+                "leaf": 1
+              },
+              "else": {
+                "leaf": 0
+              }
+            }
+          }
+        }
+      },
+      "features": {
+        "ca_m2_10s": [
+          [
+            "T",
+            "10.0"
+          ],
+          [
+            "r1",
+            "maximum(p1_range_scaled*4.8,0.01)"
+          ],
+          [
+            "x1",
+            "r1*p1_bearing_cos"
+          ],
+          [
+            "y1",
+            "r1*p1_bearing_sin"
+          ],
+          [
+            "r2",
+            "maximum(p2_range_scaled*4.8,0.01)"
+          ],
+          [
+            "x2",
+            "r2*p2_bearing_cos"
+          ],
+          [
+            "y2",
+            "r2*p2_bearing_sin"
+          ],
+          [
+            "ex",
+            "m2_cmd_vx*0.075"
+          ],
+          [
+            "ey",
+            "m2_cmd_vy*0.048"
+          ],
+          [
+            "w1x",
+            "-x1/r1*0.0506-ex"
+          ],
+          [
+            "w1y",
+            "-y1/r1*0.0506-ey"
+          ],
+          [
+            "t1",
+            "clip(-(x1*w1x+y1*w1y)/(w1x**2+w1y**2+1e-9),0,T)"
+          ],
+          [
+            "d1",
+            "hypot(x1+w1x*t1,y1+w1y*t1)"
+          ],
+          [
+            "w2x",
+            "-x2/r2*0.0506-ex"
+          ],
+          [
+            "w2y",
+            "-y2/r2*0.0506-ey"
+          ],
+          [
+            "t2",
+            "clip(-(x2*w2x+y2*w2y)/(w2x**2+w2y**2+1e-9),0,T)"
+          ],
+          [
+            "d2",
+            "hypot(x2+w2x*t2,y2+w2y*t2)"
+          ],
+          [
+            "d",
+            "minimum(d1,d2)"
+          ]
+        ],
+        "ca_m2_2p5": [
+          [
+            "T",
+            "2.5"
+          ],
+          [
+            "r1",
+            "maximum(p1_range_scaled*4.8,0.01)"
+          ],
+          [
+            "x1",
+            "r1*p1_bearing_cos"
+          ],
+          [
+            "y1",
+            "r1*p1_bearing_sin"
+          ],
+          [
+            "r2",
+            "maximum(p2_range_scaled*4.8,0.01)"
+          ],
+          [
+            "x2",
+            "r2*p2_bearing_cos"
+          ],
+          [
+            "y2",
+            "r2*p2_bearing_sin"
+          ],
+          [
+            "ex",
+            "m2_cmd_vx*0.075"
+          ],
+          [
+            "ey",
+            "m2_cmd_vy*0.048"
+          ],
+          [
+            "w1x",
+            "-x1/r1*0.0506-ex"
+          ],
+          [
+            "w1y",
+            "-y1/r1*0.0506-ey"
+          ],
+          [
+            "t1",
+            "clip(-(x1*w1x+y1*w1y)/(w1x**2+w1y**2+1e-9),0,T)"
+          ],
+          [
+            "d1",
+            "where(p1_track_conf>0.1, hypot(x1+w1x*t1,y1+w1y*t1), 9)"
+          ],
+          [
+            "w2x",
+            "-x2/r2*0.0506-ex"
+          ],
+          [
+            "w2y",
+            "-y2/r2*0.0506-ey"
+          ],
+          [
+            "t2",
+            "clip(-(x2*w2x+y2*w2y)/(w2x**2+w2y**2+1e-9),0,T)"
+          ],
+          [
+            "d2",
+            "where(p2_track_conf>0.1, hypot(x2+w2x*t2,y2+w2y*t2), 9)"
+          ],
+          [
+            "d",
+            "minimum(d1,d2)"
+          ]
+        ],
+        "m1_prog_2p5": [
+          [
+            "gx",
+            "goal_range_scaled*4.8*goal_bearing_cos"
+          ],
+          [
+            "gy",
+            "goal_range_scaled*4.8*goal_bearing_sin"
+          ],
+          [
+            "gr",
+            "maximum(goal_range_scaled*4.8,0.01)"
+          ],
+          [
+            "p",
+            "(m1_cmd_vx*0.075*gx+m1_cmd_vy*0.048*gy)/gr*2.5"
+          ]
+        ],
+        "max_ahead_along": [
+          [
+            "c1",
+            "p1_bearing_cos*goal_bearing_cos+p1_bearing_sin*goal_bearing_sin"
+          ],
+          [
+            "c2",
+            "p2_bearing_cos*goal_bearing_cos+p2_bearing_sin*goal_bearing_sin"
+          ],
+          [
+            "a1",
+            "p1_range_scaled*4.8*c1"
+          ],
+          [
+            "a2",
+            "p2_range_scaled*4.8*c2"
+          ],
+          [
+            "r",
+            "maximum(a1,a2)"
+          ]
+        ]
+      }
+    },
+    "rationale": "Builds on the incumbent arbiter (after 45 s, hand over to M2 when its 10 s closest approach is above 0.2 m) and adds three physics clauses. (1) Gate guard: if an interceptor is still more than 1 m ahead along the goal line, keep M1. CPS-NN residual in that leaf is 0.034. (2) Early escape: before 45 s, if the gate is nearly passed (max_ahead_along <= 0.3) but M1's command loses goal progress over the next 2.5 s (m1_prog_2p5 < 0, i.e. it is luring away from the goal), hand over to M2. This matches critical diag cases 64 and 112. (3) Emergency hand-back: if M2 drives while an interceptor is ahead again (> 0.2 m) and M2's command closes to <= 0.22 m within 2.5 s (ca_m2_2p5), return to M1 for its dodge reflex. This matches critical cases 14, 77 and 103. Offline: critical agreement 0.947 (incumbent 0.158), dev agreement 0.9405, weighted pool agreement 0.945, confident 0.988.",
+    "worker": 0
+  },
+  {
+    "id": "B_arbiter_gate_early_oneswitch",
+    "policy": {
+      "kind": "tree",
+      "root": {
+        "feature": "active_expert",
+        "op": ">=",
+        "threshold": 0.5,
+        "then": {
+          "leaf": 1
+        },
+        "else": {
+          "feature": "episode_time",
+          "op": "<=",
+          "threshold": 0.3,
+          "then": {
+            "feature": "max_ahead_along",
+            "op": "<=",
+            "threshold": 0.3,
+            "then": {
+              "feature": "m1_prog_2p5",
+              "op": "<",
+              "threshold": 0.0,
+              "then": {
+                "leaf": 1
+              },
+              "else": {
+                "leaf": 0
+              }
+            },
+            "else": {
+              "leaf": 0
+            }
+          },
+          "else": {
+            "feature": "ca_m2_10s",
+            "op": "<=",
+            "threshold": 0.2,
+            "then": {
+              "leaf": 0
+            },
+            "else": {
+              "feature": "max_ahead_along",
+              "op": "<=",
+              "threshold": 1.0,
+              "then": {
+                "leaf": 1
+              },
+              "else": {
+                "leaf": 0
+              }
+            }
+          }
+        }
+      },
+      "features": {
+        "ca_m2_10s": [
+          [
+            "T",
+            "10.0"
+          ],
+          [
+            "r1",
+            "maximum(p1_range_scaled*4.8,0.01)"
+          ],
+          [
+            "x1",
+            "r1*p1_bearing_cos"
+          ],
+          [
+            "y1",
+            "r1*p1_bearing_sin"
+          ],
+          [
+            "r2",
+            "maximum(p2_range_scaled*4.8,0.01)"
+          ],
+          [
+            "x2",
+            "r2*p2_bearing_cos"
+          ],
+          [
+            "y2",
+            "r2*p2_bearing_sin"
+          ],
+          [
+            "ex",
+            "m2_cmd_vx*0.075"
+          ],
+          [
+            "ey",
+            "m2_cmd_vy*0.048"
+          ],
+          [
+            "w1x",
+            "-x1/r1*0.0506-ex"
+          ],
+          [
+            "w1y",
+            "-y1/r1*0.0506-ey"
+          ],
+          [
+            "t1",
+            "clip(-(x1*w1x+y1*w1y)/(w1x**2+w1y**2+1e-9),0,T)"
+          ],
+          [
+            "d1",
+            "hypot(x1+w1x*t1,y1+w1y*t1)"
+          ],
+          [
+            "w2x",
+            "-x2/r2*0.0506-ex"
+          ],
+          [
+            "w2y",
+            "-y2/r2*0.0506-ey"
+          ],
+          [
+            "t2",
+            "clip(-(x2*w2x+y2*w2y)/(w2x**2+w2y**2+1e-9),0,T)"
+          ],
+          [
+            "d2",
+            "hypot(x2+w2x*t2,y2+w2y*t2)"
+          ],
+          [
+            "d",
+            "minimum(d1,d2)"
+          ]
+        ],
+        "m1_prog_2p5": [
+          [
+            "gx",
+            "goal_range_scaled*4.8*goal_bearing_cos"
+          ],
+          [
+            "gy",
+            "goal_range_scaled*4.8*goal_bearing_sin"
+          ],
+          [
+            "gr",
+            "maximum(goal_range_scaled*4.8,0.01)"
+          ],
+          [
+            "p",
+            "(m1_cmd_vx*0.075*gx+m1_cmd_vy*0.048*gy)/gr*2.5"
+          ]
+        ],
+        "max_ahead_along": [
+          [
+            "c1",
+            "p1_bearing_cos*goal_bearing_cos+p1_bearing_sin*goal_bearing_sin"
+          ],
+          [
+            "c2",
+            "p2_bearing_cos*goal_bearing_cos+p2_bearing_sin*goal_bearing_sin"
+          ],
+          [
+            "a1",
+            "p1_range_scaled*4.8*c1"
+          ],
+          [
+            "a2",
+            "p2_range_scaled*4.8*c2"
+          ],
+          [
+            "r",
+            "maximum(a1,a2)"
+          ]
+        ]
+      }
+    },
+    "rationale": "A one-switch version of A: no hand-back, so once M2 drives it keeps driving (CPS-NN keeps M2 in 94% of M2-active states). Keeps the gate guard (an interceptor more than 1 m ahead keeps M1) and the early escape (gate nearly passed but M1 losing goal progress over the next 2.5 s hands over to M2). Offline (threshold scan at gate 1.0): critical agreement 0.632, dev agreement 0.9455, weighted pool agreement 0.9502, confident 0.988.",
+    "worker": 0
+  },
+  {
+    "id": "C_arbiter_gate_handback_only",
+    "policy": {
+      "kind": "tree",
+      "root": {
+        "feature": "active_expert",
+        "op": ">=",
+        "threshold": 0.5,
+        "then": {
+          "feature": "max_ahead_along",
+          "op": ">",
+          "threshold": 0.2,
+          "then": {
+            "feature": "ca_m2_2p5",
+            "op": "<=",
+            "threshold": 0.22,
+            "then": {
+              "leaf": 0
+            },
+            "else": {
+              "leaf": 1
+            }
+          },
+          "else": {
+            "leaf": 1
+          }
+        },
+        "else": {
+          "feature": "episode_time",
+          "op": "<=",
+          "threshold": 0.3,
+          "then": {
+            "leaf": 0
+          },
+          "else": {
+            "feature": "ca_m2_10s",
+            "op": "<=",
+            "threshold": 0.2,
+            "then": {
+              "leaf": 0
+            },
+            "else": {
+              "feature": "max_ahead_along",
+              "op": "<=",
+              "threshold": 1.0,
+              "then": {
+                "leaf": 1
+              },
+              "else": {
+                "leaf": 0
+              }
+            }
+          }
+        }
+      },
+      "features": {
+        "ca_m2_10s": [
+          [
+            "T",
+            "10.0"
+          ],
+          [
+            "r1",
+            "maximum(p1_range_scaled*4.8,0.01)"
+          ],
+          [
+            "x1",
+            "r1*p1_bearing_cos"
+          ],
+          [
+            "y1",
+            "r1*p1_bearing_sin"
+          ],
+          [
+            "r2",
+            "maximum(p2_range_scaled*4.8,0.01)"
+          ],
+          [
+            "x2",
+            "r2*p2_bearing_cos"
+          ],
+          [
+            "y2",
+            "r2*p2_bearing_sin"
+          ],
+          [
+            "ex",
+            "m2_cmd_vx*0.075"
+          ],
+          [
+            "ey",
+            "m2_cmd_vy*0.048"
+          ],
+          [
+            "w1x",
+            "-x1/r1*0.0506-ex"
+          ],
+          [
+            "w1y",
+            "-y1/r1*0.0506-ey"
+          ],
+          [
+            "t1",
+            "clip(-(x1*w1x+y1*w1y)/(w1x**2+w1y**2+1e-9),0,T)"
+          ],
+          [
+            "d1",
+            "hypot(x1+w1x*t1,y1+w1y*t1)"
+          ],
+          [
+            "w2x",
+            "-x2/r2*0.0506-ex"
+          ],
+          [
+            "w2y",
+            "-y2/r2*0.0506-ey"
+          ],
+          [
+            "t2",
+            "clip(-(x2*w2x+y2*w2y)/(w2x**2+w2y**2+1e-9),0,T)"
+          ],
+          [
+            "d2",
+            "hypot(x2+w2x*t2,y2+w2y*t2)"
+          ],
+          [
+            "d",
+            "minimum(d1,d2)"
+          ]
+        ],
+        "ca_m2_2p5": [
+          [
+            "T",
+            "2.5"
+          ],
+          [
+            "r1",
+            "maximum(p1_range_scaled*4.8,0.01)"
+          ],
+          [
+            "x1",
+            "r1*p1_bearing_cos"
+          ],
+          [
+            "y1",
+            "r1*p1_bearing_sin"
+          ],
+          [
+            "r2",
+            "maximum(p2_range_scaled*4.8,0.01)"
+          ],
+          [
+            "x2",
+            "r2*p2_bearing_cos"
+          ],
+          [
+            "y2",
+            "r2*p2_bearing_sin"
+          ],
+          [
+            "ex",
+            "m2_cmd_vx*0.075"
+          ],
+          [
+            "ey",
+            "m2_cmd_vy*0.048"
+          ],
+          [
+            "w1x",
+            "-x1/r1*0.0506-ex"
+          ],
+          [
+            "w1y",
+            "-y1/r1*0.0506-ey"
+          ],
+          [
+            "t1",
+            "clip(-(x1*w1x+y1*w1y)/(w1x**2+w1y**2+1e-9),0,T)"
+          ],
+          [
+            "d1",
+            "where(p1_track_conf>0.1, hypot(x1+w1x*t1,y1+w1y*t1), 9)"
+          ],
+          [
+            "w2x",
+            "-x2/r2*0.0506-ex"
+          ],
+          [
+            "w2y",
+            "-y2/r2*0.0506-ey"
+          ],
+          [
+            "t2",
+            "clip(-(x2*w2x+y2*w2y)/(w2x**2+w2y**2+1e-9),0,T)"
+          ],
+          [
+            "d2",
+            "where(p2_track_conf>0.1, hypot(x2+w2x*t2,y2+w2y*t2), 9)"
+          ],
+          [
+            "d",
+            "minimum(d1,d2)"
+          ]
+        ],
+        "max_ahead_along": [
+          [
+            "c1",
+            "p1_bearing_cos*goal_bearing_cos+p1_bearing_sin*goal_bearing_sin"
+          ],
+          [
+            "c2",
+            "p2_bearing_cos*goal_bearing_cos+p2_bearing_sin*goal_bearing_sin"
+          ],
+          [
+            "a1",
+            "p1_range_scaled*4.8*c1"
+          ],
+          [
+            "a2",
+            "p2_range_scaled*4.8*c2"
+          ],
+          [
+            "r",
+            "maximum(a1,a2)"
+          ]
+        ]
+      }
+    },
+    "rationale": "Keeps the incumbent's 45 s opening exactly (no early escape) and adds only the gate guard (an interceptor more than 1 m ahead keeps M1) and the 2.5 s closest-approach emergency hand-back from M2 to M1, which restores the dodge reflex when M2 heads into an interceptor that is ahead again. This isolates the hand-back's closed-loop effect from the early-escape clause. I did not run a separate offline evaluation of this exact tree.",
+    "worker": 0
+  },
+  {
+    "id": "A_gate_timed_handover_with_handback",
+    "policy": {
+      "kind": "tree",
+      "root": {
+        "feature": "active_expert",
+        "op": ">=",
+        "threshold": 0.5,
+        "then": {
+          "feature": "max_along_goal",
+          "op": ">",
+          "threshold": 0.23,
+          "then": {
+            "feature": "ca_m2_10s",
+            "op": "<=",
+            "threshold": 0.2,
+            "then": {
+              "feature": "active_hold",
+              "op": "<=",
+              "threshold": 0.15,
+              "then": {
+                "leaf": 0
+              },
+              "else": {
+                "leaf": 1
+              }
+            },
+            "else": {
+              "leaf": 1
+            }
+          },
+          "else": {
+            "leaf": 1
+          }
+        },
+        "else": {
+          "feature": "episode_time",
+          "op": "<=",
+          "threshold": 0.3,
+          "then": {
+            "feature": "episode_time",
+            "op": "<=",
+            "threshold": 0.22,
+            "then": {
+              "leaf": 0
+            },
+            "else": {
+              "feature": "max_along_goal",
+              "op": "<=",
+              "threshold": 0.3,
+              "then": {
+                "feature": "ca_m2_10s",
+                "op": "<=",
+                "threshold": 0.1,
+                "then": {
+                  "leaf": 0
+                },
+                "else": {
+                  "leaf": 1
+                }
+              },
+              "else": {
+                "leaf": 0
+              }
+            }
+          },
+          "else": {
+            "feature": "max_along_goal",
+            "op": ">",
+            "threshold": 0.45,
+            "then": {
+              "leaf": 0
+            },
+            "else": {
+              "feature": "ca_m2_10s",
+              "op": "<=",
+              "threshold": 0.2,
+              "then": {
+                "feature": "max_along_goal",
+                "op": "<=",
+                "threshold": 0.33,
+                "then": {
+                  "leaf": 1
+                },
+                "else": {
+                  "leaf": 0
+                }
+              },
+              "else": {
+                "leaf": 1
+              }
+            }
+          }
+        }
+      },
+      "features": {
+        "ca_m2_10s": [
+          [
+            "T",
+            "10.0"
+          ],
+          [
+            "r1",
+            "maximum(p1_range_scaled*4.8,0.01)"
+          ],
+          [
+            "x1",
+            "r1*p1_bearing_cos"
+          ],
+          [
+            "y1",
+            "r1*p1_bearing_sin"
+          ],
+          [
+            "r2",
+            "maximum(p2_range_scaled*4.8,0.01)"
+          ],
+          [
+            "x2",
+            "r2*p2_bearing_cos"
+          ],
+          [
+            "y2",
+            "r2*p2_bearing_sin"
+          ],
+          [
+            "ex",
+            "m2_cmd_vx*0.075"
+          ],
+          [
+            "ey",
+            "m2_cmd_vy*0.048"
+          ],
+          [
+            "w1x",
+            "-x1/r1*0.0506-ex"
+          ],
+          [
+            "w1y",
+            "-y1/r1*0.0506-ey"
+          ],
+          [
+            "t1",
+            "clip(-(x1*w1x+y1*w1y)/(w1x**2+w1y**2+1e-9),0,T)"
+          ],
+          [
+            "d1",
+            "hypot(x1+w1x*t1,y1+w1y*t1)"
+          ],
+          [
+            "w2x",
+            "-x2/r2*0.0506-ex"
+          ],
+          [
+            "w2y",
+            "-y2/r2*0.0506-ey"
+          ],
+          [
+            "t2",
+            "clip(-(x2*w2x+y2*w2y)/(w2x**2+w2y**2+1e-9),0,T)"
+          ],
+          [
+            "d2",
+            "hypot(x2+w2x*t2,y2+w2y*t2)"
+          ],
+          [
+            "d",
+            "minimum(d1,d2)"
+          ]
+        ],
+        "max_along_goal": [
+          [
+            "r1",
+            "p1_range_scaled*4.8"
+          ],
+          [
+            "r2",
+            "p2_range_scaled*4.8"
+          ],
+          [
+            "c1",
+            "p1_bearing_cos*goal_bearing_cos + p1_bearing_sin*goal_bearing_sin"
+          ],
+          [
+            "c2",
+            "p2_bearing_cos*goal_bearing_cos + p2_bearing_sin*goal_bearing_sin"
+          ],
+          [
+            "a1",
+            "where(p1_track_conf>0.1, r1*c1, -5)"
+          ],
+          [
+            "a2",
+            "where(p2_track_conf>0.1, r2*c2, -5)"
+          ],
+          [
+            "out",
+            "maximum(a1,a2)"
+          ]
+        ]
+      }
+    },
+    "rationale": "Arbiter on gate geometry plus the clock. M1 drives during the opening (t<=0.22). From 0.22 to 0.3, hand over to M2 early only if the gate is already passed (no interceptor more than 0.3 m ahead along the goal line) and M2's 10 s closest approach is above 0.1 m. After 0.3, hand over only if no interceptor is more than 0.45 m ahead, and then if M2 is predicted safe (ca_m2>0.2) or the gate is clearly passed (along<=0.33). Hand-back to M1 (the second switch) happens only right after a handover (active_hold<=0.15) when an interceptor is back ahead (>0.23 m) and M2's command is predicted to bring it within 0.2 m. Offline: critical agreement 0.842 (incumbent 0.158), weighted 0.960, confident agreement 1.0, dev-state agreement 0.941.",
+    "worker": 1
+  },
+  {
+    "id": "B_gate_timed_handover_oneway",
+    "policy": {
+      "kind": "tree",
+      "root": {
+        "feature": "active_expert",
+        "op": ">=",
+        "threshold": 0.5,
+        "then": {
+          "leaf": 1
+        },
+        "else": {
+          "feature": "episode_time",
+          "op": "<=",
+          "threshold": 0.3,
+          "then": {
+            "feature": "episode_time",
+            "op": "<=",
+            "threshold": 0.22,
+            "then": {
+              "leaf": 0
+            },
+            "else": {
+              "feature": "max_along_goal",
+              "op": "<=",
+              "threshold": 0.3,
+              "then": {
+                "feature": "ca_m2_10s",
+                "op": "<=",
+                "threshold": 0.1,
+                "then": {
+                  "leaf": 0
+                },
+                "else": {
+                  "leaf": 1
+                }
+              },
+              "else": {
+                "leaf": 0
+              }
+            }
+          },
+          "else": {
+            "feature": "max_along_goal",
+            "op": ">",
+            "threshold": 0.45,
+            "then": {
+              "leaf": 0
+            },
+            "else": {
+              "feature": "ca_m2_10s",
+              "op": "<=",
+              "threshold": 0.2,
+              "then": {
+                "feature": "max_along_goal",
+                "op": "<=",
+                "threshold": 0.33,
+                "then": {
+                  "leaf": 1
+                },
+                "else": {
+                  "leaf": 0
+                }
+              },
+              "else": {
+                "leaf": 1
+              }
+            }
+          }
+        }
+      },
+      "features": {
+        "ca_m2_10s": [
+          [
+            "T",
+            "10.0"
+          ],
+          [
+            "r1",
+            "maximum(p1_range_scaled*4.8,0.01)"
+          ],
+          [
+            "x1",
+            "r1*p1_bearing_cos"
+          ],
+          [
+            "y1",
+            "r1*p1_bearing_sin"
+          ],
+          [
+            "r2",
+            "maximum(p2_range_scaled*4.8,0.01)"
+          ],
+          [
+            "x2",
+            "r2*p2_bearing_cos"
+          ],
+          [
+            "y2",
+            "r2*p2_bearing_sin"
+          ],
+          [
+            "ex",
+            "m2_cmd_vx*0.075"
+          ],
+          [
+            "ey",
+            "m2_cmd_vy*0.048"
+          ],
+          [
+            "w1x",
+            "-x1/r1*0.0506-ex"
+          ],
+          [
+            "w1y",
+            "-y1/r1*0.0506-ey"
+          ],
+          [
+            "t1",
+            "clip(-(x1*w1x+y1*w1y)/(w1x**2+w1y**2+1e-9),0,T)"
+          ],
+          [
+            "d1",
+            "hypot(x1+w1x*t1,y1+w1y*t1)"
+          ],
+          [
+            "w2x",
+            "-x2/r2*0.0506-ex"
+          ],
+          [
+            "w2y",
+            "-y2/r2*0.0506-ey"
+          ],
+          [
+            "t2",
+            "clip(-(x2*w2x+y2*w2y)/(w2x**2+w2y**2+1e-9),0,T)"
+          ],
+          [
+            "d2",
+            "hypot(x2+w2x*t2,y2+w2y*t2)"
+          ],
+          [
+            "d",
+            "minimum(d1,d2)"
+          ]
+        ],
+        "max_along_goal": [
+          [
+            "r1",
+            "p1_range_scaled*4.8"
+          ],
+          [
+            "r2",
+            "p2_range_scaled*4.8"
+          ],
+          [
+            "c1",
+            "p1_bearing_cos*goal_bearing_cos + p1_bearing_sin*goal_bearing_sin"
+          ],
+          [
+            "c2",
+            "p2_bearing_cos*goal_bearing_cos + p2_bearing_sin*goal_bearing_sin"
+          ],
+          [
+            "a1",
+            "where(p1_track_conf>0.1, r1*c1, -5)"
+          ],
+          [
+            "a2",
+            "where(p2_track_conf>0.1, r2*c2, -5)"
+          ],
+          [
+            "out",
+            "maximum(a1,a2)"
+          ]
+        ]
+      }
+    },
+    "rationale": "Same handover timing as A but one-way: once M2 drives it keeps driving, so only one switch is spent. It adds the early gate-passed window (0.22<t<=0.3), which fixes 6 of the incumbent's early-handover critical misses. It also stops a handover after 0.3 while an interceptor is still more than 0.45 m ahead. Offline: critical agreement 0.579, weighted 0.961, confident agreement 1.0, dev-state agreement 0.944.",
+    "worker": 1
+  },
+  {
+    "id": "C_incumbent_gate_guard_handback",
+    "policy": {
+      "kind": "tree",
+      "root": {
+        "feature": "active_expert",
+        "op": ">=",
+        "threshold": 0.5,
+        "then": {
+          "feature": "max_along_goal",
+          "op": ">",
+          "threshold": 0.23,
+          "then": {
+            "feature": "ca_m2_10s",
+            "op": "<=",
+            "threshold": 0.2,
+            "then": {
+              "feature": "active_hold",
+              "op": "<=",
+              "threshold": 0.15,
+              "then": {
+                "leaf": 0
+              },
+              "else": {
+                "leaf": 1
+              }
+            },
+            "else": {
+              "leaf": 1
+            }
+          },
+          "else": {
+            "leaf": 1
+          }
+        },
+        "else": {
+          "feature": "episode_time",
+          "op": "<=",
+          "threshold": 0.3,
+          "then": {
+            "leaf": 0
+          },
+          "else": {
+            "feature": "max_along_goal",
+            "op": ">",
+            "threshold": 0.45,
+            "then": {
+              "leaf": 0
+            },
+            "else": {
+              "feature": "ca_m2_10s",
+              "op": "<=",
+              "threshold": 0.2,
+              "then": {
+                "feature": "max_along_goal",
+                "op": "<=",
+                "threshold": 0.33,
+                "then": {
+                  "leaf": 1
+                },
+                "else": {
+                  "leaf": 0
+                }
+              },
+              "else": {
+                "leaf": 1
+              }
+            }
+          }
+        }
+      },
+      "features": {
+        "ca_m2_10s": [
+          [
+            "T",
+            "10.0"
+          ],
+          [
+            "r1",
+            "maximum(p1_range_scaled*4.8,0.01)"
+          ],
+          [
+            "x1",
+            "r1*p1_bearing_cos"
+          ],
+          [
+            "y1",
+            "r1*p1_bearing_sin"
+          ],
+          [
+            "r2",
+            "maximum(p2_range_scaled*4.8,0.01)"
+          ],
+          [
+            "x2",
+            "r2*p2_bearing_cos"
+          ],
+          [
+            "y2",
+            "r2*p2_bearing_sin"
+          ],
+          [
+            "ex",
+            "m2_cmd_vx*0.075"
+          ],
+          [
+            "ey",
+            "m2_cmd_vy*0.048"
+          ],
+          [
+            "w1x",
+            "-x1/r1*0.0506-ex"
+          ],
+          [
+            "w1y",
+            "-y1/r1*0.0506-ey"
+          ],
+          [
+            "t1",
+            "clip(-(x1*w1x+y1*w1y)/(w1x**2+w1y**2+1e-9),0,T)"
+          ],
+          [
+            "d1",
+            "hypot(x1+w1x*t1,y1+w1y*t1)"
+          ],
+          [
+            "w2x",
+            "-x2/r2*0.0506-ex"
+          ],
+          [
+            "w2y",
+            "-y2/r2*0.0506-ey"
+          ],
+          [
+            "t2",
+            "clip(-(x2*w2x+y2*w2y)/(w2x**2+w2y**2+1e-9),0,T)"
+          ],
+          [
+            "d2",
+            "hypot(x2+w2x*t2,y2+w2y*t2)"
+          ],
+          [
+            "d",
+            "minimum(d1,d2)"
+          ]
+        ],
+        "max_along_goal": [
+          [
+            "r1",
+            "p1_range_scaled*4.8"
+          ],
+          [
+            "r2",
+            "p2_range_scaled*4.8"
+          ],
+          [
+            "c1",
+            "p1_bearing_cos*goal_bearing_cos + p1_bearing_sin*goal_bearing_sin"
+          ],
+          [
+            "c2",
+            "p2_bearing_cos*goal_bearing_cos + p2_bearing_sin*goal_bearing_sin"
+          ],
+          [
+            "a1",
+            "where(p1_track_conf>0.1, r1*c1, -5)"
+          ],
+          [
+            "a2",
+            "where(p2_track_conf>0.1, r2*c2, -5)"
+          ],
+          [
+            "out",
+            "maximum(a1,a2)"
+          ]
+        ]
+      }
+    },
+    "rationale": "Closest to the incumbent: the same 45 s opening with M1. After that, the handover requires the gate to be nearly passed (along<=0.45) and either M2 predicted safe or the gate clearly passed. It keeps the quick hand-back to M1 when an interceptor gets ahead again right after a handover and M2's command runs into it. Offline: dev-state agreement 0.947 (highest of the three), critical agreement 0.579, weighted 0.957.",
+    "worker": 1
+  },
+  {
+    "id": "A_arbiter_timegate_m1safer",
+    "policy": {
+      "kind": "tree",
+      "root": {
+        "feature": "active_expert",
+        "op": ">=",
+        "threshold": 0.5,
+        "then": {
+          "leaf": 1
+        },
+        "else": {
+          "feature": "episode_time",
+          "op": "<=",
+          "threshold": 0.3,
+          "then": {
+            "leaf": 0
+          },
+          "else": {
+            "feature": "ca_m2_10s",
+            "op": "<=",
+            "threshold": 0.2,
+            "then": {
+              "leaf": 0
+            },
+            "else": {
+              "feature": "ca_gain_m1",
+              "op": ">",
+              "threshold": 0.14,
+              "then": {
+                "leaf": 0
+              },
+              "else": {
+                "leaf": 1
+              }
+            }
+          }
+        }
+      },
+      "features": {
+        "ca_gain_m1": [
+          [
+            "T",
+            "10.0"
+          ],
+          [
+            "r1",
+            "maximum(p1_range_scaled*4.8,0.01)"
+          ],
+          [
+            "x1",
+            "r1*p1_bearing_cos"
+          ],
+          [
+            "y1",
+            "r1*p1_bearing_sin"
+          ],
+          [
+            "r2",
+            "maximum(p2_range_scaled*4.8,0.01)"
+          ],
+          [
+            "x2",
+            "r2*p2_bearing_cos"
+          ],
+          [
+            "y2",
+            "r2*p2_bearing_sin"
+          ],
+          [
+            "ax",
+            "m1_cmd_vx*0.075"
+          ],
+          [
+            "ay",
+            "m1_cmd_vy*0.048"
+          ],
+          [
+            "u1x",
+            "-x1/r1*0.0506-ax"
+          ],
+          [
+            "u1y",
+            "-y1/r1*0.0506-ay"
+          ],
+          [
+            "s1",
+            "clip(-(x1*u1x+y1*u1y)/(u1x**2+u1y**2+1e-9),0,T)"
+          ],
+          [
+            "e1",
+            "hypot(x1+u1x*s1,y1+u1y*s1)"
+          ],
+          [
+            "u2x",
+            "-x2/r2*0.0506-ax"
+          ],
+          [
+            "u2y",
+            "-y2/r2*0.0506-ay"
+          ],
+          [
+            "s2",
+            "clip(-(x2*u2x+y2*u2y)/(u2x**2+u2y**2+1e-9),0,T)"
+          ],
+          [
+            "e2",
+            "hypot(x2+u2x*s2,y2+u2y*s2)"
+          ],
+          [
+            "cam1",
+            "minimum(e1,e2)"
+          ],
+          [
+            "bx",
+            "m2_cmd_vx*0.075"
+          ],
+          [
+            "by",
+            "m2_cmd_vy*0.048"
+          ],
+          [
+            "w1x",
+            "-x1/r1*0.0506-bx"
+          ],
+          [
+            "w1y",
+            "-y1/r1*0.0506-by"
+          ],
+          [
+            "t1",
+            "clip(-(x1*w1x+y1*w1y)/(w1x**2+w1y**2+1e-9),0,T)"
+          ],
+          [
+            "d1",
+            "hypot(x1+w1x*t1,y1+w1y*t1)"
+          ],
+          [
+            "w2x",
+            "-x2/r2*0.0506-bx"
+          ],
+          [
+            "w2y",
+            "-y2/r2*0.0506-by"
+          ],
+          [
+            "t2",
+            "clip(-(x2*w2x+y2*w2y)/(w2x**2+w2y**2+1e-9),0,T)"
+          ],
+          [
+            "d2",
+            "hypot(x2+w2x*t2,y2+w2y*t2)"
+          ],
+          [
+            "cam2",
+            "minimum(d1,d2)"
+          ],
+          [
+            "g",
+            "cam1-cam2"
+          ]
+        ],
+        "ca_m2_10s": [
+          [
+            "T",
+            "10.0"
+          ],
+          [
+            "r1",
+            "maximum(p1_range_scaled*4.8,0.01)"
+          ],
+          [
+            "x1",
+            "r1*p1_bearing_cos"
+          ],
+          [
+            "y1",
+            "r1*p1_bearing_sin"
+          ],
+          [
+            "r2",
+            "maximum(p2_range_scaled*4.8,0.01)"
+          ],
+          [
+            "x2",
+            "r2*p2_bearing_cos"
+          ],
+          [
+            "y2",
+            "r2*p2_bearing_sin"
+          ],
+          [
+            "ex",
+            "m2_cmd_vx*0.075"
+          ],
+          [
+            "ey",
+            "m2_cmd_vy*0.048"
+          ],
+          [
+            "w1x",
+            "-x1/r1*0.0506-ex"
+          ],
+          [
+            "w1y",
+            "-y1/r1*0.0506-ey"
+          ],
+          [
+            "t1",
+            "clip(-(x1*w1x+y1*w1y)/(w1x**2+w1y**2+1e-9),0,T)"
+          ],
+          [
+            "d1",
+            "hypot(x1+w1x*t1,y1+w1y*t1)"
+          ],
+          [
+            "w2x",
+            "-x2/r2*0.0506-ex"
+          ],
+          [
+            "w2y",
+            "-y2/r2*0.0506-ey"
+          ],
+          [
+            "t2",
+            "clip(-(x2*w2x+y2*w2y)/(w2x**2+w2y**2+1e-9),0,T)"
+          ],
+          [
+            "d2",
+            "hypot(x2+w2x*t2,y2+w2y*t2)"
+          ],
+          [
+            "d",
+            "minimum(d1,d2)"
+          ]
+        ]
+      }
+    },
+    "rationale": "The smallest change to the incumbent (111/150). Once M2 drives, keep it. Keep M1 through the opening (episode_time <= 0.3) and while M2's held command is predicted to come within 0.2 m of an interceptor in 10 s. New: also keep M1 when its own command is clearly safer (ca_gain_m1 = closest approach under M1 minus under M2 > 0.14 m), so we don't give up M1's dodge reflex when it is visibly buying separation. This veto touches only 80 pool states (CPS-NN residual 0.275). In those states it matches the 3 critical states the incumbent got wrong after the opening. Offline: critical agreement 0.316 (incumbent 0.158), dev-state agreement 0.947 (incumbent 0.944), weighted 0.951.",
+    "worker": 2
+  },
+  {
+    "id": "B_arbiter_plus_early_gate",
+    "policy": {
+      "kind": "table",
+      "default": 0,
+      "rules": [
+        {
+          "conditions": [
+            [
+              "active_expert",
+              ">=",
+              0.5
+            ]
+          ],
+          "expert": 1
+        },
+        {
+          "conditions": [
+            [
+              "ca_m2_10s",
+              "<=",
+              0.2
+            ]
+          ],
+          "expert": 0
+        },
+        {
+          "conditions": [
+            [
+              "ca_gain_m1",
+              ">",
+              0.14
+            ]
+          ],
+          "expert": 0
+        },
+        {
+          "conditions": [
+            [
+              "episode_time",
+              ">",
+              0.3
+            ]
+          ],
+          "expert": 1
+        },
+        {
+          "conditions": [
+            [
+              "ahead_margin_m",
+              "<=",
+              0.0
+            ]
+          ],
+          "expert": 1
+        }
+      ],
+      "features": {
+        "ahead_margin_m": [
+          [
+            "g",
+            "goal_range_scaled*4.8"
+          ],
+          [
+            "r1",
+            "p1_range_scaled*4.8"
+          ],
+          [
+            "r2",
+            "p2_range_scaled*4.8"
+          ],
+          [
+            "c1",
+            "p1_bearing_cos*goal_bearing_cos + p1_bearing_sin*goal_bearing_sin"
+          ],
+          [
+            "c2",
+            "p2_bearing_cos*goal_bearing_cos + p2_bearing_sin*goal_bearing_sin"
+          ],
+          [
+            "a1",
+            "where(p1_track_conf>0.1, r1*c1, -5)"
+          ],
+          [
+            "a2",
+            "where(p2_track_conf>0.1, r2*c2, -5)"
+          ],
+          [
+            "m",
+            "maximum(a1,a2)"
+          ]
+        ],
+        "ca_gain_m1": [
+          [
+            "T",
+            "10.0"
+          ],
+          [
+            "r1",
+            "maximum(p1_range_scaled*4.8,0.01)"
+          ],
+          [
+            "x1",
+            "r1*p1_bearing_cos"
+          ],
+          [
+            "y1",
+            "r1*p1_bearing_sin"
+          ],
+          [
+            "r2",
+            "maximum(p2_range_scaled*4.8,0.01)"
+          ],
+          [
+            "x2",
+            "r2*p2_bearing_cos"
+          ],
+          [
+            "y2",
+            "r2*p2_bearing_sin"
+          ],
+          [
+            "ax",
+            "m1_cmd_vx*0.075"
+          ],
+          [
+            "ay",
+            "m1_cmd_vy*0.048"
+          ],
+          [
+            "u1x",
+            "-x1/r1*0.0506-ax"
+          ],
+          [
+            "u1y",
+            "-y1/r1*0.0506-ay"
+          ],
+          [
+            "s1",
+            "clip(-(x1*u1x+y1*u1y)/(u1x**2+u1y**2+1e-9),0,T)"
+          ],
+          [
+            "e1",
+            "hypot(x1+u1x*s1,y1+u1y*s1)"
+          ],
+          [
+            "u2x",
+            "-x2/r2*0.0506-ax"
+          ],
+          [
+            "u2y",
+            "-y2/r2*0.0506-ay"
+          ],
+          [
+            "s2",
+            "clip(-(x2*u2x+y2*u2y)/(u2x**2+u2y**2+1e-9),0,T)"
+          ],
+          [
+            "e2",
+            "hypot(x2+u2x*s2,y2+u2y*s2)"
+          ],
+          [
+            "cam1",
+            "minimum(e1,e2)"
+          ],
+          [
+            "bx",
+            "m2_cmd_vx*0.075"
+          ],
+          [
+            "by",
+            "m2_cmd_vy*0.048"
+          ],
+          [
+            "w1x",
+            "-x1/r1*0.0506-bx"
+          ],
+          [
+            "w1y",
+            "-y1/r1*0.0506-by"
+          ],
+          [
+            "t1",
+            "clip(-(x1*w1x+y1*w1y)/(w1x**2+w1y**2+1e-9),0,T)"
+          ],
+          [
+            "d1",
+            "hypot(x1+w1x*t1,y1+w1y*t1)"
+          ],
+          [
+            "w2x",
+            "-x2/r2*0.0506-bx"
+          ],
+          [
+            "w2y",
+            "-y2/r2*0.0506-by"
+          ],
+          [
+            "t2",
+            "clip(-(x2*w2x+y2*w2y)/(w2x**2+w2y**2+1e-9),0,T)"
+          ],
+          [
+            "d2",
+            "hypot(x2+w2x*t2,y2+w2y*t2)"
+          ],
+          [
+            "cam2",
+            "minimum(d1,d2)"
+          ],
+          [
+            "g",
+            "cam1-cam2"
+          ]
+        ],
+        "ca_m2_10s": [
+          [
+            "T",
+            "10.0"
+          ],
+          [
+            "r1",
+            "maximum(p1_range_scaled*4.8,0.01)"
+          ],
+          [
+            "x1",
+            "r1*p1_bearing_cos"
+          ],
+          [
+            "y1",
+            "r1*p1_bearing_sin"
+          ],
+          [
+            "r2",
+            "maximum(p2_range_scaled*4.8,0.01)"
+          ],
+          [
+            "x2",
+            "r2*p2_bearing_cos"
+          ],
+          [
+            "y2",
+            "r2*p2_bearing_sin"
+          ],
+          [
+            "ex",
+            "m2_cmd_vx*0.075"
+          ],
+          [
+            "ey",
+            "m2_cmd_vy*0.048"
+          ],
+          [
+            "w1x",
+            "-x1/r1*0.0506-ex"
+          ],
+          [
+            "w1y",
+            "-y1/r1*0.0506-ey"
+          ],
+          [
+            "t1",
+            "clip(-(x1*w1x+y1*w1y)/(w1x**2+w1y**2+1e-9),0,T)"
+          ],
+          [
+            "d1",
+            "hypot(x1+w1x*t1,y1+w1y*t1)"
+          ],
+          [
+            "w2x",
+            "-x2/r2*0.0506-ex"
+          ],
+          [
+            "w2y",
+            "-y2/r2*0.0506-ey"
+          ],
+          [
+            "t2",
+            "clip(-(x2*w2x+y2*w2y)/(w2x**2+w2y**2+1e-9),0,T)"
+          ],
+          [
+            "d2",
+            "hypot(x2+w2x*t2,y2+w2y*t2)"
+          ],
+          [
+            "d",
+            "minimum(d1,d2)"
+          ]
+        ]
+      }
+    },
+    "rationale": "Candidate A plus an early hand-over. Before 45 s, if both interceptors are already level with or behind the evader along the goal line (ahead_margin_m <= 0) and M2's command is predicted safe, M2 takes over without waiting for the clock. The slower interceptors (0.675x) can't catch a sprint from behind. In that region CPS-NN picks M2 75% of the time (248 states). Offline: dev-state agreement 0.9495, pool 0.922, weighted 0.955, critical 0.316.",
+    "worker": 2
+  },
+  {
+    "id": "C_gate_scoped_safety_veto",
+    "policy": {
+      "kind": "table",
+      "default": 0,
+      "rules": [
+        {
+          "conditions": [
+            [
+              "active_expert",
+              ">=",
+              0.5
+            ]
+          ],
+          "expert": 1
+        },
+        {
+          "conditions": [
+            [
+              "ca_gain_m1",
+              ">",
+              0.14
+            ]
+          ],
+          "expert": 0
+        },
+        {
+          "conditions": [
+            [
+              "ca_m2_10s",
+              "<=",
+              0.2
+            ],
+            [
+              "ahead_margin_m",
+              ">",
+              0.3
+            ]
+          ],
+          "expert": 0
+        },
+        {
+          "conditions": [
+            [
+              "episode_time",
+              ">",
+              0.3
+            ]
+          ],
+          "expert": 1
+        },
+        {
+          "conditions": [
+            [
+              "ahead_margin_m",
+              "<=",
+              0.0
+            ],
+            [
+              "ca_m2_10s",
+              ">",
+              0.2
+            ]
+          ],
+          "expert": 1
+        }
+      ],
+      "features": {
+        "ahead_margin_m": [
+          [
+            "g",
+            "goal_range_scaled*4.8"
+          ],
+          [
+            "r1",
+            "p1_range_scaled*4.8"
+          ],
+          [
+            "r2",
+            "p2_range_scaled*4.8"
+          ],
+          [
+            "c1",
+            "p1_bearing_cos*goal_bearing_cos + p1_bearing_sin*goal_bearing_sin"
+          ],
+          [
+            "c2",
+            "p2_bearing_cos*goal_bearing_cos + p2_bearing_sin*goal_bearing_sin"
+          ],
+          [
+            "a1",
+            "where(p1_track_conf>0.1, r1*c1, -5)"
+          ],
+          [
+            "a2",
+            "where(p2_track_conf>0.1, r2*c2, -5)"
+          ],
+          [
+            "m",
+            "maximum(a1,a2)"
+          ]
+        ],
+        "ca_gain_m1": [
+          [
+            "T",
+            "10.0"
+          ],
+          [
+            "r1",
+            "maximum(p1_range_scaled*4.8,0.01)"
+          ],
+          [
+            "x1",
+            "r1*p1_bearing_cos"
+          ],
+          [
+            "y1",
+            "r1*p1_bearing_sin"
+          ],
+          [
+            "r2",
+            "maximum(p2_range_scaled*4.8,0.01)"
+          ],
+          [
+            "x2",
+            "r2*p2_bearing_cos"
+          ],
+          [
+            "y2",
+            "r2*p2_bearing_sin"
+          ],
+          [
+            "ax",
+            "m1_cmd_vx*0.075"
+          ],
+          [
+            "ay",
+            "m1_cmd_vy*0.048"
+          ],
+          [
+            "u1x",
+            "-x1/r1*0.0506-ax"
+          ],
+          [
+            "u1y",
+            "-y1/r1*0.0506-ay"
+          ],
+          [
+            "s1",
+            "clip(-(x1*u1x+y1*u1y)/(u1x**2+u1y**2+1e-9),0,T)"
+          ],
+          [
+            "e1",
+            "hypot(x1+u1x*s1,y1+u1y*s1)"
+          ],
+          [
+            "u2x",
+            "-x2/r2*0.0506-ax"
+          ],
+          [
+            "u2y",
+            "-y2/r2*0.0506-ay"
+          ],
+          [
+            "s2",
+            "clip(-(x2*u2x+y2*u2y)/(u2x**2+u2y**2+1e-9),0,T)"
+          ],
+          [
+            "e2",
+            "hypot(x2+u2x*s2,y2+u2y*s2)"
+          ],
+          [
+            "cam1",
+            "minimum(e1,e2)"
+          ],
+          [
+            "bx",
+            "m2_cmd_vx*0.075"
+          ],
+          [
+            "by",
+            "m2_cmd_vy*0.048"
+          ],
+          [
+            "w1x",
+            "-x1/r1*0.0506-bx"
+          ],
+          [
+            "w1y",
+            "-y1/r1*0.0506-by"
+          ],
+          [
+            "t1",
+            "clip(-(x1*w1x+y1*w1y)/(w1x**2+w1y**2+1e-9),0,T)"
+          ],
+          [
+            "d1",
+            "hypot(x1+w1x*t1,y1+w1y*t1)"
+          ],
+          [
+            "w2x",
+            "-x2/r2*0.0506-bx"
+          ],
+          [
+            "w2y",
+            "-y2/r2*0.0506-by"
+          ],
+          [
+            "t2",
+            "clip(-(x2*w2x+y2*w2y)/(w2x**2+w2y**2+1e-9),0,T)"
+          ],
+          [
+            "d2",
+            "hypot(x2+w2x*t2,y2+w2y*t2)"
+          ],
+          [
+            "cam2",
+            "minimum(d1,d2)"
+          ],
+          [
+            "g",
+            "cam1-cam2"
+          ]
+        ],
+        "ca_m2_10s": [
+          [
+            "T",
+            "10.0"
+          ],
+          [
+            "r1",
+            "maximum(p1_range_scaled*4.8,0.01)"
+          ],
+          [
+            "x1",
+            "r1*p1_bearing_cos"
+          ],
+          [
+            "y1",
+            "r1*p1_bearing_sin"
+          ],
+          [
+            "r2",
+            "maximum(p2_range_scaled*4.8,0.01)"
+          ],
+          [
+            "x2",
+            "r2*p2_bearing_cos"
+          ],
+          [
+            "y2",
+            "r2*p2_bearing_sin"
+          ],
+          [
+            "ex",
+            "m2_cmd_vx*0.075"
+          ],
+          [
+            "ey",
+            "m2_cmd_vy*0.048"
+          ],
+          [
+            "w1x",
+            "-x1/r1*0.0506-ex"
+          ],
+          [
+            "w1y",
+            "-y1/r1*0.0506-ey"
+          ],
+          [
+            "t1",
+            "clip(-(x1*w1x+y1*w1y)/(w1x**2+w1y**2+1e-9),0,T)"
+          ],
+          [
+            "d1",
+            "hypot(x1+w1x*t1,y1+w1y*t1)"
+          ],
+          [
+            "w2x",
+            "-x2/r2*0.0506-ex"
+          ],
+          [
+            "w2y",
+            "-y2/r2*0.0506-ey"
+          ],
+          [
+            "t2",
+            "clip(-(x2*w2x+y2*w2y)/(w2x**2+w2y**2+1e-9),0,T)"
+          ],
+          [
+            "d2",
+            "hypot(x2+w2x*t2,y2+w2y*t2)"
+          ],
+          [
+            "d",
+            "minimum(d1,d2)"
+          ]
+        ]
+      }
+    },
+    "rationale": "Physics change: the pure-pursuit closest-approach veto is only applied while the gate is still closed, i.e. an interceptor is more than one capture radius (0.3 m) ahead along the goal line. Once interceptors are level or behind, a small predicted approach mostly means a slower pursuer trailing alongside, and sprinting with M2 beats M1's dodge loops. In the old veto region after 45 s, CPS-NN picks M2 about 73% of the time when margin <= 0.33 and 3-17% when it is larger. Offline: dev-state agreement 0.951, pool 0.926, weighted 0.959, confident-state agreement 0.999, critical 0.316.",
+    "worker": 2
+  },
+  {
+    "id": "R1_full_repair_handback",
+    "policy": {
+      "kind": "tree",
+      "root": {
+        "feature": "active_expert",
+        "op": ">=",
+        "threshold": 0.5,
+        "then": {
+          "feature": "active_hold",
+          "op": "<=",
+          "threshold": 0.3,
+          "then": {
+            "feature": "ahead_margin_m",
+            "op": ">",
+            "threshold": 0.3,
+            "then": {
+              "feature": "ca_m2_10s",
+              "op": "<=",
+              "threshold": 0.25,
+              "then": {
+                "leaf": 0
+              },
+              "else": {
+                "leaf": 1
+              }
+            },
+            "else": {
+              "leaf": 1
+            }
+          },
+          "else": {
+            "leaf": 1
+          }
+        },
+        "else": {
+          "feature": "episode_time",
+          "op": "<=",
+          "threshold": 0.3,
+          "then": {
+            "feature": "episode_time",
+            "op": ">",
+            "threshold": 0.22,
+            "then": {
+              "feature": "ahead_margin_m",
+              "op": "<=",
+              "threshold": 0.3,
+              "then": {
+                "feature": "ca_m2_10s",
+                "op": ">",
+                "threshold": 0.15,
+                "then": {
+                  "leaf": 1
+                },
+                "else": {
+                  "leaf": 0
+                }
+              },
+              "else": {
+                "leaf": 0
+              }
+            },
+            "else": {
+              "leaf": 0
+            }
+          },
+          "else": {
+            "feature": "ca_m2_10s",
+            "op": "<=",
+            "threshold": 0.2,
+            "then": {
+              "leaf": 0
+            },
+            "else": {
+              "feature": "ahead_margin_m",
+              "op": ">",
+              "threshold": 0.4,
+              "then": {
+                "feature": "episode_time",
+                "op": ">",
+                "threshold": 0.6,
+                "then": {
+                  "leaf": 1
+                },
+                "else": {
+                  "leaf": 0
+                }
+              },
+              "else": {
+                "leaf": 1
+              }
+            }
+          }
+        }
+      },
+      "features": {
+        "ahead_margin_m": [
+          [
+            "g",
+            "goal_range_scaled*4.8"
+          ],
+          [
+            "r1",
+            "p1_range_scaled*4.8"
+          ],
+          [
+            "r2",
+            "p2_range_scaled*4.8"
+          ],
+          [
+            "c1",
+            "p1_bearing_cos*goal_bearing_cos + p1_bearing_sin*goal_bearing_sin"
+          ],
+          [
+            "c2",
+            "p2_bearing_cos*goal_bearing_cos + p2_bearing_sin*goal_bearing_sin"
+          ],
+          [
+            "a1",
+            "where(p1_track_conf>0.1, r1*c1, -5)"
+          ],
+          [
+            "a2",
+            "where(p2_track_conf>0.1, r2*c2, -5)"
+          ],
+          [
+            "m",
+            "maximum(a1,a2)"
+          ]
+        ],
+        "ca_m2_10s": [
+          [
+            "T",
+            "10.0"
+          ],
+          [
+            "r1",
+            "maximum(p1_range_scaled*4.8,0.01)"
+          ],
+          [
+            "x1",
+            "r1*p1_bearing_cos"
+          ],
+          [
+            "y1",
+            "r1*p1_bearing_sin"
+          ],
+          [
+            "r2",
+            "maximum(p2_range_scaled*4.8,0.01)"
+          ],
+          [
+            "x2",
+            "r2*p2_bearing_cos"
+          ],
+          [
+            "y2",
+            "r2*p2_bearing_sin"
+          ],
+          [
+            "ex",
+            "m2_cmd_vx*0.075"
+          ],
+          [
+            "ey",
+            "m2_cmd_vy*0.048"
+          ],
+          [
+            "w1x",
+            "-x1/r1*0.0506-ex"
+          ],
+          [
+            "w1y",
+            "-y1/r1*0.0506-ey"
+          ],
+          [
+            "t1",
+            "clip(-(x1*w1x+y1*w1y)/(w1x**2+w1y**2+1e-9),0,T)"
+          ],
+          [
+            "d1",
+            "hypot(x1+w1x*t1,y1+w1y*t1)"
+          ],
+          [
+            "w2x",
+            "-x2/r2*0.0506-ex"
+          ],
+          [
+            "w2y",
+            "-y2/r2*0.0506-ey"
+          ],
+          [
+            "t2",
+            "clip(-(x2*w2x+y2*w2y)/(w2x**2+w2y**2+1e-9),0,T)"
+          ],
+          [
+            "d2",
+            "hypot(x2+w2x*t2,y2+w2y*t2)"
+          ],
+          [
+            "d",
+            "minimum(d1,d2)"
+          ]
+        ]
+      }
+    },
+    "rationale": "Incumbent arbiter with three physics repairs, each aimed at critical-state errors. (1) Early gate-passed handover: from 33 s (episode_time > 0.22), if no interceptor is more than 0.3 m ahead on the goal line and M2's 10 s closest approach is > 0.15 m, hand over. This fixes the critical cases where M1 kept luring near the bottom wall while the goal distance grew. (2) After 45 s, still hold M1 while an interceptor is more than 0.4 m ahead (blocker in front, CPS-NN residual 0.10-0.14), unless the episode is late (> 0.6). (3) Narrow hand-back: right after a handover (active_hold <= 0.3), if an interceptor is still > 0.3 m ahead and M2's path comes within 0.25 m, return to M1 for its dodge reflex (90 pool states). Offline: critical agreement 0.842 (incumbent 0.158), weighted 0.9535, dev-state agreement 0.939.",
+    "worker": 3
+  },
+  {
+    "id": "R2_repair_no_handback",
+    "policy": {
+      "kind": "tree",
+      "root": {
+        "feature": "active_expert",
+        "op": ">=",
+        "threshold": 0.5,
+        "then": {
+          "leaf": 1
+        },
+        "else": {
+          "feature": "episode_time",
+          "op": "<=",
+          "threshold": 0.3,
+          "then": {
+            "feature": "episode_time",
+            "op": ">",
+            "threshold": 0.22,
+            "then": {
+              "feature": "ahead_margin_m",
+              "op": "<=",
+              "threshold": 0.3,
+              "then": {
+                "feature": "ca_m2_10s",
+                "op": ">",
+                "threshold": 0.15,
+                "then": {
+                  "leaf": 1
+                },
+                "else": {
+                  "leaf": 0
+                }
+              },
+              "else": {
+                "leaf": 0
+              }
+            },
+            "else": {
+              "leaf": 0
+            }
+          },
+          "else": {
+            "feature": "ca_m2_10s",
+            "op": "<=",
+            "threshold": 0.2,
+            "then": {
+              "leaf": 0
+            },
+            "else": {
+              "feature": "ahead_margin_m",
+              "op": ">",
+              "threshold": 0.4,
+              "then": {
+                "feature": "episode_time",
+                "op": ">",
+                "threshold": 0.6,
+                "then": {
+                  "leaf": 1
+                },
+                "else": {
+                  "leaf": 0
+                }
+              },
+              "else": {
+                "leaf": 1
+              }
+            }
+          }
+        }
+      },
+      "features": {
+        "ahead_margin_m": [
+          [
+            "g",
+            "goal_range_scaled*4.8"
+          ],
+          [
+            "r1",
+            "p1_range_scaled*4.8"
+          ],
+          [
+            "r2",
+            "p2_range_scaled*4.8"
+          ],
+          [
+            "c1",
+            "p1_bearing_cos*goal_bearing_cos + p1_bearing_sin*goal_bearing_sin"
+          ],
+          [
+            "c2",
+            "p2_bearing_cos*goal_bearing_cos + p2_bearing_sin*goal_bearing_sin"
+          ],
+          [
+            "a1",
+            "where(p1_track_conf>0.1, r1*c1, -5)"
+          ],
+          [
+            "a2",
+            "where(p2_track_conf>0.1, r2*c2, -5)"
+          ],
+          [
+            "m",
+            "maximum(a1,a2)"
+          ]
+        ],
+        "ca_m2_10s": [
+          [
+            "T",
+            "10.0"
+          ],
+          [
+            "r1",
+            "maximum(p1_range_scaled*4.8,0.01)"
+          ],
+          [
+            "x1",
+            "r1*p1_bearing_cos"
+          ],
+          [
+            "y1",
+            "r1*p1_bearing_sin"
+          ],
+          [
+            "r2",
+            "maximum(p2_range_scaled*4.8,0.01)"
+          ],
+          [
+            "x2",
+            "r2*p2_bearing_cos"
+          ],
+          [
+            "y2",
+            "r2*p2_bearing_sin"
+          ],
+          [
+            "ex",
+            "m2_cmd_vx*0.075"
+          ],
+          [
+            "ey",
+            "m2_cmd_vy*0.048"
+          ],
+          [
+            "w1x",
+            "-x1/r1*0.0506-ex"
+          ],
+          [
+            "w1y",
+            "-y1/r1*0.0506-ey"
+          ],
+          [
+            "t1",
+            "clip(-(x1*w1x+y1*w1y)/(w1x**2+w1y**2+1e-9),0,T)"
+          ],
+          [
+            "d1",
+            "hypot(x1+w1x*t1,y1+w1y*t1)"
+          ],
+          [
+            "w2x",
+            "-x2/r2*0.0506-ex"
+          ],
+          [
+            "w2y",
+            "-y2/r2*0.0506-ey"
+          ],
+          [
+            "t2",
+            "clip(-(x2*w2x+y2*w2y)/(w2x**2+w2y**2+1e-9),0,T)"
+          ],
+          [
+            "d2",
+            "hypot(x2+w2x*t2,y2+w2y*t2)"
+          ],
+          [
+            "d",
+            "minimum(d1,d2)"
+          ]
+        ]
+      }
+    },
+    "rationale": "One-way version of R1: keeps the incumbent's 'never hand back' behaviour, which saves the switch budget. It adds the early gate-passed handover after 33 s and holds M1 while an interceptor is still more than 0.4 m ahead on the goal line (late fallback after 90 s). Offline: critical agreement 0.579, weighted 0.9547 (best of the three), dev-state agreement 0.941.",
+    "worker": 3
+  },
+  {
+    "id": "R3_gate_hold_plus_handback",
+    "policy": {
+      "kind": "tree",
+      "root": {
+        "feature": "active_expert",
+        "op": ">=",
+        "threshold": 0.5,
+        "then": {
+          "feature": "active_hold",
+          "op": "<=",
+          "threshold": 0.3,
+          "then": {
+            "feature": "ahead_margin_m",
+            "op": ">",
+            "threshold": 0.3,
+            "then": {
+              "feature": "ca_m2_10s",
+              "op": "<=",
+              "threshold": 0.25,
+              "then": {
+                "leaf": 0
+              },
+              "else": {
+                "leaf": 1
+              }
+            },
+            "else": {
+              "leaf": 1
+            }
+          },
+          "else": {
+            "leaf": 1
+          }
+        },
+        "else": {
+          "feature": "episode_time",
+          "op": "<=",
+          "threshold": 0.3,
+          "then": {
+            "leaf": 0
+          },
+          "else": {
+            "feature": "ca_m2_10s",
+            "op": "<=",
+            "threshold": 0.2,
+            "then": {
+              "leaf": 0
+            },
+            "else": {
+              "feature": "ahead_margin_m",
+              "op": ">",
+              "threshold": 0.4,
+              "then": {
+                "feature": "episode_time",
+                "op": ">",
+                "threshold": 0.6,
+                "then": {
+                  "leaf": 1
+                },
+                "else": {
+                  "leaf": 0
+                }
+              },
+              "else": {
+                "leaf": 1
+              }
+            }
+          }
+        }
+      },
+      "features": {
+        "ahead_margin_m": [
+          [
+            "g",
+            "goal_range_scaled*4.8"
+          ],
+          [
+            "r1",
+            "p1_range_scaled*4.8"
+          ],
+          [
+            "r2",
+            "p2_range_scaled*4.8"
+          ],
+          [
+            "c1",
+            "p1_bearing_cos*goal_bearing_cos + p1_bearing_sin*goal_bearing_sin"
+          ],
+          [
+            "c2",
+            "p2_bearing_cos*goal_bearing_cos + p2_bearing_sin*goal_bearing_sin"
+          ],
+          [
+            "a1",
+            "where(p1_track_conf>0.1, r1*c1, -5)"
+          ],
+          [
+            "a2",
+            "where(p2_track_conf>0.1, r2*c2, -5)"
+          ],
+          [
+            "m",
+            "maximum(a1,a2)"
+          ]
+        ],
+        "ca_m2_10s": [
+          [
+            "T",
+            "10.0"
+          ],
+          [
+            "r1",
+            "maximum(p1_range_scaled*4.8,0.01)"
+          ],
+          [
+            "x1",
+            "r1*p1_bearing_cos"
+          ],
+          [
+            "y1",
+            "r1*p1_bearing_sin"
+          ],
+          [
+            "r2",
+            "maximum(p2_range_scaled*4.8,0.01)"
+          ],
+          [
+            "x2",
+            "r2*p2_bearing_cos"
+          ],
+          [
+            "y2",
+            "r2*p2_bearing_sin"
+          ],
+          [
+            "ex",
+            "m2_cmd_vx*0.075"
+          ],
+          [
+            "ey",
+            "m2_cmd_vy*0.048"
+          ],
+          [
+            "w1x",
+            "-x1/r1*0.0506-ex"
+          ],
+          [
+            "w1y",
+            "-y1/r1*0.0506-ey"
+          ],
+          [
+            "t1",
+            "clip(-(x1*w1x+y1*w1y)/(w1x**2+w1y**2+1e-9),0,T)"
+          ],
+          [
+            "d1",
+            "hypot(x1+w1x*t1,y1+w1y*t1)"
+          ],
+          [
+            "w2x",
+            "-x2/r2*0.0506-ex"
+          ],
+          [
+            "w2y",
+            "-y2/r2*0.0506-ey"
+          ],
+          [
+            "t2",
+            "clip(-(x2*w2x+y2*w2y)/(w2x**2+w2y**2+1e-9),0,T)"
+          ],
+          [
+            "d2",
+            "hypot(x2+w2x*t2,y2+w2y*t2)"
+          ],
+          [
+            "d",
+            "minimum(d1,d2)"
+          ]
+        ]
+      }
+    },
+    "rationale": "Conservative repair that keeps the incumbent's 45 s opening exactly as it is (no earlier handover). It only adds (a) holding M1 while an interceptor is still more than 0.4 m ahead on the goal line, and (b) the narrow hand-back to M1 right after a handover when M2's path closes on an interceptor still ahead. Offline: dev-state agreement 0.9444 (matches the incumbent), critical agreement 0.579, weighted 0.9505.",
+    "worker": 3
+  }
+]

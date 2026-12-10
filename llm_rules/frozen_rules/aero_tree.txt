@@ -1,0 +1,22 @@
+if alt_pred_pure <= 800:
+  return R
+else:
+  if threat_tgo <= 10:
+    if escape_score_res <= -100:
+      return P
+    else:
+      if lateral_position_scaled <= -0.02:
+        if goal_heading_err > -0.2:
+          return P
+        else:
+          return R
+      else:
+        return R
+  else:
+    if pure_u0 <= -0.5:
+      return R
+    else:
+      if goal_distance_scaled <= 0.35:
+        return R
+      else:
+        return P

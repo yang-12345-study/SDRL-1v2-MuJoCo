@@ -1,0 +1,22 @@
+Features = the newest frame of the selector's observation (67 values, float32). Units: metres, seconds.
+Tracked objects k in {goal, p1, p2} (p1/p2 = the two interceptors), from noisy fused sensors in the EVADER BODY FRAME:
+  k_range_scaled = range/4.8 m (clipped 0..2; 1.0 if the track is missing); k_range_rate_scaled = (d range/dt)/0.3 m/s
+  (NEGATIVE = closing); k_bearing_sin/cos = sin/cos of the bearing (cos=1: straight ahead along the car's x axis);
+  k_bearing_rate_scaled = bearing rate/2 rad/s; k_track_conf in 0..1; k_track_age = age/1 s (>=0.99 or conf<=0.1 = unusable).
+Ego: ego_vx/vy_scaled = measured body velocity/0.35 m/s, ego_wz_scaled = yaw rate/0.35 rad/s; prev_cmd_* = last command, same
+  scaling; camera_health, radar_health in 0..1.
+Summary geometry (computed from the tracks, as the experts see it): goal_dist_div10 = goal distance (m)/10;
+  dmin_div5 = nearest interceptor range (m)/5 (1.0 if none); blocker_present = 1 if an interceptor lies ahead between the
+  evader and the goal (0.4 m < along-track < goal distance+0.6 m and |lateral offset from the evader->goal line| < 0.64 m);
+  clearance_div1p5 = smallest |lateral offset| of a blocker / 1.5 (0.428 when there is no blocker).
+Pose estimate: pose_x_norm, pose_y_norm = position/2.1 m (field is |x|,|y| <= 2.1 m; |value| near 1 = next to a wall);
+  pose_sin_yaw, pose_cos_yaw = heading.
+Expert internal state: m1_prim_is_lure = M1's committed primitive is lure (else sprint); m1_prim_elapsed = steps since M1's
+  last primitive change/600; m2_base_phase_lure / m2_base_phase_dodge = phase of M2's scripted base behaviour;
+  m2_base_time = base timer/600; m2_base_exhausted = 1 after the base lure budget is spent or a wall clamp fired.
+Selector state: active_expert = expert currently driving (0 = M1, 1 = M2); active_hold = min(steps of 25 held, 40)/40;
+  episode_time = physics step/3000.
+Next requests of BOTH experts (what each would do if it drives now): m1_req_lure/m1_req_sprint (one-hot), m1_req_side (-1/+1),
+  m1_req_bias (/0.45), m1_req_speed (/1.0); m2_req_keep_base/sprint/lure/dodge (one-hot), m2_req_side, m2_req_bias,
+  m2_req_speed. Resulting low-level body-frame commands for the first step: m1_cmd_vx = vx/0.075 m/s, m1_cmd_vy =
+  vy/0.048 m/s, m1_cmd_wz (yaw, 0 here); same for m2_cmd_*; cmd_diff_* = m1_cmd_* - m2_cmd_*.

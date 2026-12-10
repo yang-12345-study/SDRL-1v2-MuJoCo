@@ -1,0 +1,36 @@
+{
+ "name": "mujoco_2d/nn",
+ "input": 201,
+ "normalize": false,
+ "epsilon": 1e-08,
+ "clip": 10.0,
+ "layers": [
+  {
+   "in": 201,
+   "out": 256,
+   "activation": 3
+  },
+  {
+   "in": 256,
+   "out": 256,
+   "activation": 3
+  },
+  {
+   "in": 256,
+   "out": 2,
+   "activation": 0
+  }
+ ],
+ "lstm": null,
+ "sources": [
+  {
+   "sha256": "5ff284f1cfc86c7487e20eac3c02b45df837bce66be0b02b93edc03e4732cdde",
+   "source": "mujoco_timing_3d_aero_2d_20261202/car_bundle/sdrl/model.zip"
+  }
+ ],
+ "action": "discrete",
+ "nvec": [
+  2
+ ],
+ "weights_sha256": "005c686bb628a206a82e63d9c3904b745d3924da7db772ce1fed83aa7c831d5e"
+}

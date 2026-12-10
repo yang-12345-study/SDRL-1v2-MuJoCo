@@ -1,0 +1,38 @@
+{
+ "name": "mujoco_3d/expert1",
+ "input": 31,
+ "normalize": true,
+ "epsilon": 1e-08,
+ "clip": 10.0,
+ "layers": [
+  {
+   "in": 31,
+   "out": 256,
+   "activation": 1
+  },
+  {
+   "in": 256,
+   "out": 256,
+   "activation": 1
+  },
+  {
+   "in": 256,
+   "out": 2,
+   "activation": 0
+  }
+ ],
+ "lstm": null,
+ "sources": [
+  {
+   "sha256": "1a677aa01d510a4a321f3fa92e8469e60d6fe846d90c8207aef2b166ac9f6de8",
+   "source": "final_hard_table_20261202/3d/weights/easy_experts_msel/experts/residual/model.zip"
+  },
+  {
+   "sha256": "931569aa879e5574d04b31528ba4b2b9087873a1291e56c4e3fb5cee9b6c4faf",
+   "source": "final_hard_table_20261202/3d/weights/easy_experts_msel/experts/residual/vecnormalize.pkl"
+  }
+ ],
+ "action": "continuous",
+ "nvec": [],
+ "weights_sha256": "0d1d927e47148bc19e833ae1161cf20c1338692e43d25c60c10c252275153d2c"
+}

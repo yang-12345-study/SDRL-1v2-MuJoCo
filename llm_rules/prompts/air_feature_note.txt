@@ -1,0 +1,5 @@
+Custom physical features
+- With define_feature you can create new features as formulas (e.g. zero-effort-miss style quantities, time-to-go
+  ratios, pincer angles between the two pursuers, alignment of an expert's command with a line of sight, margins).
+  Good physical features let a SMALL tree express what CPS-NN does. Defined features are shared with other
+  workers on this domain and listed in the task state; reuse them by name.

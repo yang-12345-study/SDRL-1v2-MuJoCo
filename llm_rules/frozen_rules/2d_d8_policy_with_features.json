@@ -1,0 +1,117 @@
+{
+  "environment": "2d_d8",
+  "policy": {
+    "kind": "tree",
+    "root": {
+      "feature": "active_expert",
+      "op": ">=",
+      "threshold": 0.5,
+      "then": {
+        "leaf": 1
+      },
+      "else": {
+        "feature": "episode_time",
+        "op": "<=",
+        "threshold": 0.3,
+        "then": {
+          "leaf": 0
+        },
+        "else": {
+          "feature": "ca_m2_10s",
+          "op": "<=",
+          "threshold": 0.2,
+          "then": {
+            "leaf": 0
+          },
+          "else": {
+            "leaf": 1
+          }
+        }
+      }
+    },
+    "features": {
+      "ca_m2_10s": [
+        [
+          "T",
+          "10.0"
+        ],
+        [
+          "r1",
+          "maximum(p1_range_scaled*4.8,0.01)"
+        ],
+        [
+          "x1",
+          "r1*p1_bearing_cos"
+        ],
+        [
+          "y1",
+          "r1*p1_bearing_sin"
+        ],
+        [
+          "r2",
+          "maximum(p2_range_scaled*4.8,0.01)"
+        ],
+        [
+          "x2",
+          "r2*p2_bearing_cos"
+        ],
+        [
+          "y2",
+          "r2*p2_bearing_sin"
+        ],
+        [
+          "ex",
+          "m2_cmd_vx*0.075"
+        ],
+        [
+          "ey",
+          "m2_cmd_vy*0.048"
+        ],
+        [
+          "w1x",
+          "-x1/r1*0.0506-ex"
+        ],
+        [
+          "w1y",
+          "-y1/r1*0.0506-ey"
+        ],
+        [
+          "t1",
+          "clip(-(x1*w1x+y1*w1y)/(w1x**2+w1y**2+1e-9),0,T)"
+        ],
+        [
+          "d1",
+          "hypot(x1+w1x*t1,y1+w1y*t1)"
+        ],
+        [
+          "w2x",
+          "-x2/r2*0.0506-ex"
+        ],
+        [
+          "w2y",
+          "-y2/r2*0.0506-ey"
+        ],
+        [
+          "t2",
+          "clip(-(x2*w2x+y2*w2y)/(w2x**2+w2y**2+1e-9),0,T)"
+        ],
+        [
+          "d2",
+          "hypot(x2+w2x*t2,y2+w2y*t2)"
+        ],
+        [
+          "d",
+          "minimum(d1,d2)"
+        ]
+      ]
+    }
+  },
+  "source_id": "V2D8_claude",
+  "selected_tag": "v2d8_r0_k0",
+  "source_frozen_sha256": "f98b921bf8c2dc58f2e80f92b606f9d5573b8d8b9a85443f4662dc3875c5f5c7",
+  "tree_stats": {
+    "splits": 3,
+    "leaves": 4,
+    "depth": 3
+  }
+}
