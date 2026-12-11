@@ -36,7 +36,9 @@ python check_env.py
 
 The two experts and SDRL-NN share the D8 train set. Both experts remain frozen
 during selector training. The runner prompts for Pure RL, Residual RL and SDRL-NN
-at launch. Use a fresh output directory for each run.
+allocations at launch, or accepts `--limits PURE RESIDUAL SELECTOR`. The three
+allocations must sum to 11,000,000 environment interactions. Use a fresh output
+directory for each run.
 
 ```bash
 python run_paper.py --seed 0 --episodes 400 --out outputs/run01
@@ -73,6 +75,31 @@ python evaluate.py --method sdrl --weights outputs/sdrl/final.zip \
 
 `--method pure` / `--method residual` evaluate a single expert and need only `--weights`. Evaluation uses
 the test set, whose initial states are generated from `--seed` onward.
+
+## Training interaction budgets
+
+Budgets count underlying environment interactions summed over workers, per environment
+and training seed. The SDRL total is the sum of Pure RL, Residual RL and SDRL-NN
+selector training. Each independently trained Pure RL or Residual RL baseline
+receives that full total.
+
+| Environment | SDRL total | Each standalone baseline |
+|---|---:|---:|
+| Gym 3D | 84,000,000 | 84,000,000 |
+| Gym Aero | 52,000,000 | 52,000,000 |
+| MuJoCo 2D | 11,000,000 | 11,000,000 |
+| MuJoCo 3D | 43,000,000 | 43,000,000 |
+| MuJoCo Aero | 72,000,000 | 72,000,000 |
+
+The machine-readable settings are in [configs/training_budgets.json](configs/training_budgets.json).
+Stage allocations remain user inputs. For a complete run, their sum must match
+the total above; single-stage runs require the user to keep the three allocations
+consistent with that total. These are training targets; saved run counters record
+actual interactions. They are not historical checkpoint counters.
+
+This repository provides the MuJoCo 2D training entry point. MuJoCo 3D and MuJoCo
+Aero are recorded budget specifications; their training entry points and
+standalone-baseline runners are not included in this planar release.
 
 ## Related repositories
 

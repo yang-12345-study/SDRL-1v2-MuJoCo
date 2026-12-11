@@ -1,6 +1,6 @@
 """Run the D8 training stages and paired evaluation in a fresh directory."""
 import argparse
-from runtime_inputs import collect
+from runtime_inputs import budget_for, collect
 import json
 from pathlib import Path
 import subprocess
@@ -20,7 +20,8 @@ def main():
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--dry-run', action='store_true')
     args = parser.parse_args()
-    args.limits = collect(parser, METHODS, args.limits)
+    budget = budget_for('mujoco_2d')
+    args.limits = collect(parser, METHODS, args.limits, expected_total=budget['sdrl_total'])
     if min(*args.limits, args.episodes) <= 0 or min(args.seed, args.test_seed) < 0:
         parser.error('Use positive limits and episode counts, and nonnegative seeds')
     if args.limits[2] <= 1024 * 50:

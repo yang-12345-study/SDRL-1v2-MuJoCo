@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "unit": "environment_interactions",
+  "scope": "Pure RL + Residual RL + SDRL-NN selector, per environment and training seed",
+  "environments": {
+    "gym_3d": {
+      "label": "Gym 3D",
+      "sdrl_total": 84000000,
+      "standalone_each": 84000000
+    },
+    "gym_aero": {
+      "label": "Gym Aero",
+      "sdrl_total": 52000000,
+      "standalone_each": 52000000
+    },
+    "mujoco_2d": {
+      "label": "MuJoCo 2D",
+      "sdrl_total": 11000000,
+      "standalone_each": 11000000
+    },
+    "mujoco_3d": {
+      "label": "MuJoCo 3D",
+      "sdrl_total": 43000000,
+      "standalone_each": 43000000
+    },
+    "mujoco_aero": {
+      "label": "MuJoCo Aero",
+      "sdrl_total": 72000000,
+      "standalone_each": 72000000
+    }
+  }
+}

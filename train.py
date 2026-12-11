@@ -1,7 +1,7 @@
 """Train Pure RL, Residual RL or the SDRL-NN selector on the planar 1v2 task (scene D8)."""
 from pathlib import Path
 import argparse
-from runtime_inputs import collect
+from runtime_inputs import budget_for, collect
 import subprocess
 import sys
 
@@ -21,6 +21,8 @@ def main():
     a.limit, = collect(p, [a.method], None if a.limit is None else [a.limit])
     if a.limit <= 0:
         p.error('--limit must be positive')
+    if a.limit >= budget_for('mujoco_2d')['sdrl_total']:
+        p.error('A component budget must leave positive budgets for the other two stages.')
     out = a.out.resolve()
     if out.exists():
         p.error(f'output directory must be new: {out}')
