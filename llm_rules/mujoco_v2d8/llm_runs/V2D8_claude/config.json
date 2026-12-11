@@ -1,8 +1,0 @@
-{
-  "model": "claude",
-  "model_id": "claude-opus-5-5",
-  "ablate": null,
-  "ablation_meaning": null,
-  "rounds": 4,
-  "protocol": "strict_medium"
-}
