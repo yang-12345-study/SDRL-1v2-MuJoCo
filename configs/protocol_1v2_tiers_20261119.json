@@ -1,0 +1,192 @@
+{
+  "protocol_version": "1v2-mujoco-tier-scenes-20261119",
+  "scenario": "1v2",
+  "field_size_m": [
+    4.2,
+    4.2
+  ],
+  "origin": "center",
+  "training_difficulties": {
+    "D1": 0.3,
+    "D2": 0.315,
+    "D3": 0.33,
+    "D4": 0.345,
+    "D5": 0.36,
+    "D6": 0.375,
+    "D7": 0.39,
+    "D8": 0.405,
+    "D9": 0.42
+  },
+  "test_difficulties": {
+    "D1": 0.3,
+    "D2": 0.315,
+    "D3": 0.33,
+    "D4": 0.345,
+    "D5": 0.36,
+    "D6": 0.375,
+    "D7": 0.39,
+    "D8": 0.405,
+    "D9": 0.42
+  },
+  "speed_rule": "interceptor = speed_ratio x 0.075 m/s evader forward limit; speed_ratio 0.50..0.70 step 0.025; test uses training speed",
+  "task_params": {
+    "m1_field_tiles": 7,
+    "m1_tile_size": 0.6,
+    "m1_start_margin_tiles": 0.5,
+    "v_p_base": 0.125,
+    "mecanum_vx_max": 0.075,
+    "mecanum_vy_max": 0.048,
+    "m1_brick_scene": true,
+    "goal_r": 0.3,
+    "capture_r": 0.3,
+    "port_repair_boundary": true,
+    "port_repair_pursuer_speed": true,
+    "port_repair_primitive_units": true,
+    "port_repair_geometry": true,
+    "port_start_wall_clearance": 0.3,
+    "port_scene_widen": {
+      "test": [
+        5,
+        0.2
+      ]
+    },
+    "port_scene_tiers": {
+      "D1": {
+        "difficulty": 0.3,
+        "speed_ratio": 0.5,
+        "interceptor_speed_mps": 0.0375,
+        "heading_deg": 35,
+        "bearing_deg": [
+          10,
+          35
+        ],
+        "distance_m": [
+          1.8,
+          3
+        ]
+      },
+      "D2": {
+        "difficulty": 0.315,
+        "speed_ratio": 0.525,
+        "interceptor_speed_mps": 0.03938,
+        "heading_deg": 37.5,
+        "bearing_deg": [
+          8.75,
+          35.625
+        ],
+        "distance_m": [
+          1.7,
+          3
+        ]
+      },
+      "D3": {
+        "difficulty": 0.33,
+        "speed_ratio": 0.55,
+        "interceptor_speed_mps": 0.04125,
+        "heading_deg": 40,
+        "bearing_deg": [
+          7.5,
+          36.25
+        ],
+        "distance_m": [
+          1.6,
+          3
+        ]
+      },
+      "D4": {
+        "difficulty": 0.345,
+        "speed_ratio": 0.575,
+        "interceptor_speed_mps": 0.04312,
+        "heading_deg": 42.5,
+        "bearing_deg": [
+          6.25,
+          36.875
+        ],
+        "distance_m": [
+          1.5,
+          3
+        ]
+      },
+      "D5": {
+        "difficulty": 0.36,
+        "speed_ratio": 0.6,
+        "interceptor_speed_mps": 0.045,
+        "heading_deg": 45,
+        "bearing_deg": [
+          5,
+          37.5
+        ],
+        "distance_m": [
+          1.4,
+          3
+        ]
+      },
+      "D6": {
+        "difficulty": 0.375,
+        "speed_ratio": 0.625,
+        "interceptor_speed_mps": 0.04688,
+        "heading_deg": 47.5,
+        "bearing_deg": [
+          3.75,
+          38.125
+        ],
+        "distance_m": [
+          1.3,
+          3
+        ]
+      },
+      "D7": {
+        "difficulty": 0.39,
+        "speed_ratio": 0.65,
+        "interceptor_speed_mps": 0.04875,
+        "heading_deg": 50,
+        "bearing_deg": [
+          2.5,
+          38.75
+        ],
+        "distance_m": [
+          1.2,
+          3
+        ]
+      },
+      "D8": {
+        "difficulty": 0.405,
+        "speed_ratio": 0.675,
+        "interceptor_speed_mps": 0.05062,
+        "heading_deg": 52.5,
+        "bearing_deg": [
+          1.25,
+          39.375
+        ],
+        "distance_m": [
+          1.1,
+          3
+        ]
+      },
+      "D9": {
+        "difficulty": 0.42,
+        "speed_ratio": 0.7,
+        "interceptor_speed_mps": 0.0525,
+        "heading_deg": 55,
+        "bearing_deg": [
+          0,
+          40
+        ],
+        "distance_m": [
+          1,
+          3
+        ]
+      }
+    },
+    "port_pursuer_min_separation": 0.6
+  },
+  "qr_marker": {
+    "present": true,
+    "policy_input": false,
+    "collision": false,
+    "render_only": true
+  },
+  "oracle_policy_input": false,
+  "scene_rule": "train ranges per tier: heading |offset|<=h, interceptor bearing in [b0,b1], distance in [r0,r1]; test widens 5 deg and 0.2 m; angles clipped at 0, heading at 60",
+  "pursuer_rule": "two interceptors, same speed; each sampled from the tier distance/bearing ranges, on opposite sides of the evader-goal line, at least 0.6 m apart"
+}

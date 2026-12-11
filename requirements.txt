@@ -1,0 +1,6 @@
+mujoco==3.3.5
+gymnasium==1.1.1
+numpy==1.26.4
+torch==2.5.1
+stable-baselines3==2.6.0
+sb3-contrib==2.6.0

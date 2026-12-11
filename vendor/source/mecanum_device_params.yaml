@@ -1,0 +1,87 @@
+drive:
+  pursuer_speed_ratio: 1.00
+  vx:
+    max_value: 0.12
+    max_accel: 0.30
+    max_decel: 0.45
+    tau: 0.12
+    deadband: 0.01
+    delay_ms: 50
+    bias_std: 0.003
+    noise_std: 0.002
+  vy:
+    max_value: 0.08
+    max_accel: 0.22
+    max_decel: 0.35
+    tau: 0.16
+    deadband: 0.01
+    delay_ms: 60
+    bias_std: 0.003
+    noise_std: 0.002
+  wz:
+    max_value: 0.35
+    max_accel: 0.90
+    max_decel: 1.10
+    tau: 0.10
+    deadband: 0.01
+    delay_ms: 40
+    bias_std: 0.004
+    noise_std: 0.003
+  slip_matrix:
+    - [1.00, 0.015, 0.004]
+    - [0.020, 0.78, 0.006]
+    - [0.010, 0.012, 0.96]
+  slip_randomization: 0.04
+  additive_noise_std: [0.002, 0.002, 0.003]
+
+sensor:
+  mode: realistic
+
+camera:
+  range: 4.0
+  depth_range_min: 0.2
+  depth_range_max: 3.0
+  fov_deg: 120.0
+  bearing_noise_deg: 0.8
+  box_noise: 0.02
+  dropout: 0.02
+
+hsv:
+  occlusion_prob: 0.04
+  marker_size: 0.18
+  min_marker_fraction: 0.20
+
+observation:
+  contract: mecanum_obs_v1
+  range_scale: 4.80
+  radial_rate_scale: 0.30
+  bearing_rate_scale: 2.0
+  speed_scale: 0.35
+  yaw_rate_scale: 0.35
+  max_measurement_age: 1.0
+  camera_dropout: 0.02
+  lidar_dropout: 0.02
+  range_noise_std: 0.015
+  bearing_noise_std_deg: 1.0
+  radial_rate_noise_std: 0.01
+  camera_hz: 15.0
+  lidar_hz: 10.0
+  imu_hz: 50.0
+  odom_hz: 30.0
+  camera_jitter_std: 0.005
+  lidar_jitter_std: 0.004
+  imu_jitter_std: 0.002
+  odom_jitter_std: 0.003
+  self_v_noise_std: 0.006
+  self_wz_noise_std: 0.008
+  self_bias_walk_std: 0.0005
+
+lidar:
+  num_beams: 720
+  angle_min_deg: -180.0
+  angle_max_deg: 180.0
+  range_min: 0.05
+  range_max: 16.0
+  range_resolution: 0.005
+  object_radius: 0.18
+  goal_reflector: true

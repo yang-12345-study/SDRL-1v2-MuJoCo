@@ -1,0 +1,33 @@
+{
+  "setting": "2D car MuJoCo",
+  "scenario": "1v2",
+  "tier": "D8",
+  "pursuers": 2,
+  "difficulty": 0.405,
+  "field_size_m": [
+    4.2,
+    4.2
+  ],
+  "training_ranges": {
+    "difficulty": 0.405,
+    "speed_ratio": 0.675,
+    "interceptor_speed_mps": 0.05062,
+    "heading_deg": 52.5,
+    "bearing_deg": [
+      1.25,
+      39.375
+    ],
+    "distance_m": [
+      1.1,
+      3
+    ]
+  },
+  "widening": {
+    "test": [
+      5,
+      0.2
+    ]
+  },
+  "goal_radius_m": 0.3,
+  "capture_radius_m": 0.3
+}
