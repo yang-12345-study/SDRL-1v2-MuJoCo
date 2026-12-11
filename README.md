@@ -39,11 +39,11 @@ See the [paper protocol and published checkpoint settings](docs/release_alignmen
 | `training_v14_pipeline/` | Training (`train.py`), evaluation interface (`evaluate.py`), runtime, configurations. |
 | `reference_3d_aero/` | Archived Gym reference sources; supplies the scenario sampler used by the MuJoCo environment. |
 | `scripts/`, `tests/` | Expert registration, short training check, reward tests. |
-| `docs/` | Reward change of the code release, original source hashes, validation record. The last two describe the original V14 snapshot and still list `distill.py`, a random-forest distillation stage that is not part of the method and has been removed from this repository. |
+| `docs/` | Reward change of the code release, original source hashes and validation record for the original V14 snapshot. |
 
 ## Reported models at a glance
 
-| Model | Directory | Input | Output | Hidden layers | Training data | Actual published checkpoint steps |
+| Model | Directory | Input | Output | Hidden layers | Training role | Actual published checkpoint steps |
 |---|---|---:|---|---|---|---:|
 | MuJoCo 3D Pure RL | `weights/mujoco_3d/expert0` | 31 | 2 continuous | 256, 256 | Train set | 18,022,400 |
 | MuJoCo 3D Residual RL | `weights/mujoco_3d/expert1` | 31 | 2 continuous (residual) | 256, 256 | Train set | 8,028,160 |
@@ -51,6 +51,9 @@ See the [paper protocol and published checkpoint settings](docs/release_alignmen
 | MuJoCo 2D Pure RL | `weights/mujoco_planar_d8/expert0` | 41 | multi-discrete [2, 2, 3, 3] | LSTM 256 + 128, 128 | Train set | 3,005,092 |
 | MuJoCo 2D Residual RL | `weights/mujoco_planar_d8/expert1` | 41 | multi-discrete [2, 2, 3, 3] | LSTM 256 + 128, 128 | Train set | 4,005,901 |
 | MuJoCo 2D SDRL-NN | `weights/mujoco_planar_d8/nn` | 201 (3 × 67) | 1 of 2 experts | 256, 256 (SiLU) | Train set | 3,000,043 |
+
+`Train set` is the paper-protocol role. The checkpoint metadata also preserves the original sampler
+label for each run in `training_distribution` (for example, `easy`, `medium`, `train` or `mid`).
 
 
 ### Interaction budget and comparison target
