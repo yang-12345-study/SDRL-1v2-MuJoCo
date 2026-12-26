@@ -21,7 +21,9 @@ def main():
     parser.add_argument('--dry-run', action='store_true')
     args = parser.parse_args()
     budget = budget_for('mujoco_2d')
-    args.limits = collect(parser, METHODS, args.limits, expected_total=budget['sdrl_total'])
+    args.limits = collect(parser, METHODS, args.limits,
+                          defaults=[budget['pure_rl'], budget['residual_rl'], budget['sdrl_nn']],
+                          expected_total=budget['sdrl_total'])
     if min(*args.limits, args.episodes) <= 0 or min(args.seed, args.test_seed) < 0:
         parser.error('Use positive limits and episode counts, and nonnegative seeds')
     if args.limits[2] <= 1024 * 50:

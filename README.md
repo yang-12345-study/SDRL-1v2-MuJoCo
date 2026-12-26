@@ -35,10 +35,10 @@ python check_env.py
 ## Training
 
 The two experts and SDRL-NN share the D8 train set. Both experts remain frozen
-during selector training. The runner prompts for Pure RL, Residual RL and SDRL-NN
-allocations at launch, or accepts `--limits PURE RESIDUAL SELECTOR`. The three
-allocations must sum to 11,000,000 environment interactions. Use a fresh output
-directory for each run.
+during selector training. The runner defaults to 4,000,000 steps per expert and
+3,000,000 for the selector. Use `--dry-run` to preview the commands.
+For a custom split, pass `--limits PURE RESIDUAL SELECTOR` with a total of
+11,000,000 environment steps. Use a fresh output directory for each run.
 
 ```bash
 python run_paper.py --seed 0 --episodes 400 --out outputs/run01
@@ -52,6 +52,20 @@ python train.py --method pure --out outputs/pure
 python train.py --method residual --out outputs/residual
 python train.py --method sdrl --out outputs/sdrl --pure outputs/pure/final.zip --residual outputs/residual/final.zip
 ```
+
+Each single-stage command uses the same default as the full run. Use
+`--limit N` for a custom component target. To train either independent
+baseline for 11,000,000 steps, add `--standalone` to the expert command
+and choose a separate output directory.
+
+```bash
+python train.py --method pure --standalone --out outputs/standalone_pure
+python train.py --method residual --standalone --out outputs/standalone_residual
+```
+
+The expert trainer finishes its rollout and the selector finishes its current
+decision window. The actual simulator step count in `complete.json` can
+therefore exceed the target.
 
 ## Window verification
 
@@ -83,23 +97,22 @@ and training seed. The SDRL total is the sum of Pure RL, Residual RL and SDRL-NN
 selector training. Each independently trained Pure RL or Residual RL baseline
 receives that full total.
 
-| Environment | SDRL total | Each standalone baseline |
-|---|---:|---:|
-| Gym 3D | 84,000,000 | 84,000,000 |
-| Gym Aero | 52,000,000 | 52,000,000 |
-| MuJoCo 2D | 11,000,000 | 11,000,000 |
-| MuJoCo 3D | 43,000,000 | 43,000,000 |
-| MuJoCo Aero | 72,000,000 | 72,000,000 |
+| Environment | Pure RL expert | Residual RL expert | SDRL-NN selector | SDRL total | Each standalone baseline |
+|---|---:|---:|---:|---:|---:|
+| Gym 3D | 34,000,000 | 34,000,000 | 16,000,000 | 84,000,000 | 84,000,000 |
+| Gym Aero | 23,000,000 | 23,000,000 | 6,000,000 | 52,000,000 | 52,000,000 |
+| MuJoCo 2D | 4,000,000 | 4,000,000 | 3,000,000 | 11,000,000 | 11,000,000 |
+| MuJoCo 3D | 18,000,000 | 18,000,000 | 7,000,000 | 43,000,000 | 43,000,000 |
+| MuJoCo Aero | 32,000,000 | 32,000,000 | 8,000,000 | 72,000,000 | 72,000,000 |
 
-The machine-readable settings are in [configs/training_budgets.json](configs/training_budgets.json).
-Stage allocations remain user inputs. For a complete run, their sum must match
-the total above; single-stage runs require the user to keep the three allocations
-consistent with that total. These are training targets; saved run counters record
-actual interactions. They are not historical checkpoint counters.
+The defaults in [configs/training_budgets.json](configs/training_budgets.json)
+follow Appendix Table VII. Each row applies to one training seed. Explicit
+overrides are custom allocations. For a three-stage run they must sum to
+the SDRL total. The counters in run logs record actual environment steps.
+These targets do not describe historical checkpoints.
 
-This repository provides the MuJoCo 2D training entry point. MuJoCo 3D and MuJoCo
-Aero are recorded budget specifications; their training entry points and
-standalone-baseline runners are not included in this planar release.
+This repository provides training for MuJoCo 2D only. The MuJoCo 3D and
+Aero rows document the budgets for those environments.
 
 ## Related repositories
 

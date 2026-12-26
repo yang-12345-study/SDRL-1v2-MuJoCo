@@ -13,15 +13,21 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--method', choices=['pure', 'residual', 'sdrl'], required=True)
     p.add_argument('--limit', type=int, help='environment interactions')
+    p.add_argument('--standalone', action='store_true',
+                   help='train a Pure or Residual baseline with the full paper budget')
     p.add_argument('--seed', type=int, default=0)
     p.add_argument('--out', type=Path, required=True)
     p.add_argument('--pure', type=Path, help='frozen Pure RL model (sdrl only)')
     p.add_argument('--residual', type=Path, help='frozen Residual RL model (sdrl only)')
     a = p.parse_args()
-    a.limit, = collect(p, [a.method], None if a.limit is None else [a.limit])
-    if a.limit <= 0:
-        p.error('--limit must be positive')
-    if a.limit >= budget_for('mujoco_2d')['sdrl_total']:
+    budget = budget_for('mujoco_2d')
+    targets = dict(pure=budget['pure_rl'], residual=budget['residual_rl'], sdrl=budget['sdrl_nn'])
+    if a.standalone and a.method == 'sdrl':
+        p.error('--standalone requires --method pure or residual')
+    target = budget['standalone_each'] if a.standalone else targets[a.method]
+    a.limit, = collect(p, [a.method], None if a.limit is None else [a.limit],
+                       defaults=[target], expected_total=target if a.standalone else None)
+    if not a.standalone and a.limit > budget['sdrl_total'] - 2:
         p.error('A component budget must leave positive budgets for the other two stages.')
     out = a.out.resolve()
     if out.exists():
