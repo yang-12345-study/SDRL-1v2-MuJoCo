@@ -113,8 +113,3 @@ These targets do not describe historical checkpoints.
 
 This repository provides training for MuJoCo 2D only. The MuJoCo 3D and
 Aero rows document the budgets for those environments.
-
-## Related repositories
-
-- [SDRL-1v2-Gymnasium](https://github.com/yang-12345-study/SDRL-1v2-Gymnasium): 3D kinematic and aerodynamic environments
-- [SDRL-MuJoCo-RealRobot-Videos](https://github.com/yang-12345-study/SDRL-MuJoCo-RealRobot-Videos): simulation and physical-robot videos and the robot implementation
